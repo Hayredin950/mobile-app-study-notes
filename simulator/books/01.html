@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 — Introducing Flutter · Study Hub</title>
+<meta name="description" content="Why cross-platform exists, what Flutter actually is, how its three trees work, and the exact lifecycle order you will be asked to reproduce.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="book-page" data-book="01">
+<a class="skip-link" href="#book-body">Skip to content</a>
+<div class="read-progress"><span id="readBar"></span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a class="" href="../index.html">Hub</a>
+      <a class="active" href="../index.html#books">Books</a>
+      <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../library.html">Code library</a>
+      <a class="" href="../search.html">Search</a>
+    </nav>
+    <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+  </div>
+</header>
+<div class="mobile-bar">
+  <button class="toc-toggle" type="button" aria-label="Open contents">☰ Contents</button>
+  <span class="mobile-title">🦋 Introducing Flutter</span>
+  <a class="mobile-pdf" href="../../output/01_Chapter1_Introducing_Flutter.pdf" target="_blank" rel="noopener">PDF</a>
+</div>
+<div class="book-shell">
+  <aside class="book-side" id="bookSide">
+    <div class="side-head">
+      <div class="side-kicker">Book 01 · 16 pages</div>
+      <div class="side-title">🦋 Introducing Flutter</div>
+      <div class="side-actions">
+        <a href="../index.html">← All books</a>
+        <a href="../../output/01_Chapter1_Introducing_Flutter.pdf" target="_blank" rel="noopener">PDF ↗</a>
+      </div>
+    </div>
+    <nav class="side-toc"><div class="toc-label">Contents</div><ul>
+<li><a href="#what-the-exam-asks-from-this-chapter"
+id="toc-what-the-exam-asks-from-this-chapter">1. What the exam asks from
+this chapter</a></li>
+<li><a href="#the-problem-flutter-was-invented-to-solve"
+id="toc-the-problem-flutter-was-invented-to-solve">2. The problem
+Flutter was invented to solve</a>
+<ul>
+<li><a href="#option-1-native" id="toc-option-1-native">Option 1 —
+Native</a></li>
+<li><a href="#option-2-web-hybrid" id="toc-option-2-web-hybrid">Option 2
+— Web / hybrid</a></li>
+<li><a href="#option-3-cross-platform-toolkit"
+id="toc-option-3-cross-platform-toolkit">Option 3 — Cross-platform
+toolkit</a></li>
+</ul></li>
+<li><a href="#what-flutter-is-precisely"
+id="toc-what-flutter-is-precisely">3. What Flutter is, precisely</a>
+<ul>
+<li><a href="#why-dart" id="toc-why-dart">Why Dart?</a></li>
+</ul></li>
+<li><a href="#how-flutter-runs-your-app-the-three-layers"
+id="toc-how-flutter-runs-your-app-the-three-layers">4. How Flutter runs
+your app: the three layers</a></li>
+<li><a href="#everything-is-a-widget-and-the-ui-is-declarative"
+id="toc-everything-is-a-widget-and-the-ui-is-declarative">5. Everything
+is a widget — and the UI is declarative</a>
+<ul>
+<li><a href="#everything-is-a-widget"
+id="toc-everything-is-a-widget">5.1 Everything is a widget</a></li>
+<li><a href="#declarative-not-imperative"
+id="toc-declarative-not-imperative">5.2 Declarative, not
+imperative</a></li>
+</ul></li>
+<li><a href="#widget-element-and-renderobject"
+id="toc-widget-element-and-renderobject">6. Widget, Element and
+RenderObject</a>
+<ul>
+<li><a href="#why-three-objects-instead-of-one"
+id="toc-why-three-objects-instead-of-one">6.1 Why three objects instead
+of one?</a></li>
+<li><a href="#the-same-ui-seen-three-ways"
+id="toc-the-same-ui-seen-three-ways">6.2 The same UI, seen three
+ways</a></li>
+<li><a href="#what-buildcontext-really-is"
+id="toc-what-buildcontext-really-is">6.3 What <code>BuildContext</code>
+really is</a></li>
+</ul></li>
+<li><a href="#the-widget-tree-and-why-keys-exist"
+id="toc-the-widget-tree-and-why-keys-exist">7. The widget tree, and why
+keys exist</a>
+<ul>
+<li><a href="#the-tree" id="toc-the-tree">7.1 The tree</a></li>
+<li><a href="#how-flutter-decides-update-or-recreate"
+id="toc-how-flutter-decides-update-or-recreate">7.2 How Flutter decides
+“update or recreate”</a></li>
+<li><a href="#the-classic-bug-keys-fix"
+id="toc-the-classic-bug-keys-fix">7.3 The classic bug keys fix</a></li>
+</ul></li>
+<li><a href="#lifecycle-what-happens-from-birth-to-death"
+id="toc-lifecycle-what-happens-from-birth-to-death">8. Lifecycle: what
+happens from birth to death</a>
+<ul>
+<li><a href="#statelesswidget-the-short-life"
+id="toc-statelesswidget-the-short-life">8.1 StatelessWidget — the short
+life</a></li>
+<li><a href="#statefulwidget-the-full-life"
+id="toc-statefulwidget-the-full-life">8.2 StatefulWidget — the full
+life</a></li>
+<li><a href="#the-order-verified" id="toc-the-order-verified">8.3 The
+order, verified</a></li>
+<li><a href="#what-each-callback-is-for"
+id="toc-what-each-callback-is-for">8.4 What each callback is
+for</a></li>
+<li><a href="#why-initstate-cannot-use-context-for-inherited-widgets"
+id="toc-why-initstate-cannot-use-context-for-inherited-widgets">8.5 Why
+<code>initState</code> cannot use <code>context</code> for inherited
+widgets</a></li>
+<li><a href="#setstate-the-rules" id="toc-setstate-the-rules">8.6
+<code>setState</code> — the rules</a></li>
+<li><a href="#dispose-the-resources-you-must-release"
+id="toc-dispose-the-resources-you-must-release">8.7 Dispose: the
+resources you must release</a></li>
+<li><a href="#hot-reload-vs-the-lifecycle"
+id="toc-hot-reload-vs-the-lifecycle">8.8 Hot reload vs the
+lifecycle</a></li>
+</ul></li>
+<li><a href="#the-widget-tree-in-motion-the-counter-app-annotated"
+id="toc-the-widget-tree-in-motion-the-counter-app-annotated">9. The
+widget tree in motion: the counter app, annotated</a></li>
+<li><a href="#errors-and-traps-from-this-chapter"
+id="toc-errors-and-traps-from-this-chapter">10. Errors and traps from
+this chapter</a></li>
+<li><a href="#recap" id="toc-recap">11. Recap</a></li>
+<li><a href="#self-test" id="toc-self-test">12. Self-test</a></li>
+</ul></nav>
+  </aside>
+  <div class="side-scrim" id="sideScrim"></div>
+  <main class="book-main" id="book-main">
+    <header class="book-cover" style="--accent:#1f8a9c">
+      <div class="cover-kicker">Book 1 · Chapter 1</div>
+      <h1>Chapter 1 — Introducing Flutter</h1>
+      <p class="cover-sub">Why cross-platform exists, what Flutter actually is, how its three trees work, and the exact lifecycle order you will be asked to reproduce.</p>
+      <div class="cover-grid">
+        <div class="cover-meta"><h4>At a glance</h4><p><strong>Exam topics:</strong> defining Flutter · widgets and elements · widget lifecycle events · StatelessWidget and StatefulWidget lifecycle · the widget tree&lt;br&gt;<br><strong>Paper parts:</strong> A (definitions), B (rebuilds), C (keys), D (lifecycle skeleton)</p></div>
+        <div class="cover-box"><h4>What you will be able to do</h4><p>By the end of this book you can explain Flutter&#x27;s architecture in three sentences, draw the widget/element/render tree from memory, and list every lifecycle callback in order — with the reason each one exists.</p></div>
+      </div>
+      <div class="cover-actions">
+        <a class="btn btn-primary" href="../sim.html?book=01">✦ Browse simulations in this book</a>
+        <a class="btn" href="../../output/01_Chapter1_Introducing_Flutter.pdf" target="_blank" rel="noopener">Download PDF (A4)</a>
+        <span class="cover-count">18 code examples · 17 guided simulations</span>
+      </div>
+    </header>
+    <div class="book-content">
+<div class="def">
+<p><strong>Flutter</strong> is an open-source UI toolkit from Google
+that builds apps for mobile, web and desktop from a single Dart
+codebase. It compiles that code to native machine code and draws every
+pixel itself with its own rendering engine, instead of calling the
+operating system’s widgets. That is why the same app looks and behaves
+the same on every platform.</p>
+</div>
+<p>That is the answer to “Define Flutter” in Part A. The rest of this
+chapter explains every phrase in it, so that you can rebuild the
+definition yourself instead of memorising it.</p>
+<h2 id="what-the-exam-asks-from-this-chapter">1. What the exam asks from
+this chapter</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Topic in the coverage list</th>
+<th>What they can ask</th>
+<th>Where it is here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introducing / defining Flutter</td>
+<td>Part A: define Flutter; compare native, web and cross-platform</td>
+<td>§2–§3</td>
+</tr>
+<tr>
+<td>Widgets and elements</td>
+<td>Part A: widget vs element vs render object; Part B: what happens on
+rebuild</td>
+<td>§6–§7</td>
+</tr>
+<tr>
+<td>Understanding widget lifecycle events</td>
+<td>Part D: put lifecycle calls in order; Part C: wrong call in the
+wrong place</td>
+<td>§8</td>
+</tr>
+<tr>
+<td>StatelessWidget and StatefulWidget lifecycle</td>
+<td>Part B: trace prints; Part A: why <code>State</code> is separate
+from <code>StatefulWidget</code></td>
+<td>§8</td>
+</tr>
+<tr>
+<td>Understanding the widget tree</td>
+<td>Part B: which subtree rebuilds; Part C: missing/duplicate key</td>
+<td>§7, §9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-problem-flutter-was-invented-to-solve">2. The problem
+Flutter was invented to solve</h2>
+<p>Before Flutter, if you wanted an app on iPhone <strong>and</strong>
+Android you had three options. You will be asked to compare them, so
+learn the trade-off, not just the names.</p>
+<h3 id="option-1-native">Option 1 — Native</h3>
+<p>You write two separate apps: Swift/Objective-C with UIKit or SwiftUI
+for iOS, Kotlin/Java with the Android SDK for Android.</p>
+<ul>
+<li><strong>Good:</strong> the fastest possible performance, full access
+to every device feature, and the UI feels exactly like the
+platform.</li>
+<li><strong>Bad:</strong> two codebases, two teams, two test suites. A
+bug fixed on iOS must be fixed again on Android. The two apps drift
+apart over time.</li>
+</ul>
+<h3 id="option-2-web-hybrid">Option 2 — Web / hybrid</h3>
+<p>You write one web app (HTML + CSS + JavaScript) and either run it in
+a browser or wrap it in a thin native shell — a <strong>WebView</strong>
+— so it can be installed like an app. Cordova and Ionic work this
+way.</p>
+<ul>
+<li><strong>Good:</strong> one codebase, web developers can build it,
+instant updates.</li>
+<li><strong>Bad:</strong> the app is really a browser page. Scrolling,
+gestures and animations feel “not quite native”, heavy UI stutters, and
+access to the camera, Bluetooth or sensors is limited and
+inconsistent.</li>
+</ul>
+<h3 id="option-3-cross-platform-toolkit">Option 3 — Cross-platform
+toolkit</h3>
+<p>One codebase, compiled for each platform. This is the family Flutter
+belongs to. There are two sub-styles:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sub-style</th>
+<th>Example</th>
+<th>How the UI is drawn</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bridge-based</strong></td>
+<td>React Native</td>
+<td>JavaScript logic calls real native components through a bridge</td>
+<td>Near-native look, but the bridge costs performance and the UI still
+differs per platform</td>
+</tr>
+<tr>
+<td><strong>Compiled + own renderer</strong></td>
+<td><strong>Flutter</strong></td>
+<td>Dart is compiled to native code; Flutter paints every pixel with
+Skia/Impeller</td>
+<td>Identical UI everywhere and native speed, but the app does not
+automatically inherit platform look</td>
+</tr>
+</tbody>
+</table>
+<div class="keyidea">
+<p>Flutter’s radical decision is that it <strong>ignores the platform’s
+widgets completely</strong>. A Flutter button is not a
+<code>UIButton</code> on iOS and an <code>android.widget.Button</code>
+on Android — it is pixels painted by Flutter’s own engine. This is why
+“if it looks right on one platform, it looks right on all of them”.</p>
+</div>
+<div class="def">
+<p><strong>Comparing the three approaches (model Part A
+answer).</strong> Native apps are written separately per platform: best
+performance and deepest device access, but double the cost. Web/hybrid
+apps run one web codebase inside a browser or WebView: cheapest to
+build, but slower and less native-feeling. Cross-platform toolkits keep
+one codebase and compile it per platform; Flutter goes further by
+drawing its own UI, so performance and appearance are identical
+everywhere.</p>
+</div>
+<div class="memory">
+<p><strong>N</strong>ative = <strong>N</strong>ice but
+<strong>N</strong>ot <strong>N</strong>egotiable (two codebases).<br>
+<strong>W</strong>eb = <strong>W</strong>rapped browser.
+<strong>C</strong>ross-platform = <strong>C</strong>ompiled once,
+<strong>C</strong>onsistent everywhere.</p>
+</div>
+<h2 id="what-flutter-is-precisely">3. What Flutter is, precisely</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Made by</td>
+<td>Google, open source (BSD licence)</td>
+</tr>
+<tr>
+<td>Announced</td>
+<td>2017; version 1.0 in <strong>December 2018</strong></td>
+</tr>
+<tr>
+<td>Language</td>
+<td><strong>Dart</strong> (also from Google)</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>iOS, Android, web, Windows, macOS, Linux</td>
+</tr>
+<tr>
+<td>Rendering</td>
+<td>its own engine — historically <strong>Skia</strong>, now
+<strong>Impeller</strong> on mobile</td>
+</tr>
+<tr>
+<td>Compilation</td>
+<td><strong>AOT</strong> for release, <strong>JIT</strong> for debug
+(this powers hot reload)</td>
+</tr>
+<tr>
+<td>Package repository</td>
+<td><strong>pub.dev</strong></td>
+</tr>
+<tr>
+<td>Used by</td>
+<td>Google, Alibaba, BMW, eBay, and many startups</td>
+</tr>
+</tbody>
+</table>
+<p>The two halves of the name matter:</p>
+<ul>
+<li><strong>Flutter (the framework)</strong> — the Dart libraries you
+write against: <code>material.dart</code>, <code>widgets.dart</code>,
+<code>cupertino.dart</code>.</li>
+<li><strong>Flutter (the engine)</strong> — the C++ program that turns
+your widget descriptions into pixels.</li>
+</ul>
+<h3 id="why-dart">Why Dart?</h3>
+<p>Dart was chosen because it can do two things that most languages
+cannot do at the same time:</p>
+<ol type="1">
+<li><strong>AOT compile</strong> to fast native machine code for release
+(no interpreter, no JavaScript bridge).</li>
+<li><strong>JIT compile</strong> during development, which is what makes
+<strong>hot reload</strong> possible — new code is injected into the
+running Dart VM in under two seconds while the app keeps its state.</li>
+</ol>
+<p>Dart is also object-oriented with C-style syntax (familiar from
+Java/C#/JS), has sound null safety,
+<code>async</code>/<code>await</code>, and an isolate-based concurrency
+model that keeps heavy work off the UI thread.</p>
+<div class="exam">
+<p>A common Part A question is “why does Flutter use Dart?”. The
+two-word answer is <strong>AOT + JIT</strong>: AOT gives release
+performance, JIT gives hot reload. Add “and there is no bridge, because
+the UI is drawn by Flutter itself”.</p>
+</div>
+<h2 id="how-flutter-runs-your-app-the-three-layers">4. How Flutter runs
+your app: the three layers</h2>
+<p>Flutter is built as a stack. You only ever touch the top layer, but
+exam questions love the middle one.</p>
+
+<div class="code-card kind-diagram" id="b01-0093" data-block="b01-0093" data-kind="diagram" data-demo="layers">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">4. How Flutter runs your app: the three layers</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0093" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>┌─────────────────────────────────────────────────────────────┐
+│  FLUTTER FRAMEWORK            (Dart)                        │
+│  material · cupertino · widgets · rendering · animation      │
+│  gestures · foundation                                       │
+├─────────────────────────────────────────────────────────────┤
+│  FLUTTER ENGINE               (C++)                         │
+│  Skia / Impeller rasterizer · text layout (HarfBuzz, ICU)    │
+│  Dart runtime · animation ticker · 60/120 fps loop           │
+├─────────────────────────────────────────────────────────────┤
+│  PLATFORM EMBEDDER            (Java/Kotlin, Swift/ObjC, C++)│
+│  creates the rendering surface · delivers input · lifecycle  │
+└─────────────────────────────────────────────────────────────┘
+                     ▲                        │
+                     │   PLATFORM CHANNELS    ▼
+              camera · GPS · Bluetooth · filesystem</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0093"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0093" title="Three layers of Flutter">✨ Three layers of Flutter</a></div>
+  
+</div>
+<p><strong>Platform embedder.</strong> The thin native layer that plugs
+Flutter into the operating system. It creates the drawing surface
+(OpenGL/Vulkan/Metal), forwards touch and keyboard events, and manages
+the app lifecycle. Written in Kotlin/Java on Android, Swift/Objective-C
+on iOS, C++ on desktop.</p>
+<p><strong>Engine.</strong> The C++ core. It rasterises graphics, lays
+out text, runs the Dart VM, and drives the frame loop. It is
+platform-agnostic — it does not know or care which OS it is on, which is
+exactly why the output is identical everywhere.</p>
+<p><strong>Framework.</strong> The Dart code you write against. It turns
+your widgets into render objects, handles gestures, animations and
+theming.</p>
+<p><strong>Platform channels.</strong> The escape hatch. When you need
+the camera or a fingerprint sensor, Dart sends an asynchronous message
+over a <code>MethodChannel</code> (request → response) or
+<code>EventChannel</code> (a stream of events) to native code. This is
+how Flutter gives native access without giving up one codebase.</p>
+<div class="why">
+<p>Why does the layering matter? Because it explains Flutter’s two
+headline claims. <strong>Consistency:</strong> the framework and engine
+are identical on every platform, so only the thin embedder changes.
+<strong>Performance:</strong> your Dart code is compiled ahead of time
+to machine code and painted by a C++ engine — there is no JavaScript
+bridge and no interpreter in the release build.</p>
+</div>
+<h2 id="everything-is-a-widget-and-the-ui-is-declarative">5. Everything
+is a widget — and the UI is declarative</h2>
+<h3 id="everything-is-a-widget">5.1 Everything is a widget</h3>
+<p>In Flutter, a button is a widget, a colour is not (it is a value),
+but <strong>padding is a widget</strong>, <strong>centering is a
+widget</strong>, <strong>a gesture detector is a widget</strong>, and
+<strong>a whole screen is a widget</strong>. There is no separate
+“markup language” and no visual designer file: your UI <em>is</em> Dart
+code.</p>
+<p>That uniformity is what makes composition work. You build a complex
+screen the way you build a sentence: small pieces nested inside bigger
+pieces.</p>
+
+<div class="code-card kind-flutter" id="b01-0131" data-block="b01-0131" data-kind="flutter" data-demo="hello-widget">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">5.1 Everything is a widget</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0131" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-c">// A screen is just widgets nested inside widgets.</span>
+Scaffold(
+  appBar: AppBar(title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Hello</span><span class="t-st">&#x27;</span>)),
+  body: <span class="t-kw">const</span> Center(
+    child: Padding(
+      padding: EdgeInsets.all(<span class="t-num">16</span>),
+      child: Text(<span class="t-st">&#x27;</span><span class="t-st">Hello, Flutter!</span><span class="t-st">&#x27;</span>),
+    ),
+  ),
+);</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0131"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0131" title="Declarative UI: build &amp; rebuild">✨ Declarative UI: build &amp; rebuild</a></div>
+  
+</div>
+<p><code>Center</code> is a widget. <code>Padding</code> is a widget.
+Even the <code>Text</code> is a widget. Each one does exactly one
+job.</p>
+<h3 id="declarative-not-imperative">5.2 Declarative, not imperative</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Imperative (old style)</th>
+<th>Declarative (Flutter)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Find the label, set its text to 5.”</td>
+<td>“Given <code>count == 5</code>, the label says 5.”</td>
+</tr>
+<tr>
+<td>You mutate the UI by hand</td>
+<td>You rebuild the description; Flutter diffs it</td>
+</tr>
+<tr>
+<td>Easy to get out of sync</td>
+<td>UI is always a function of state</td>
+</tr>
+</tbody>
+</table>
+<p>In Flutter you never write <code>label.setText('5')</code>. You write
+<code>Text('$count')</code> inside <code>build()</code>, and when
+<code>count</code> changes you call <code>setState</code>, which
+schedules a rebuild. Flutter then compares the new description with the
+old one and updates only what changed.</p>
+<div class="keyidea">
+<p><strong>UI = f(state).</strong> Everything else in this course —
+<code>setState</code>, Provider, <code>notifyListeners</code>,
+<code>FutureBuilder</code> — is a different way of saying “the state
+changed, please run <code>f</code> again”.</p>
+</div>
+<div class="trap">
+<p>Because <code>build()</code> is called again and again, it must be
+<strong>pure</strong>: no network calls, no <code>setState</code>, no
+changing global variables, no creating controllers. If you do work in
+<code>build</code>, it happens on every frame and your app will
+misbehave in ways that look random.</p>
+</div>
+<h2 id="widget-element-and-renderobject">6. Widget, Element and
+RenderObject</h2>
+<p>This is the single most examined idea in Chapter 1. Learn it as three
+sentences, then as a diagram, then as code.</p>
+<div class="def">
+<p>A <strong>widget</strong> is an immutable configuration object that
+describes part of the UI — what to draw, not where or how big. An
+<strong>element</strong> is the long-lived object that mounts a widget
+into the tree, remembers its position and (for stateful widgets) owns
+its <code>State</code>; <code>BuildContext</code> is literally an
+element. A <strong>render object</strong> performs layout, painting and
+hit-testing, so it is the only one of the three that knows actual sizes
+and positions.</p>
+</div>
+<h3 id="why-three-objects-instead-of-one">6.1 Why three objects instead
+of one?</h3>
+<p>Imagine rebuilding the whole UI on every keystroke. If widgets did
+layout and painting themselves, every rebuild would destroy and recreate
+everything — slow, and all state would be lost. So Flutter splits the
+job:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Object</th>
+<th>Lifetime</th>
+<th>Cost</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Widget</strong></td>
+<td>recreated constantly (every rebuild)</td>
+<td>tiny — a few fields</td>
+<td>describe the UI</td>
+</tr>
+<tr>
+<td><strong>Element</strong></td>
+<td>lives as long as the widget stays in the tree</td>
+<td>medium — tree links, state</td>
+<td>hold state, manage lifecycle, decide whether to update or
+recreate</td>
+</tr>
+<tr>
+<td><strong>RenderObject</strong></td>
+<td>lives as long as the element</td>
+<td>heavy — layout, paint</td>
+<td>measure, place, paint, hit-test</td>
+</tr>
+</tbody>
+</table>
+<p>A rebuild creates new <strong>widgets</strong> (cheap), but Flutter
+<strong>reuses the elements and render objects</strong> whenever the new
+widget has the same type and key. That is the whole performance
+story.</p>
+
+<div class="code-card kind-diagram" id="b01-0184" data-block="b01-0184" data-kind="diagram" data-demo="three-trees">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">6.1 Why three objects instead of one?</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0184" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>   build() returns           Flutter inflates            Engine paints
+ ┌───────────────┐        ┌──────────────────┐        ┌────────────────┐
+ │ Widget tree   │───────►│ Element tree     │───────►│ Render tree    │
+ │ (immutable,   │        │ (mutable, state, │        │ (layout, paint,│
+ │  disposable)  │        │  BuildContext)   │        │  hit-testing)  │
+ └───────────────┘        └──────────────────┘        └────────────────┘
+        ▲                        │
+        │  setState() marks the element dirty
+        └────────────────────────┘   next frame: build() runs again</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0184"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0184" title="Widget → Element → RenderObject">✨ Widget → Element → RenderObject</a></div>
+  
+</div>
+<h3 id="the-same-ui-seen-three-ways">6.2 The same UI, seen three
+ways</h3>
+
+<div class="code-card kind-flutter" id="b01-0198" data-block="b01-0198" data-kind="flutter" data-demo="three-trees">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.2 The same UI, seen three ways</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0198" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-c">// 1. WIDGET — a description. Immutable. Thrown away on every rebuild.</span>
+<span class="t-kw">class</span> <span class="t-cls">CounterText</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">final</span> <span class="t-kt">int</span> count;
+  <span class="t-kw">const</span> CounterText({<span class="t-kw">super</span>.key, <span class="t-kw">required</span> <span class="t-kw">this</span>.count});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) <span class="t-op">=</span><span class="t-op">&gt;</span> Text(<span class="t-st">&#x27;</span><span class="t-st">$</span>count<span class="t-st">&#x27;</span>);
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0198"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0198" title="Widget → Element → RenderObject">✨ Widget → Element → RenderObject</a></div>
+  
+</div>
+<ul>
+<li><code>CounterText(count: 1)</code> and
+<code>CounterText(count: 2)</code> are <strong>two different
+objects</strong>. The first is garbage after the rebuild.</li>
+<li>The <strong>element</strong> created for <code>CounterText</code>
+survives. On rebuild Flutter calls
+<code>element.update(newWidget)</code>, which just swaps the widget
+reference.</li>
+<li>The <strong>render object</strong> (here a
+<code>RenderParagraph</code>) survives too; it re-lays-out only because
+the text changed.</li>
+</ul>
+<h3 id="what-buildcontext-really-is">6.3 What <code>BuildContext</code>
+really is</h3>
+<p>Every <code>build(BuildContext context)</code> receives the
+<strong>element</strong> of the widget being built. That is why
+<code>context</code> can:</p>
+<ul>
+<li>look up an ancestor (<code>Theme.of(context)</code>,
+<code>MediaQuery.of(context)</code>,
+<code>context.watch&lt;T&gt;()</code>),</li>
+<li>find the nearest <code>Scaffold</code> or
+<code>Navigator</code>,</li>
+<li>tell you whether the widget is still <code>mounted</code>.</li>
+</ul>
+<p>It is <strong>not</strong> a global handle to the app. It is a
+pointer to one node in the element tree, and it is only valid while that
+node is mounted. This single fact explains the most common runtime
+errors in Flutter (<code>Scaffold.of()</code> failing, “provider not
+found”, “used after dispose”).</p>
+<div class="trap">
+<p>Using <code>context</code> after an <code>await</code> is dangerous,
+because the widget may have been removed while you were waiting. Always
+check <code>if (!mounted) return;</code> before touching
+<code>context</code> after an asynchronous gap.</p>
+</div>
+<h2 id="the-widget-tree-and-why-keys-exist">7. The widget tree, and why
+keys exist</h2>
+<h3 id="the-tree">7.1 The tree</h3>
+<p>Your <code>build()</code> returns a tree. A real app’s tree is
+deep:</p>
+
+<div class="code-card kind-diagram" id="b01-0233" data-block="b01-0233" data-kind="diagram" data-demo="keys-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">7.1 The tree</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0233" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>MaterialApp
+└── Scaffold
+    ├── AppBar
+    │   └── Text(&#x27;Counter&#x27;)
+    ├── Center
+    │   └── Column
+    │       ├── Text(&#x27;0&#x27;)
+    │       └── ElevatedButton
+    │           └── Text(&#x27;Add&#x27;)
+    └── FloatingActionButton</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0233"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0233" title="Keys &amp; the reorder bug">✨ Keys &amp; the reorder bug</a></div>
+  
+</div>
+<p>Flutter walks this tree top-down each frame. A widget can only be as
+big as its parent allows, and it can only know about its own subtree —
+never its siblings, never its ancestors (except through
+<code>context</code> lookups).</p>
+<h3 id="how-flutter-decides-update-or-recreate">7.2 How Flutter decides
+“update or recreate”</h3>
+<p>When a parent rebuilds, Flutter compares the <strong>new</strong>
+child widget with the <strong>old</strong> child widget:</p>
+
+<div class="code-card kind-diagram" id="b01-0252" data-block="b01-0252" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">7.2 How Flutter decides “update or recreate”</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0252" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>same runtimeType  AND  same key   →  keep the element, update its widget, keep state
+otherwise                         →  destroy the element (and its state), inflate a new one</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>That is the whole algorithm. Everything about keys follows from
+it.</p>
+<h3 id="the-classic-bug-keys-fix">7.3 The classic bug keys fix</h3>
+
+<div class="code-card kind-flutter" id="b01-0261" data-block="b01-0261" data-kind="flutter" data-demo="keys-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">7.3 The classic bug keys fix</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0261" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-c">// Two stateful tiles, each with its own TextEditingController.</span>
+Column(
+  children: [
+    <span class="t-kw">for</span> (<span class="t-kw">final</span> name <span class="t-kw">in</span> names) NameField(name: name),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0261"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0261" title="Keys &amp; the reorder bug">✨ Keys &amp; the reorder bug</a></div>
+  
+</div>
+<p>If <code>names</code> is <code>['A', 'B']</code> and you reorder it
+to <code>['B', 'A']</code>, Flutter sees two <code>NameField</code>
+widgets of the same type with no keys. It <strong>updates</strong> the
+first element with the second widget instead of moving it. Result: the
+text typed in “A” appears in “B”. Nothing crashed — the UI just
+lies.</p>
+<p>Fix: give each child an identity.</p>
+
+<div class="code-card kind-fragment" id="b01-0274" data-block="b01-0274" data-kind="fragment" data-demo="keys-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">7.3 The classic bug keys fix</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0274" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code>NameField(key: ValueKey(name), name: name)</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b01-0274"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b01-0274"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0274" title="Keys &amp; the reorder bug">✨ Keys &amp; the reorder bug</a></div>
+  <div class="cc-output" hidden data-output="b01-0274"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p>Now Flutter matches element-to-widget by key, moves the elements, and
+the state follows the right item.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key type</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ValueKey(value)</code></td>
+<td>the natural identity is a value (id, name, index)</td>
+</tr>
+<tr>
+<td><code>ObjectKey(object)</code></td>
+<td>identity is an object instance</td>
+</tr>
+<tr>
+<td><code>UniqueKey()</code></td>
+<td>you want a <em>new</em> state every build (rare, and usually a
+smell)</td>
+</tr>
+<tr>
+<td><code>GlobalKey()</code></td>
+<td>you must reach a widget’s state or position from outside
+(<code>FormState</code>, <code>ScaffoldState</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<p>A <code>GlobalKey</code> must be <strong>unique in the entire
+tree</strong>. Creating one inside <code>build()</code>
+(e.g. <code>key: GlobalKey()</code>) gives you a different key every
+rebuild, so the element is recreated and state is lost; using the same
+<code>GlobalKey</code> in two places throws <em>“Duplicate GlobalKey
+detected in widget tree”</em>.</p>
+</div>
+<div class="exam">
+<p>Part C often shows a <code>Form</code> whose key is created inside
+<code>build()</code>. The fix is to make it a <code>final</code> field
+of the <code>State</code>:
+<code>final _formKey = GlobalKey&lt;FormState&gt;();</code>. Same for
+<code>TextEditingController</code> and <code>AnimationController</code>
+— they belong to the state, not to the build method.</p>
+</div>
+<h2 id="lifecycle-what-happens-from-birth-to-death">8. Lifecycle: what
+happens from birth to death</h2>
+<h3 id="statelesswidget-the-short-life">8.1 StatelessWidget — the short
+life</h3>
+<p>A stateless widget has exactly two moments:</p>
+<ol type="1">
+<li><strong>Constructor</strong> — receives its <code>final</code>
+fields.</li>
+<li><strong><code>build(context)</code></strong> — returns the
+description. Called again whenever the parent rebuilds or an inherited
+dependency changes.</li>
+</ol>
+<p>There is no <code>dispose</code>, because there is nothing to
+dispose. It holds no mutable state and no resources.</p>
+
+<div class="code-card kind-flutter" id="b01-0306" data-block="b01-0306" data-kind="flutter" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">8.1 StatelessWidget — the short life</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0306" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-kw">class</span> <span class="t-cls">Greeting</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">final</span> <span class="t-kt">String</span> name;
+  <span class="t-kw">const</span> Greeting({<span class="t-kw">super</span>.key, <span class="t-kw">required</span> <span class="t-kw">this</span>.name});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) <span class="t-op">=</span><span class="t-op">&gt;</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Hello, </span><span class="t-st">$</span>name<span class="t-st">&#x27;</span>);
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0306"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0306" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  
+</div>
+<div class="why">
+<p>Why must the fields be <code>final</code>? Because a widget is
+immutable. If you need something that changes, that is <em>state</em>,
+and state belongs in a <code>StatefulWidget</code>’s <code>State</code>
+object — which is exactly why the two classes are separate.</p>
+</div>
+<h3 id="statefulwidget-the-full-life">8.2 StatefulWidget — the full
+life</h3>
+<p>A <code>StatefulWidget</code> is split into two classes on
+purpose:</p>
+<ul>
+<li>the <strong>widget</strong> — immutable configuration, recreated
+constantly;</li>
+<li>the <strong>State</strong> — mutable, long-lived, survives
+rebuilds.</li>
+</ul>
+
+<div class="code-card kind-flutter" id="b01-0327" data-block="b01-0327" data-kind="flutter" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">8.2 StatefulWidget — the full life</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0327" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-kw">class</span> <span class="t-cls">Counter</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> Counter({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>Counter<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _CounterState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_CounterState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>Counter<span class="t-op">&gt;</span> {
+  <span class="t-kt">int</span> count <span class="t-op">=</span> <span class="t-num">0</span>;               <span class="t-c">// &lt;- the state lives HERE, not in the widget</span>
+
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> initState() { <span class="t-kw">super</span>.initState(); }        <span class="t-c">// once</span>
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> dispose() { <span class="t-kw">super</span>.dispose(); }            <span class="t-c">// once, at the end</span>
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Text(<span class="t-st">&#x27;</span><span class="t-st">$</span>count<span class="t-st">&#x27;</span>);
+  }
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0327"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0327" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  
+</div>
+<h3 id="the-order-verified">8.3 The order, verified</h3>
+<p>This is real output from running the widget below in a Flutter test
+(create → rebuild with a new instance → remove):</p>
+
+<div class="code-card kind-diagram" id="b01-0353" data-block="b01-0353" data-kind="diagram" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">8.3 The order, verified</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0353" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>--- first mount
+1 createState
+2 initState
+3 didChangeDependencies
+4 build
+
+--- parent rebuilds, same type and key
+5 didUpdateWidget
+6 build
+
+--- widget removed from the tree
+7 deactivate
+8 dispose</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0353"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0353" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  
+</div>
+<div class="keyidea">
+<p><strong>Mount order:</strong>
+<code>createState → initState → didChangeDependencies → build</code>.<br>
+<strong>Rebuild order:</strong> <code>didUpdateWidget → build</code> (or
+just <code>build</code>).<br> <strong>Unmount order:</strong>
+<code>deactivate → dispose</code>.<br> <code>initState</code> and
+<code>dispose</code> each run <strong>exactly once</strong>;
+<code>build</code> runs many times.</p>
+</div>
+<h3 id="what-each-callback-is-for">8.4 What each callback is for</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Callback</th>
+<th>When it runs</th>
+<th>What you put there</th>
+<th>What you must <strong>not</strong> do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createState()</code></td>
+<td>once, when the element is first created</td>
+<td>return a new <code>State</code> object</td>
+<td>anything expensive</td>
+</tr>
+<tr>
+<td><code>initState()</code></td>
+<td>once, after the state is attached, before the first build</td>
+<td>initialise controllers, start one-off work, read widget fields</td>
+<td><code>context</code> lookups of inherited widgets,
+<code>await</code>, <code>setState</code></td>
+</tr>
+<tr>
+<td><code>didChangeDependencies()</code></td>
+<td>right after <code>initState</code>, and again whenever an inherited
+dependency (Theme, MediaQuery, Provider) changes</td>
+<td>react to inherited data; safe place for <code>context</code>
+reads</td>
+<td>heavy work on every call</td>
+</tr>
+<tr>
+<td><code>build()</code></td>
+<td>every time the element is dirty</td>
+<td>return widgets; compute cheap values</td>
+<td>side effects, <code>setState</code>, creating controllers</td>
+</tr>
+<tr>
+<td><code>didUpdateWidget(old)</code></td>
+<td>parent rebuilt with a new widget of the same type/key</td>
+<td>compare <code>old</code> vs <code>widget</code>, restart animations
+if a field changed</td>
+<td><code>setState</code> (a rebuild is already happening)</td>
+</tr>
+<tr>
+<td><code>deactivate()</code></td>
+<td>element removed from the tree, may be re-inserted</td>
+<td>rare; cleanup that must happen even if re-inserted</td>
+<td><code>context</code> work</td>
+</tr>
+<tr>
+<td><code>dispose()</code></td>
+<td>element permanently removed</td>
+<td>dispose controllers, cancel timers/subscriptions</td>
+<td><code>setState</code>, <code>context</code>, <code>await</code></td>
+</tr>
+<tr>
+<td><code>reassemble()</code></td>
+<td>debug hot reload only</td>
+<td>nothing normally</td>
+<td>rely on it in production</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-initstate-cannot-use-context-for-inherited-widgets">8.5 Why
+<code>initState</code> cannot use <code>context</code> for inherited
+widgets</h3>
+<p>At <code>initState</code> time the element is mounted but its
+<strong>dependencies are not resolved yet</strong> — Flutter has not
+walked up the tree to find the <code>Theme</code>,
+<code>MediaQuery</code> or <code>Provider</code> this widget depends on.
+If you call <code>Theme.of(context)</code> there, you either get an
+error or you register a dependency that will not update.</p>
+<p>Use <code>didChangeDependencies</code> instead — it runs immediately
+after <code>initState</code>, and again whenever those dependencies
+change:</p>
+
+<div class="code-card kind-fragment" id="b01-0395" data-block="b01-0395" data-kind="fragment" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">8.5 Why initState cannot use context for inherited widgets</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0395" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code><span class="t-at">@override</span>
+<span class="t-kt">void</span> didChangeDependencies() {
+  <span class="t-kw">super</span>.didChangeDependencies();
+  <span class="t-kw">final</span> theme <span class="t-op">=</span> Theme.of(context);      <span class="t-c">// safe here</span>
+  _color <span class="t-op">=</span> theme.colorScheme.primary;
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b01-0395"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b01-0395"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0395" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  <div class="cc-output" hidden data-output="b01-0395"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<div class="exam">
+<p>A favourite Part C item: a <code>TextEditingController</code> created
+in <code>build()</code>, or <code>Provider.of(context)</code> inside
+<code>initState</code>. Both are “right idea, wrong place”. Say
+<strong>where</strong> it belongs, not just that it is wrong: controller
+→ <code>State</code> field + <code>dispose</code>; provider lookup →
+<code>didChangeDependencies</code> (or <code>context.read</code> in a
+callback).</p>
+</div>
+<h3 id="setstate-the-rules">8.6 <code>setState</code> — the rules</h3>
+
+<div class="code-card kind-fragment" id="b01-0410" data-block="b01-0410" data-kind="fragment" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">8.6 setState — the rules</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0410" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code>setState(() {
+  count<span class="t-op">+</span><span class="t-op">+</span>;            <span class="t-c">// 1. change the state</span>
+});                   <span class="t-c">// 2. Flutter marks this element dirty and schedules a rebuild</span></code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b01-0410"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b01-0410"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0410" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  <div class="cc-output" hidden data-output="b01-0410"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p>Four rules that are examined constantly:</p>
+<ol type="1">
+<li><strong>Never call <code>setState</code> inside
+<code>build</code>.</strong> <code>build</code> is already the result of
+a rebuild; marking dirty during it throws “setState() or
+markNeedsBuild() called during build”.</li>
+<li><strong>Never call <code>setState</code> after
+<code>dispose</code>.</strong> The element is gone. Guard async
+callbacks with <code>if (!mounted) return;</code>.</li>
+<li><strong><code>setState</code> is synchronous.</strong> Do not
+<code>await</code> inside the closure; change the value, then call
+it.</li>
+<li><strong>Only wrap the mutation</strong>, not the whole method — and
+never do async work inside the closure.</li>
+</ol>
+
+<div class="code-card kind-fragment" id="b01-0423" data-block="b01-0423" data-kind="fragment" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">8.6 setState — the rules</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0423" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code>Future<span class="t-op">&lt;</span><span class="t-kt">void</span><span class="t-op">&gt;</span> load() <span class="t-kw">async</span> {
+  <span class="t-kw">final</span> data <span class="t-op">=</span> <span class="t-kw">await</span> api.fetch();     <span class="t-c">// asynchronous gap</span>
+  <span class="t-kw">if</span> (<span class="t-op">!</span>mounted) <span class="t-kw">return</span>;               <span class="t-c">// the screen may be gone</span>
+  setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _items <span class="t-op">=</span> data);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b01-0423"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b01-0423"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0423" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  <div class="cc-output" hidden data-output="b01-0423"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<h3 id="dispose-the-resources-you-must-release">8.7 Dispose: the
+resources you must release</h3>
+<p>Anything that allocates memory outside the widget must be released,
+or you leak it:</p>
+
+<div class="code-card kind-fragment" id="b01-0435" data-block="b01-0435" data-kind="fragment" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">8.7 Dispose: the resources you must release</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0435" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code><span class="t-kw">late</span> <span class="t-kw">final</span> TextEditingController _controller;
+<span class="t-kw">late</span> <span class="t-kw">final</span> AnimationController _animation;
+<span class="t-kw">late</span> <span class="t-kw">final</span> ScrollController _scroll;
+StreamSubscription<span class="t-op">&lt;</span><span class="t-kt">int</span><span class="t-op">&gt;</span><span class="t-op">?</span> _sub;
+Timer<span class="t-op">?</span> _timer;
+
+<span class="t-at">@override</span>
+<span class="t-kt">void</span> initState() {
+  <span class="t-kw">super</span>.initState();
+  _controller <span class="t-op">=</span> TextEditingController();
+  _animation <span class="t-op">=</span> AnimationController(vsync: <span class="t-kw">this</span>, duration: <span class="t-kw">const</span> Duration(seconds: <span class="t-num">1</span>));
+  _scroll <span class="t-op">=</span> ScrollController();
+}
+
+<span class="t-at">@override</span>
+<span class="t-kt">void</span> dispose() {
+  _controller.dispose();
+  _animation.dispose();
+  _scroll.dispose();
+  _sub<span class="t-op">?</span>.cancel();
+  _timer<span class="t-op">?</span>.cancel();
+  <span class="t-kw">super</span>.dispose();                    <span class="t-c">// always last</span>
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b01-0435"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b01-0435"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0435" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  <div class="cc-output" hidden data-output="b01-0435"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<div class="trap">
+<p>Forgetting <code>dispose()</code> does not crash immediately, so
+beginners think it is optional. It is not: the controller keeps
+listeners alive, the animation keeps ticking, and the widget’s memory is
+never freed. In an exam, “dispose the controller” is usually one of the
+marks in a lifecycle question.</p>
+</div>
+<h3 id="hot-reload-vs-the-lifecycle">8.8 Hot reload vs the
+lifecycle</h3>
+<p>Hot reload does <strong>not</strong> create a new <code>State</code>.
+It calls <code>reassemble()</code> and then <code>build()</code>. That
+is why:</p>
+<ul>
+<li>your counter value survives a hot reload (same element, same
+state);</li>
+<li>changes to <code>initState</code> do <strong>not</strong> take
+effect (it is not called again) — you need a <strong>hot
+restart</strong>;</li>
+<li>a new <code>State</code> field initialised with a value only gets
+that value on restart.</li>
+</ul>
+<h2 id="the-widget-tree-in-motion-the-counter-app-annotated">9. The
+widget tree in motion: the counter app, annotated</h2>
+<p>You will meet this app in Chapter 2. Read it now as a tree exercise,
+not as Dart.</p>
+
+<div class="code-card kind-flutter" id="b01-0477" data-block="b01-0477" data-kind="flutter" data-demo="hot-reload-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">9. The widget tree in motion: the counter app, annotated</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0477" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kt">void</span> main() <span class="t-op">=</span><span class="t-op">&gt;</span> runApp(<span class="t-kw">const</span> MyApp());
+
+<span class="t-kw">class</span> <span class="t-cls">MyApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> MyApp({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> <span class="t-kw">const</span> MaterialApp(
+      home: CounterPage(),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">CounterPage</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> CounterPage({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>CounterPage<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _CounterPageState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_CounterPageState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>CounterPage<span class="t-op">&gt;</span> {
+  <span class="t-kt">int</span> _count <span class="t-op">=</span> <span class="t-num">0</span>;
+
+  <span class="t-kt">void</span> _increment() {
+    setState(() {
+      _count <span class="t-op">=</span> _count <span class="t-op">+</span> <span class="t-num">1</span>;
+    });
+  }
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Counter</span><span class="t-st">&#x27;</span>)),
+      body: Center(
+        child: Text(<span class="t-st">&#x27;</span><span class="t-st">$</span>_count<span class="t-st">&#x27;</span>, style: <span class="t-kw">const</span> TextStyle(fontSize: <span class="t-num">48</span>)),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _increment,
+        child: <span class="t-kw">const</span> Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0477"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0477" title="Hot Reload vs Hot Restart">✨ Hot Reload vs Hot Restart</a></div>
+  
+</div>
+<p>What happens when you tap the button:</p>
+<ol type="1">
+<li>The gesture recogniser calls <code>_increment</code>.</li>
+<li><code>setState</code> runs the closure (<code>_count</code> becomes
+1) and marks <code>_CounterPageState</code>’s element dirty.</li>
+<li>On the next frame, Flutter calls
+<code>_CounterPageState.build()</code> again.</li>
+<li><code>build</code> returns a <strong>new</strong>
+<code>Scaffold</code>, a <strong>new</strong> <code>Center</code>, a
+<strong>new</strong> <code>Text('1')</code>, and so on.</li>
+<li>Flutter walks down, sees <code>Scaffold</code> where a
+<code>Scaffold</code> was, <code>Center</code> where a
+<code>Center</code> was, <code>Text</code> where a <code>Text</code> was
+— same types, same keys → it updates the existing elements and render
+objects.</li>
+<li>Only the <code>Text</code>’s render object actually needs to
+re-lay-out and repaint, because its string changed.</li>
+<li>The screen shows 1.</li>
+</ol>
+<div class="trace">
+<p><strong>Question:</strong> how many times does
+<code>_CounterPageState.initState()</code> run if the user taps the
+button 10 times?</p>
+<p><strong>Answer:</strong> once. <code>setState</code> never recreates
+the state. Only <code>build</code> runs again (11 times in total: 1
+initial + 10 taps).</p>
+</div>
+<h2 id="errors-and-traps-from-this-chapter">10. Errors and traps from
+this chapter</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State resets when you tap something</td>
+<td>widget is being recreated with a different type or key, or the
+<code>State</code> is created in <code>build</code></td>
+<td>keep state in <code>State</code>, keep keys stable</td>
+</tr>
+<tr>
+<td><code>setState() called after dispose()</code></td>
+<td>async callback finished after the screen closed</td>
+<td><code>if (!mounted) return;</code></td>
+</tr>
+<tr>
+<td><code>setState() or markNeedsBuild() called during build</code></td>
+<td>calling <code>setState</code> from inside <code>build</code></td>
+<td>move it to a callback or <code>addPostFrameCallback</code></td>
+</tr>
+<tr>
+<td>Text typed into a list row appears in the wrong row</td>
+<td>list reordered without keys</td>
+<td><code>ValueKey(item.id)</code></td>
+</tr>
+<tr>
+<td><code>Duplicate GlobalKey detected</code></td>
+<td>same <code>GlobalKey</code> used twice</td>
+<td>one key per widget; create it once in <code>State</code></td>
+</tr>
+<tr>
+<td><code>LateInitializationError</code></td>
+<td><code>late</code> field read before assignment</td>
+<td>assign in <code>initState</code></td>
+</tr>
+<tr>
+<td>Infinite rebuild loop / app freezes</td>
+<td><code>setState</code> in <code>build</code>, or a listener that
+calls <code>setState</code> on every notification</td>
+<td>break the cycle; compare before notifying</td>
+</tr>
+<tr>
+<td><code>dependOnInheritedWidgetOfExactType</code> error in
+<code>initState</code></td>
+<td>inherited lookup too early</td>
+<td>move to <code>didChangeDependencies</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="recap">11. Recap</h2>
+<div class="recap">
+<ul>
+<li>Flutter = one Dart codebase + native compilation + its own
+renderer.</li>
+<li>Three approaches: native (two codebases, best feel), web/hybrid (one
+codebase, worst feel), cross-platform (one codebase, compiled; Flutter
+also owns the pixels).</li>
+<li>Architecture layers: <strong>embedder</strong> (OS glue) →
+<strong>engine</strong> (C++: Skia/Impeller, Dart VM, frame loop) →
+<strong>framework</strong> (Dart widgets) + <strong>platform
+channels</strong> for native APIs.</li>
+<li><strong>Widget</strong> = immutable description;
+<strong>element</strong> = long-lived node holding state, and
+<code>BuildContext</code> <em>is</em> the element; <strong>render
+object</strong> = layout/paint/hit-test.</li>
+<li>Rebuild rule: same <code>runtimeType</code> + same <code>key</code>
+→ update in place; otherwise recreate (and lose state).</li>
+<li>Lifecycle:
+<code>createState → initState → didChangeDependencies → build</code>;
+rebuilds add <code>didUpdateWidget</code>; removal is
+<code>deactivate → dispose</code>.</li>
+<li><code>setState</code> marks dirty; never in <code>build</code>,
+never after <code>dispose</code>, guard async with
+<code>mounted</code>.</li>
+<li>Hot reload re-runs <code>build</code> and keeps state; it does not
+re-run <code>initState</code>.</li>
+</ul>
+</div>
+<h2 id="self-test">12. Self-test</h2>
+<p><strong>A. Definitions (answer in 2–3 sentences).</strong></p>
+<ol type="1">
+<li>Define Flutter.</li>
+<li>Compare native, web and cross-platform development.</li>
+<li>What is the difference between a widget and an element?</li>
+<li>What does a render object do that a widget does not?</li>
+<li>Why does Flutter need three trees instead of one?</li>
+</ol>
+<p><strong>B. Predict / explain.</strong></p>
+<ol start="6" type="1">
+<li>A <code>StatefulWidget</code>’s <code>build</code> runs 5 times. How
+many times did <code>initState</code> run? How many <code>State</code>
+objects exist?</li>
+<li>You change a <code>Text</code>’s colour inside
+<code>initState</code> by editing the code and press hot reload. Does
+the colour change? Why?</li>
+<li>A <code>Column</code> shows three <code>NameField</code> widgets
+(stateful, no keys). You reverse the list. What does the user see, and
+why?</li>
+</ol>
+<p><strong>C. Find the error.</strong></p>
+<ol start="9" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b01-0585" data-block="b01-0585" data-kind="flutter" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">12. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0585" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-kw">class</span> <span class="t-cls">_MyState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>MyWidget<span class="t-op">&gt;</span> {
+  <span class="t-kw">final</span> controller <span class="t-op">=</span> TextEditingController();
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> TextField(controller: controller);
+  }
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b01-0585"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0585" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  
+</div>
+<ol start="10" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-fragment" id="b01-0595" data-block="b01-0595" data-kind="fragment" data-demo="lifecycle-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">12. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b01-0595" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code><span class="t-at">@override</span>
+<span class="t-kt">void</span> initState() {
+  <span class="t-kw">super</span>.initState();
+  <span class="t-kw">final</span> theme <span class="t-op">=</span> Theme.of(context);
+  _color <span class="t-op">=</span> theme.colorScheme.primary;
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b01-0595"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b01-0595"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b01-0595" title="StatefulWidget lifecycle machine">✨ StatefulWidget lifecycle machine</a></div>
+  <div class="cc-output" hidden data-output="b01-0595"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<div class="answer">
+<ol type="1">
+<li>Flutter is an open-source UI toolkit from Google that builds mobile,
+web and desktop apps from one Dart codebase. It compiles to native
+machine code and draws every pixel with its own engine, so apps are fast
+and look identical on every platform.</li>
+<li>Native means a separate codebase per platform: best performance and
+device access, highest cost. Web/hybrid runs one web codebase in a
+browser or WebView: cheapest, but slower and less native. Cross-platform
+keeps one codebase and compiles it per platform; Flutter also renders
+its own UI, so performance and appearance match everywhere.</li>
+<li>A widget is an immutable description of part of the UI, recreated on
+every rebuild. An element is the long-lived node that mounts that
+widget, holds its state and position, and is what
+<code>BuildContext</code> refers to.</li>
+<li>Layout (measuring and positioning), painting, and hit-testing. It is
+the only object that knows real sizes and coordinates.</li>
+<li>For performance and correctness: rebuilding cheap descriptions is
+fast, while the expensive element and render trees are reused. It also
+lets state survive rebuilds and lets Flutter update only the parts that
+changed.</li>
+<li><code>initState</code> ran <strong>once</strong>; there is
+<strong>one</strong> <code>State</code> object. Only <code>build</code>
+repeats.</li>
+<li><strong>No.</strong> Hot reload re-runs <code>build</code> and
+<code>reassemble</code>, not <code>initState</code>. You need a hot
+restart (or a full rebuild of that state) for the change to appear.</li>
+<li>The text stays in the same screen positions while the data swaps:
+the first field shows the second name’s text. Without keys Flutter
+matches children by type and position, so it updates the existing
+elements instead of moving them.</li>
+<li>The controller is never disposed. Add <code>dispose()</code> with
+<code>controller.dispose();</code> and call <code>super.dispose()</code>
+last.</li>
+<li><code>context</code>-based inherited lookups are not safe in
+<code>initState</code> because dependencies are not resolved yet. Move
+the lookup to <code>didChangeDependencies</code>.</li>
+</ol>
+</div>
+<p>Next: <strong>Book 2 — Creating a Hello World App</strong>, where
+this tree becomes a real project on disk.</p>
+    </div>
+    <div class="book-pager"><a class="pager prev" href="00.html"><span>← Previous</span><strong>🧭 Study Plan</strong></a><a class="pager next" href="02.html"><span>Next →</span><strong>📱 Hello World Project</strong></a></div>
+    <footer class="site-footer">
+      <p>Book 01 of 7 · Built from <code>src/01_Chapter1_Introducing_Flutter.md</code> · The PDF version stays available in <code>output/</code>.</p>
+      <p><a href="../index.html">Hub</a> · <a href="../demos.html">All simulations</a> · <a href="../library.html">Code library</a> · <a href="../search.html">Search</a></p>
+    </footer>
+  </main>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/catalog.js"></script>
+<script src="../assets/dartlite.js"></script>
+<script src="../assets/widgetmock.js"></script>
+<script src="../assets/demos-core.js"></script>
+<script src="../assets/demos-ch1.js"></script>
+<script src="../assets/demos-ch2.js"></script>
+<script src="../assets/demos-ch3.js"></script>
+<script src="../assets/demos-ch4.js"></script>
+<script src="../assets/demos-ch5.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

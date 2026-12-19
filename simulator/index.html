@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlutterStudy — Interactive Study Hub</title>
+<meta name="description" content="Interactive companion to the Mobile Application Development study notes: eight books, 400+ code simulations and three mock exams.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="hub-page">
+<a class="skip-link" href="#books">Skip to books</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a class="active" href="index.html">Hub</a>
+      <a class="" href="index.html#books">Books</a>
+      <a class="" href="demos.html">Simulations</a>
+      <a class="" href="library.html">Code library</a>
+      <a class="" href="search.html">Search</a>
+    </nav>
+    <a class="top-search" href="search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-kicker">Mobile Application Development · Interactive study companion</div>
+        <h1>Learn Flutter by <em>poking at it.</em></h1>
+        <p class="hero-sub">All eight study-note books in one place — every code example has a simulation you can run, edit or step through, with plain-English explanations of why it behaves that way and what breaks it.</p>
+        <form class="hero-search" action="search.html" method="get">
+          <span class="hs-icon">⌕</span>
+          <input type="search" name="q" placeholder="Search all notes &amp; code: keys, Provider, setState, overflow…" aria-label="Search notes and code">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="books/00.html">Start with the study plan</a>
+          <a class="btn btn-ghost-light btn-lg" href="demos.html">✦ Explore 22 interactive simulations</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone phone-hero">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="ph-appbar">FlutterStudy</div>
+            <div class="ph-body">
+              <div class="ph-bubble">Why did it rebuild?</div>
+              <div class="ph-bubble me">setState() → build() → new widgets</div>
+              <div class="ph-bubble">And with Provider?</div>
+              <div class="ph-bubble me">context.watch&lt;Cart&gt;() marks only this widget dirty</div>
+              <div class="ph-run">▶ Run simulation</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip chip1">🔑 keys</div>
+        <div class="float-chip chip2">📡 watch vs read</div>
+        <div class="float-chip chip3">📐 Row / Column</div>
+        <div class="float-chip chip4">🧪 tests</div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><strong>8</strong><span>books, fully online</span></div>
+      <div><strong>417</strong><span>code examples catalogued</span></div>
+      <div><strong>22</strong><span>guided simulations</span></div>
+      <div><strong>3</strong><span>full mock exams</span></div>
+      <div><strong>100%</strong><span>offline-friendly</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="books">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">The full library</div>
+        <h2>Eight books, one place</h2>
+        <p>Read each book online exactly as it appears in the PDF — with every code block turned into a live example. The original PDFs stay one click away.</p>
+      </div>
+      <a class="btn" href="library.html">Browse all 417 code examples →</a>
+    </div>
+    <div class="book-grid">
+<article class="book-card" style="--accent:#2f6db3">
+  <div class="bc-top">
+    <span class="bc-num">00</span>
+    <span class="bc-icon">🧭</span>
+  </div>
+  <h3>Study Plan</h3>
+  <p class="bc-blurb">How to use the pack, the exam blueprint, a 7-day schedule and model answers.</p>
+  <div class="bc-meta"><span>10 pages</span><span>3 code examples</span><span>1 guided sims</span></div>
+  <div class="bc-actions">
+    <a class="btn btn-primary" href="books/00.html">Read online</a>
+    <a class="btn" href="../output/00_Study_Plan.pdf" target="_blank" rel="noopener">PDF ↗</a>
+  </div>
+</article>
+<article class="book-card" style="--accent:#1f8a9c">
+  <div class="bc-top">
+    <span class="bc-num">01</span>
+    <span class="bc-icon">🦋</span>
+  </div>
+  <h3>Introducing Flutter</h3>
+  <p class="bc-blurb">Why Flutter exists, the three trees, lifecycle and Hot Reload vs Hot Restart.</p>
+  <div class="bc-meta"><span>16 pages</span><span>18 code examples</span><span>17 guided sims</span></div>
+  <div class="bc-actions">
+    <a class="btn btn-primary" href="books/01.html">Read online</a>
+    <a class="btn" href="../output/01_Chapter1_Introducing_Flutter.pdf" target="_blank" rel="noopener">PDF ↗</a>
+  </div>
+</article>
+<article class="book-card" style="--accent:#2e7d4f">
+  <div class="bc-top">
+    <span class="bc-num">02</span>
+    <span class="bc-icon">📱</span>
+  </div>
+  <h3>Hello World Project</h3>
+  <p class="bc-blurb">Project setup, pubspec.yaml, main()/runApp, keys and the generated app.</p>
+  <div class="bc-meta"><span>13 pages</span><span>11 code examples</span><span>8 guided sims</span></div>
+  <div class="bc-actions">
+    <a class="btn btn-primary" href="books/02.html">Read online</a>
+    <a class="btn" href="../output/02_Chapter2_Hello_World_Project.pdf" target="_blank" rel="noopener">PDF ↗</a>
+  </div>
+</article>
+<article class="book-card" style="--accent:#c98a00">
+  <div class="bc-top">
+    <span class="bc-num">03</span>
+    <span class="bc-icon">🎯</span>
+  </div>
+  <h3>Dart Basics</h3>
+  <p class="bc-blurb">Variables, null safety, operators, control flow, OOP, mixins, async and the event loop.</p>
+  <div class="bc-meta"><span>38 pages</span><span>86 code examples</span><span>16 guided sims</span></div>
+  <div class="bc-actions">
+    <a class="btn btn-primary" href="books/03.html">Read online</a>
+    <a class="btn" href="../output/03_Chapter3_Dart_Basics.pdf" target="_blank" rel="noopener">PDF ↗</a>
+  </div>
+</article>
+<article class="book-card" style="--accent:#b3541e">
+  <div class="bc-top">
+    <span class="bc-num">04</span>
+    <span class="bc-icon">🧱</span>
+  </div>
+  <h3>Common Widgets</h3>
+  <p class="bc-blurb">Container, Text, Row, Column, buttons, scrolling, Stack, SafeArea and layout debugging.</p>
+  <div class="bc-meta"><span>29 pages</span><span>64 code examples</span><span>23 guided sims</span></div>
+  <div class="bc-actions">
+    <a class="btn btn-primary" href="books/04.html">Read online</a>
+    <a class="btn" href="../output/04_Chapter4_Common_Widgets.pdf" target="_blank" rel="noopener">PDF ↗</a>
+  </div>
+</article>
+<article class="book-card" style="--accent:#6a4c93">
+  <div class="bc-top">
+    <span class="bc-num">05</span>
+    <span class="bc-icon">🛠️</span>
+  </div>
+  <h3>Exam Skills</h3>
+  <p class="bc-blurb">Ephemeral vs app state, Provider watch/read, routes, keys, validators, tests and debugging.</p>
+  <div class="bc-meta"><span>37 pages</span><span>62 code examples</span><span>51 guided sims</span></div>
+  <div class="bc-actions">
+    <a class="btn btn-primary" href="books/05.html">Read online</a>
+    <a class="btn" href="../output/05_Exam_Skills.pdf" target="_blank" rel="noopener">PDF ↗</a>
+  </div>
+</article>
+<article class="book-card" style="--accent:#b3245b">
+  <div class="bc-top">
+    <span class="bc-num">06</span>
+    <span class="bc-icon">✍️</span>
+  </div>
+  <h3>Workbook</h3>
+  <p class="bc-blurb">Diagnostic, Drills 1–6, 50 predict-output questions, find-the-error and 20 write-code tasks.</p>
+  <div class="bc-meta"><span>44 pages</span><span>99 code examples</span><span>13 guided sims</span></div>
+  <div class="bc-actions">
+    <a class="btn btn-primary" href="books/06.html">Read online</a>
+    <a class="btn" href="../output/06_Workbook.pdf" target="_blank" rel="noopener">PDF ↗</a>
+  </div>
+</article>
+<article class="book-card" style="--accent:#10233b">
+  <div class="bc-top">
+    <span class="bc-num">07</span>
+    <span class="bc-icon">🏁</span>
+  </div>
+  <h3>Mock Exams</h3>
+  <p class="bc-blurb">Three full 100-mark, 90-minute papers with answer keys, marking schemes and a score tracker.</p>
+  <div class="bc-meta"><span>43 pages</span><span>74 code examples</span><span>55 guided sims</span></div>
+  <div class="bc-actions">
+    <a class="btn btn-primary" href="books/07.html">Read online</a>
+    <a class="btn" href="../output/07_Mock_Exams.pdf" target="_blank" rel="noopener">PDF ↗</a>
+  </div>
+</article></div>
+  </section>
+
+  <section class="section section-alt" id="simulations">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Learn by changing things</div>
+        <h2>Guided interactive simulations</h2>
+        <p>Each simulation isolates one idea from the notes: press buttons, drag sliders, break things on purpose, and watch the output, widget tree or error message change.</p>
+      </div>
+      <a class="btn" href="demos.html">See all 22 simulations →</a>
+    </div>
+    <div class="demo-grid">
+<a class="demo-card" href="sim.html?demo=layers" style="--accent:#1f8a9c">
+  <div class="dc-icon">🧅</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Book 01 · Introducing Flutter</div>
+    <h3>Three layers of Flutter</h3>
+    <p>Tap each layer (Framework, Engine, Platform) to see its job, then press “Render a frame” to watch a tap travel down and pixels travel up.</p>
+    <div class="dc-tags"><span>architecture</span><span>Chapter 1</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=three-trees" style="--accent:#1f8a9c">
+  <div class="dc-icon">🌳</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Book 01 · Introducing Flutter</div>
+    <h3>Widget → Element → RenderObject</h3>
+    <p>See the same screen as three trees. Press “Rebuild” to watch the widget tree get replaced while elements and render objects are reused.</p>
+    <div class="dc-tags"><span>widgets</span><span>elements</span><span>Chapter 1</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=hello-widget" style="--accent:#1f8a9c">
+  <div class="dc-icon">👋</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Book 01 · Introducing Flutter</div>
+    <h3>Declarative UI: build &amp; rebuild</h3>
+    <p>Edit the greeting and toggle settings — the whole screen is rebuilt from scratch as a new widget description, while the phone stays on screen.</p>
+    <div class="dc-tags"><span>widgets</span><span>build</span><span>Chapter 1–2</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=keys-lab" style="--accent:#1f8a9c">
+  <div class="dc-icon">🔑</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Book 01 · Introducing Flutter</div>
+    <h3>Keys &amp; the reorder bug</h3>
+    <p>Two text fields, a list you can reorder. Toggle keys on/off and see why typed text sticks to the wrong row without ValueKey.</p>
+    <div class="dc-tags"><span>keys</span><span>state</span><span>Chapter 1 &amp; 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=lifecycle-lab" style="--accent:#1f8a9c">
+  <div class="dc-icon">🔄</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Book 01 · Introducing Flutter</div>
+    <h3>StatefulWidget lifecycle machine</h3>
+    <p>Trigger mount, parent rebuild, setState, removal and hot reload. Watch every callback run in order and what each one is allowed to do.</p>
+    <div class="dc-tags"><span>lifecycle</span><span>setState</span><span>dispose</span><span>Chapter 1</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=hot-reload-lab" style="--accent:#1f8a9c">
+  <div class="dc-icon">⚡</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Book 01 · Introducing Flutter</div>
+    <h3>Hot Reload vs Hot Restart</h3>
+    <p>Change code, then choose Hot Reload, Hot Restart or full rebuild and see which state survives and which lifecycle callbacks fire.</p>
+    <div class="dc-tags"><span>hot reload</span><span>state</span><span>Chapter 2</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a></div>
+  </section>
+
+  <section class="section" id="exam">
+    <div class="exam-band">
+      <div class="eb-copy">
+        <div class="eyebrow light">Exam mode</div>
+        <h2>Sit a full mock, then mark it yourself</h2>
+        <p>Three complete 100-mark, 90-minute papers in the real Parts A–E format, each with a detailed answer key and marking scheme. Every code answer links straight to the matching simulation.</p>
+        <div class="eb-actions">
+          <a class="btn btn-light" href="books/07.html#paper-1-foundations-paper-chapters-14">Mock Exams online</a>
+          <a class="btn btn-ghost-light" href="../output/07_Mock_Exams.pdf" target="_blank" rel="noopener">Print PDF (43 pages)</a>
+        </div>
+      </div>
+      <div class="eb-papers">
+        <a href="books/07.html#paper-1-foundations-paper-chapters-14"><span>Paper 1</span>Foundations <em>Chapters 1–4</em></a>
+        <a href="books/07.html#paper-2-sample-simulation-all-sample-exam-topics"><span>Paper 2</span>Sample Simulation <em>all sample-exam topics</em></a>
+        <a href="books/07.html#paper-3-integration-challenge-all-topics-harder"><span>Paper 3</span>Integration Challenge <em>harder, mixed</em></a>
+        <a href="books/06.html"><span>Practice</span>Workbook drills <em>150+ exercises</em></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="pdfs">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Print versions</div>
+        <h2>The original PDFs</h2>
+        <p>Every PDF remains in <code>study-notes/output/</code> and opens in a new tab. The HTML books are generated from the same source files, so they stay in sync.</p>
+      </div>
+    </div>
+    <div class="pdf-grid"><a href="../output/00_Study_Plan.pdf" target="_blank" rel="noopener"><span>00</span>Study Plan <em>.pdf</em></a><a href="../output/01_Chapter1_Introducing_Flutter.pdf" target="_blank" rel="noopener"><span>01</span>Introducing Flutter <em>.pdf</em></a><a href="../output/02_Chapter2_Hello_World_Project.pdf" target="_blank" rel="noopener"><span>02</span>Hello World Project <em>.pdf</em></a><a href="../output/03_Chapter3_Dart_Basics.pdf" target="_blank" rel="noopener"><span>03</span>Dart Basics <em>.pdf</em></a><a href="../output/04_Chapter4_Common_Widgets.pdf" target="_blank" rel="noopener"><span>04</span>Common Widgets <em>.pdf</em></a><a href="../output/05_Exam_Skills.pdf" target="_blank" rel="noopener"><span>05</span>Exam Skills <em>.pdf</em></a><a href="../output/06_Workbook.pdf" target="_blank" rel="noopener"><span>06</span>Workbook <em>.pdf</em></a><a href="../output/07_Mock_Exams.pdf" target="_blank" rel="noopener"><span>07</span>Mock Exams <em>.pdf</em></a></div>
+  </section>
+</main>
+<footer class="site-footer site-footer-wide">
+  <div>
+    <strong>FlutterStudy</strong> — interactive companion to the Mobile Application Development notes.
+    <span class="muted">The eight PDFs in <code>output/</code> remain the print version.</span>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Hub</a>
+    <a href="index.html#books">All books</a>
+    <a href="demos.html">Simulations</a>
+    <a href="library.html">Code library</a>
+    <a href="search.html">Search</a>
+  </div>
+</footer>
+<script src="assets/catalog.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

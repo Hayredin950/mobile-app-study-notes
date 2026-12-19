@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 — Creating a Hello World App · Study Hub</title>
+<meta name="description" content="Install once, create a project you understand file by file, run it, and master Hot Reload — the feature that changes how you write code.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="book-page" data-book="02">
+<a class="skip-link" href="#book-body">Skip to content</a>
+<div class="read-progress"><span id="readBar"></span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a class="" href="../index.html">Hub</a>
+      <a class="active" href="../index.html#books">Books</a>
+      <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../library.html">Code library</a>
+      <a class="" href="../search.html">Search</a>
+    </nav>
+    <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+  </div>
+</header>
+<div class="mobile-bar">
+  <button class="toc-toggle" type="button" aria-label="Open contents">☰ Contents</button>
+  <span class="mobile-title">📱 Hello World Project</span>
+  <a class="mobile-pdf" href="../../output/02_Chapter2_Hello_World_Project.pdf" target="_blank" rel="noopener">PDF</a>
+</div>
+<div class="book-shell">
+  <aside class="book-side" id="bookSide">
+    <div class="side-head">
+      <div class="side-kicker">Book 02 · 13 pages</div>
+      <div class="side-title">📱 Hello World Project</div>
+      <div class="side-actions">
+        <a href="../index.html">← All books</a>
+        <a href="../../output/02_Chapter2_Hello_World_Project.pdf" target="_blank" rel="noopener">PDF ↗</a>
+      </div>
+    </div>
+    <nav class="side-toc"><div class="toc-label">Contents</div><ul>
+<li><a href="#what-the-exam-asks-from-this-chapter"
+id="toc-what-the-exam-asks-from-this-chapter">1. What the exam asks from
+this chapter</a></li>
+<li><a href="#setting-up-a-project" id="toc-setting-up-a-project">2.
+Setting up a project</a>
+<ul>
+<li><a href="#the-three-tools-you-need"
+id="toc-the-three-tools-you-need">2.1 The three tools you need</a></li>
+<li><a href="#the-commands-in-order" id="toc-the-commands-in-order">2.2
+The commands, in order</a></li>
+<li><a href="#what-flutter-create-generated"
+id="toc-what-flutter-create-generated">2.3 What
+<code>flutter create</code> generated</a></li>
+</ul></li>
+<li><a href="#pubspec.yaml-the-project-manifest"
+id="toc-pubspec.yaml-the-project-manifest">3. <code>pubspec.yaml</code>,
+the project manifest</a></li>
+<li><a href="#the-generated-hello-world-line-by-line"
+id="toc-the-generated-hello-world-line-by-line">4. The generated Hello
+World, line by line</a>
+<ul>
+<li><a href="#what-each-widget-is-for"
+id="toc-what-each-widget-is-for">4.1 What each widget is for</a></li>
+<li><a href="#your-own-hello-world-write-this-today"
+id="toc-your-own-hello-world-write-this-today">4.2 Your own “Hello
+World” (write this today)</a></li>
+</ul></li>
+<li><a href="#running-in-debug-mode" id="toc-running-in-debug-mode">5.
+Running in debug mode</a></li>
+<li><a href="#hot-reload-the-superpower"
+id="toc-hot-reload-the-superpower">6. Hot Reload — the superpower</a>
+<ul>
+<li><a href="#what-it-actually-does" id="toc-what-it-actually-does">6.1
+What it actually does</a></li>
+<li><a href="#hot-reload-vs-hot-restart-vs-full-restart"
+id="toc-hot-reload-vs-hot-restart-vs-full-restart">6.2 Hot Reload vs Hot
+Restart vs Full Restart</a></li>
+<li><a href="#changes-hot-reload-does-apply"
+id="toc-changes-hot-reload-does-apply">6.3 Changes Hot Reload
+<strong>does</strong> apply</a></li>
+<li><a href="#changes-hot-reload-does-not-apply-need-restart"
+id="toc-changes-hot-reload-does-not-apply-need-restart">6.4 Changes Hot
+Reload does <strong>not</strong> apply (need restart)</a></li>
+<li><a href="#reload-and-the-lifecycle-in-one-picture"
+id="toc-reload-and-the-lifecycle-in-one-picture">6.5 Reload and the
+lifecycle in one picture</a></li>
+</ul></li>
+<li><a href="#project-structure-the-professional-standard"
+id="toc-project-structure-the-professional-standard">7. Project
+structure: the professional standard</a>
+<ul>
+<li><a href="#feature-first-vs-layer-first"
+id="toc-feature-first-vs-layer-first">7.1 Feature-first vs
+layer-first</a></li>
+<li><a href="#the-rules-that-matter" id="toc-the-rules-that-matter">7.2
+The rules that matter</a></li>
+<li><a href="#state-management-and-tooling-from-the-deck"
+id="toc-state-management-and-tooling-from-the-deck">7.3 State management
+and tooling (from the deck)</a></li>
+</ul></li>
+<li><a href="#vs-code-superpowers" id="toc-vs-code-superpowers">8. VS
+Code superpowers</a></li>
+<li><a href="#errors-and-traps-from-this-chapter"
+id="toc-errors-and-traps-from-this-chapter">9. Errors and traps from
+this chapter</a></li>
+<li><a href="#recap" id="toc-recap">10. Recap</a></li>
+<li><a href="#self-test" id="toc-self-test">11. Self-test</a></li>
+</ul></nav>
+  </aside>
+  <div class="side-scrim" id="sideScrim"></div>
+  <main class="book-main" id="book-main">
+    <header class="book-cover" style="--accent:#2e7d4f">
+      <div class="cover-kicker">Book 2 · Chapter 2</div>
+      <h1>Chapter 2 — Creating a Hello World App</h1>
+      <p class="cover-sub">Install once, create a project you understand file by file, run it, and master Hot Reload — the feature that changes how you write code.</p>
+      <div class="cover-grid">
+        <div class="cover-meta"><h4>At a glance</h4><p><strong>Exam topics:</strong> setting up the project · using Hot Reload&lt;br&gt;<br><strong>Also from the class deck:</strong> project structure, feature-first architecture, VS Code tools&lt;br&gt;<br><strong>Paper parts:</strong> A (hot reload vs restart), B (what updates), C (project config errors), D (project skeleton)</p></div>
+        <div class="cover-box"><h4>What you will be able to do</h4><p>After this book you can create a project from an empty folder, explain what every generated file is for, and state exactly which code changes Hot Reload applies and which need a restart.</p></div>
+      </div>
+      <div class="cover-actions">
+        <a class="btn btn-primary" href="../sim.html?book=02">✦ Browse simulations in this book</a>
+        <a class="btn" href="../../output/02_Chapter2_Hello_World_Project.pdf" target="_blank" rel="noopener">Download PDF (A4)</a>
+        <span class="cover-count">11 code examples · 8 guided simulations</span>
+      </div>
+    </header>
+    <div class="book-content">
+<p>A Flutter app is not magic. It is a folder
+with a <code>pubspec.yaml</code> at the root, a <code>lib/</code> folder
+holding Dart code, one or more <strong>platform folders</strong>
+(<code>android/</code>, <code>ios/</code>, <code>web/</code>, …)
+generated for you, and a <code>test/</code> folder. This chapter sets
+that folder up and explains every piece of it.</p>
+<h2 id="what-the-exam-asks-from-this-chapter">1. What the exam asks from
+this chapter</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Likely question</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setting up the project</td>
+<td>Name the files/folders and what they do; what
+<code>pubspec.yaml</code> is for</td>
+<td>§2–§5</td>
+</tr>
+<tr>
+<td>Using Hot Reload</td>
+<td>Part A: hot reload vs hot restart; Part B: will the screen update
+after this change?</td>
+<td>§6</td>
+</tr>
+<tr>
+<td>(Deck) project structure</td>
+<td>Why <code>lib/src</code>? feature-first vs layer-first; the
+dependency rule</td>
+<td>§7</td>
+</tr>
+<tr>
+<td>(Deck) VS Code</td>
+<td>command palette, extensions, automation</td>
+<td>§8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="setting-up-a-project">2. Setting up a project</h2>
+<h3 id="the-three-tools-you-need">2.1 The three tools you need</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it is</th>
+<th>Check it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flutter SDK</strong></td>
+<td>the framework + engine + <code>flutter</code> command</td>
+<td><code>flutter --version</code></td>
+</tr>
+<tr>
+<td><strong>Dart SDK</strong></td>
+<td>bundled inside the Flutter SDK — you do not install it
+separately</td>
+<td><code>dart --version</code></td>
+</tr>
+<tr>
+<td><strong>An editor</strong></td>
+<td>VS Code (with the Flutter extension) or Android Studio</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>You also need either a <strong>device/emulator</strong> (Android
+Studio’s Device Manager, Xcode’s simulator) or a target that runs on
+your computer, such as <strong>Chrome</strong> or
+<strong>Linux/Windows/macOS desktop</strong>.</p>
+<h3 id="the-commands-in-order">2.2 The commands, in order</h3>
+
+<div class="code-card kind-shell" id="b02-0027" data-block="b02-0027" data-kind="shell" data-demo="cli-terminal">
+  <div class="cc-head">
+    <span class="cc-lang lang-shell">Terminal</span>
+    <span class="cc-ctx">2.2 The commands, in order</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0027" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-shell"><code>flutter doctor          <span class="t-c"># 1. check the install; green ticks = ready
+</span>flutter doctor --android-licenses   <span class="t-c"># 2. accept Android SDK licences once
+</span>flutter devices         <span class="t-c"># 3. list connected devices/emulators
+</span>flutter create my_app   <span class="t-c"># 4. create a new project folder called my_app
+</span><span class="t-fn">cd</span> my_app
+flutter run             <span class="t-c"># 5. build, install and launch (debug mode)
+</span></code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0027"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0027" title="Flutter CLI terminal">✨ Flutter CLI terminal</a></div>
+  
+</div>
+<div class="note">
+<p>The project name must be <strong>lowercase with underscores</strong>
+(<code>my_app</code>, not <code>My App</code>). This is not cosmetic:
+the name becomes a Dart package name, and Dart package names must be
+<code>lower_snake_case</code>.</p>
+</div>
+<p>In VS Code you can avoid the terminal: <strong>Ctrl+Shift+P →
+Flutter: New Project → Application</strong>, pick a folder, type a
+name.</p>
+<h3 id="what-flutter-create-generated">2.3 What
+<code>flutter create</code> generated</h3>
+
+<div class="code-card kind-diagram" id="b02-0044" data-block="b02-0044" data-kind="diagram" data-demo="project-explorer">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">2.3 What flutter create generated</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0044" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>my_app/
+├── lib/                    &lt;- YOUR DART CODE LIVES HERE
+│   └── main.dart           &lt;- the entry point
+├── test/                   &lt;- automated tests
+│   └── widget_test.dart
+├── pubspec.yaml            &lt;- project manifest (name, dependencies, assets)
+├── pubspec.lock            &lt;- exact resolved versions (generated, do not edit)
+├── analysis_options.yaml   &lt;- lint rules that warn about bad code
+├── android/  ios/  linux/  macos/  web/  windows/
+│                           &lt;- one folder per platform (&quot;runners&quot; + embedders)
+├── README.md
+├── .metadata               &lt;- Flutter&#x27;s record of this project&#x27;s type
+└── .gitignore</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0044"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0044" title="Project structure explorer">✨ Project structure explorer</a></div>
+  
+</div>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+<th>Do you edit it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lib/main.dart</code></td>
+<td>Dart source; entry point <code>main()</code></td>
+<td><strong>Yes — daily</strong></td>
+</tr>
+<tr>
+<td><code>pubspec.yaml</code></td>
+<td>name, version, SDK constraint, dependencies, assets</td>
+<td><strong>Yes — when adding packages/assets</strong></td>
+</tr>
+<tr>
+<td><code>pubspec.lock</code></td>
+<td>the exact versions <code>flutter pub get</code> resolved</td>
+<td>No — generated</td>
+</tr>
+<tr>
+<td><code>analysis_options.yaml</code></td>
+<td>which <code>flutter_lints</code> warnings are on</td>
+<td>Rarely</td>
+</tr>
+<tr>
+<td><code>test/</code></td>
+<td>unit and widget tests</td>
+<td><strong>Yes — you will write tests here</strong></td>
+</tr>
+<tr>
+<td><code>android/</code>, <code>ios/</code>, <code>web/</code>, …</td>
+<td>native runner projects; Flutter puts the embedder here</td>
+<td>Only for native config (permissions, icons, signing)</td>
+</tr>
+<tr>
+<td><code>.dart_tool/</code>, <code>build/</code></td>
+<td>generated caches and build output</td>
+<td>Never</td>
+</tr>
+</tbody>
+</table>
+<div class="why">
+<p>Why are there six platform folders if you only wrote Dart? Because
+the Flutter engine must be <em>embedded</em> into each platform; each
+folder holds the tiny native “runner” that creates the window and starts
+the engine (Chapter 1 §4). Your Dart code is 99 % of the app; those
+folders are 1 % native glue.</p>
+</div>
+<h2 id="pubspec.yaml-the-project-manifest">3. <code>pubspec.yaml</code>,
+the project manifest</h2>
+<p>This file answers four questions: <em>What is this package called?
+Which Dart SDK does it need? Which packages does it depend on? Which
+assets ship with it?</em></p>
+
+<div class="code-card kind-yaml" id="b02-0078" data-block="b02-0078" data-kind="yaml" data-demo="pubspec-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-yaml">YAML</span>
+    <span class="cc-ctx">3. pubspec.yaml, the project manifest</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0078" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-yaml"><code><span class="t-kw">name</span>: <span class="t-st">my_app</span>                     <span class="t-c"># the package name (snake_case)</span>
+<span class="t-kw">description</span>: &quot;A new Flutter project.&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;               <span class="t-c"># not published to pub.dev</span>
+<span class="t-kw">version</span>: <span class="t-st">1.0.0+1</span>                 <span class="t-c"># 1.0.0 = version, +1 = build number</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.0</span>                   <span class="t-c"># allowed Dart SDK versions</span>
+
+<span class="t-kw">dependencies</span>:                    <span class="t-c"># needed by the app at runtime</span>
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>                 <span class="t-c"># always present</span>
+  <span class="t-kw">cupertino_icons</span>: <span class="t-st">^1.0.8</span>        <span class="t-c"># iOS-style icons</span>
+
+<span class="t-kw">dev_dependencies</span>:                <span class="t-c"># needed only for development/tests</span>
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>                 <span class="t-c"># the test framework</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>          <span class="t-c"># lint rules</span>
+
+<span class="t-kw">flutter</span>:                         <span class="t-c"># Flutter-specific configuration</span>
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span>     <span class="t-c"># required for Material icons AND MaterialApp</span>
+  <span class="t-kw">assets</span>:
+    - <span class="t-st">assets/images/logo.png</span>     <span class="t-c"># every asset you use MUST be listed</span></code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0078"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0078" title="pubspec.yaml anatomy">✨ pubspec.yaml anatomy</a></div>
+  
+</div>
+<p>Three rules that cause most “my project is broken” moments:</p>
+<ol type="1">
+<li><strong>Indentation matters.</strong> YAML uses spaces, never tabs.
+<code>assets:</code> must be indented under <code>flutter:</code>.</li>
+<li><strong>Every asset must be listed</strong> (the folder, or each
+file). After editing, run <code>flutter pub get</code>.</li>
+<li><strong>Packages come from pub.dev</strong>, are added by name, and
+the resolved versions are written to <code>pubspec.lock</code>. Commit
+<code>pubspec.yaml</code> and <code>pubspec.lock</code>; never hand-edit
+the lock.</li>
+</ol>
+
+<div class="code-card kind-shell" id="b02-0109" data-block="b02-0109" data-kind="shell" data-demo="cli-terminal">
+  <div class="cc-head">
+    <span class="cc-lang lang-shell">Terminal</span>
+    <span class="cc-ctx">3. pubspec.yaml, the project manifest</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0109" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-shell"><code>flutter pub add provider        <span class="t-c"># adds the package to dependencies and resolves it
+</span>flutter pub get                 <span class="t-c"># re-resolves after editing pubspec.yaml by hand
+</span>flutter pub remove provider     <span class="t-c"># removes it
+</span></code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0109"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0109" title="Flutter CLI terminal">✨ Flutter CLI terminal</a></div>
+  
+</div>
+<div class="trap">
+<p>Adding a package to <code>pubspec.yaml</code> and forgetting
+<code>flutter pub get</code> gives <em>“Target of URI doesn’t exist:
+‘package:provider/…’”</em>. Adding an asset and forgetting to restart
+gives <em>“Unable to load asset”</em>. Both are configuration errors,
+not code errors — check <code>pubspec.yaml</code> first.</p>
+</div>
+<h2 id="the-generated-hello-world-line-by-line">4. The generated Hello
+World, line by line</h2>
+
+<div class="code-card kind-flutter" id="b02-0121" data-block="b02-0121" data-kind="flutter" data-demo="hello-widget">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">4. The generated Hello World, line by line</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0121" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;     <span class="t-c">// the Material Design widget library</span>
+
+<span class="t-kt">void</span> main() {                                <span class="t-c">// entry point, where the app starts</span>
+  runApp(<span class="t-kw">const</span> MyApp());                     <span class="t-c">// hands the root widget to the engine</span>
+}
+
+<span class="t-kw">class</span> <span class="t-cls">MyApp</span> <span class="t-kw">extends</span> StatelessWidget {        <span class="t-c">// the root of your widget tree</span>
+  <span class="t-kw">const</span> MyApp({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> MaterialApp(                      <span class="t-c">// supplies theme, navigation, Directionality</span>
+      title: <span class="t-st">&#x27;</span><span class="t-st">Flutter Demo</span><span class="t-st">&#x27;</span>,
+      theme: ThemeData(                      <span class="t-c">// colours, typography, shapes</span>
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
+      home: <span class="t-kw">const</span> MyHomePage(title: <span class="t-st">&#x27;</span><span class="t-st">Flutter Demo Home Page</span><span class="t-st">&#x27;</span>),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">MyHomePage</span> <span class="t-kw">extends</span> StatefulWidget {    <span class="t-c">// a screen that changes over time</span>
+  <span class="t-kw">const</span> MyHomePage({<span class="t-kw">super</span>.key, <span class="t-kw">required</span> <span class="t-kw">this</span>.title});
+  <span class="t-kw">final</span> <span class="t-kt">String</span> title;                        <span class="t-c">// configuration passed in by the parent</span>
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>MyHomePage<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _MyHomePageState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_MyHomePageState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>MyHomePage<span class="t-op">&gt;</span> {
+  <span class="t-kt">int</span> _counter <span class="t-op">=</span> <span class="t-num">0</span>;                          <span class="t-c">// STATE lives in the State object</span>
+
+  <span class="t-kt">void</span> _incrementCounter() {
+    setState(() {                            <span class="t-c">// &quot;state changed, rebuild me&quot;</span>
+      _counter<span class="t-op">+</span><span class="t-op">+</span>;
+    });
+  }
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(                         <span class="t-c">// the standard page skeleton</span>
+      appBar: AppBar(title: Text(widget.title)),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">You have pushed the button this many times:</span><span class="t-st">&#x27;</span>),
+            Text(<span class="t-st">&#x27;</span><span class="t-st">$</span>_counter<span class="t-st">&#x27;</span>, style: Theme.of(context).textTheme.headlineMedium),
+          ],
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _incrementCounter,
+        tooltip: <span class="t-st">&#x27;</span><span class="t-st">Increment</span><span class="t-st">&#x27;</span>,
+        child: <span class="t-kw">const</span> Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0121"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0121" title="Declarative UI: build &amp; rebuild">✨ Declarative UI: build &amp; rebuild</a></div>
+  
+</div>
+<h3 id="what-each-widget-is-for">4.1 What each widget is for</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Widget</th>
+<th>Role</th>
+<th>If you remove it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runApp(...)</code></td>
+<td>inflates the root widget and attaches it to the engine</td>
+<td>nothing appears</td>
+</tr>
+<tr>
+<td><code>MaterialApp</code></td>
+<td>owns the theme, the navigation stack and text direction; enables
+Material widgets</td>
+<td><em>“No Directionality widget found”</em> / no Material
+localisations</td>
+</tr>
+<tr>
+<td><code>Scaffold</code></td>
+<td>page skeleton: app bar, body, FAB, drawer, snack bars</td>
+<td>you must lay everything out by hand</td>
+</tr>
+<tr>
+<td><code>AppBar</code></td>
+<td>the top bar with title and actions</td>
+<td>body starts at the very top</td>
+</tr>
+<tr>
+<td><code>Center</code></td>
+<td>centres its child in the available space</td>
+<td>child sits top-left</td>
+</tr>
+<tr>
+<td><code>Column</code></td>
+<td>stacks children vertically</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Text</code></td>
+<td>draws a styled run of text</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>FloatingActionButton</code></td>
+<td>the round floating button, placed by <code>Scaffold</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p><code>home:</code> is the widget shown first. Instead of
+<code>home:</code> you can use <code>routes:</code> or
+<code>initialRoute:</code> (Book 5, navigation); <code>theme:</code>
+sets the app-wide theme; <code>debugShowCheckedModeBanner: false</code>
+removes the red DEBUG ribbon — you will see it in your lab code.</p>
+</div>
+<h3 id="your-own-hello-world-write-this-today">4.2 Your own “Hello
+World” (write this today)</h3>
+
+<div class="code-card kind-flutter" id="b02-0202" data-block="b02-0202" data-kind="flutter" data-demo="hello-widget">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">4.2 Your own “Hello World” (write this today)</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0202" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-c">// lib/main.dart</span>
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kt">void</span> main() <span class="t-op">=</span><span class="t-op">&gt;</span> runApp(<span class="t-kw">const</span> HelloApp());
+
+<span class="t-kw">class</span> <span class="t-cls">HelloApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> HelloApp({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> <span class="t-kw">const</span> MaterialApp(
+      debugShowCheckedModeBanner: <span class="t-kc">false</span>,
+      home: HelloPage(),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">HelloPage</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> HelloPage({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Hello World</span><span class="t-st">&#x27;</span>)),
+      body: <span class="t-kw">const</span> Center(
+        child: Text(
+          <span class="t-st">&#x27;</span><span class="t-st">Hello, Flutter!</span><span class="t-st">&#x27;</span>,
+          style: TextStyle(fontSize: <span class="t-num">28</span>, fontWeight: FontWeight.bold),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0202"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0202" title="Declarative UI: build &amp; rebuild">✨ Declarative UI: build &amp; rebuild</a></div>
+  
+</div>
+<p>Notice the pattern: <strong>one class builds the app shell
+(<code>MaterialApp</code>), another builds the screen
+(<code>Scaffold</code>)</strong>. Every lab in this course follows that
+pattern — look at <code>lib/main.dart</code> +
+<code>lib/src/home.dart</code> in the provided projects.</p>
+<h2 id="running-in-debug-mode">5. Running in debug mode</h2>
+<p><code>flutter run</code> starts the app in <strong>debug
+mode</strong>:</p>
+<ul>
+<li>Dart runs <strong>JIT</strong> (just-in-time), which is slower but
+lets the VM accept new code while running;</li>
+<li>assertions are on, and the DEBUG banner shows;</li>
+<li><strong>Hot Reload</strong> is available;</li>
+<li>the observatory / DevTools is attached for debugging.</li>
+</ul>
+<p>Release mode (<code>flutter run --release</code> or
+<code>flutter build …</code>) uses <strong>AOT</strong> compilation,
+turns off assertions and hot reload, and is what stores ship.</p>
+<h2 id="hot-reload-the-superpower">6. Hot Reload — the superpower</h2>
+<h3 id="what-it-actually-does">6.1 What it actually does</h3>
+<p>When you save a Dart file while the app is running, Flutter:</p>
+<ol type="1">
+<li><strong>injects</strong> the changed compiled code into the running
+Dart VM (JIT);</li>
+<li>calls <code>reassemble()</code> on every element;</li>
+<li>rebuilds the widget tree from the root — i.e. every
+<code>build()</code> runs again with the new code;</li>
+<li><strong>keeps every <code>State</code> object and its
+values</strong>, so the counter still shows 42, the scroll position
+stays, the form keeps what you typed.</li>
+</ol>
+<p>It is fast (under about 2 seconds) and state-preserving. That is why
+the loop <em>change → save → look</em> feels instant.</p>
+<h3 id="hot-reload-vs-hot-restart-vs-full-restart">6.2 Hot Reload vs Hot
+Restart vs Full Restart</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><strong>Hot Reload</strong></th>
+<th><strong>Hot Restart</strong></th>
+<th><strong>Full Restart</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key</td>
+<td><code>r</code> (or Ctrl+S / save)</td>
+<td><code>R</code> (Capital R)</td>
+<td>stop app, <code>flutter run</code> again</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>~1 s</td>
+<td>a few seconds</td>
+<td>slowest (rebuilds native)</td>
+</tr>
+<tr>
+<td>Code injected</td>
+<td>changed library only</td>
+<td>whole Dart app recompiled</td>
+<td>whole app recompiled, native rebuilt</td>
+</tr>
+<tr>
+<td><code>State</code> preserved?</td>
+<td><strong>YES</strong></td>
+<td><strong>No — app starts from scratch</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>initState</code> runs again?</td>
+<td><strong>No</strong></td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>main()</code> runs again?</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Solves</td>
+<td>UI tweaks, text, colours, build logic</td>
+<td>edits to <code>initState</code>, <code>main</code>, constants,
+globals</td>
+<td>pubspec changes, native code, new plugins/assets</td>
+</tr>
+</tbody>
+</table>
+<div class="def">
+<p><strong>Hot reload</strong> injects updated Dart code into the
+running VM and re-runs <code>build()</code> for you while preserving the
+state of the app — you see UI changes almost instantly without losing
+the current screen. <strong>Hot restart</strong> restarts the Dart part
+of the application from <code>main()</code>, resetting all state, which
+is needed when the change happens before <code>build</code> (for example
+in <code>initState</code>). A <strong>full restart</strong> rebuilds the
+native app and is required for changes to native code, plugins, or the
+<code>pubspec.yaml</code>.</p>
+</div>
+<h3 id="changes-hot-reload-does-apply">6.3 Changes Hot Reload
+<strong>does</strong> apply</h3>
+<p>Anything that is read during <code>build()</code>:</p>
+<ul>
+<li>changing a <code>Text</code> string, style, colour, padding,
+<code>fontSize</code>;</li>
+<li>adding, removing or reordering widgets in <code>build()</code>;</li>
+<li>changing values used in layout;</li>
+<li>fixing a bug in <code>onPressed</code> or any callback (the new
+function is used on the next tap);</li>
+<li>editing a getter or helper method called from
+<code>build()</code>.</li>
+</ul>
+<h3 id="changes-hot-reload-does-not-apply-need-restart">6.4 Changes Hot
+Reload does <strong>not</strong> apply (need restart)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Change</th>
+<th>Why reload misses it</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>void main()</code> body</td>
+<td><code>main</code> is not called again</td>
+<td>Hot <strong>restart</strong> (<code>R</code>)</td>
+</tr>
+<tr>
+<td><code>initState()</code> / <code>didChangeDependencies()</code>
+edits</td>
+<td>they run once per State; the State survives</td>
+<td>Hot <strong>restart</strong></td>
+</tr>
+<tr>
+<td><code>static</code> or global variable initialisers</td>
+<td>already initialised in the VM</td>
+<td>Hot <strong>restart</strong></td>
+</tr>
+<tr>
+<td><code>const</code> values, <code>final</code> top-level fields,
+enums</td>
+<td>compiled constants, baked in</td>
+<td>Hot <strong>restart</strong></td>
+</tr>
+<tr>
+<td>A <code>State</code> field’s initial value
+(<code>int count = 5;</code> → <code>6</code>)</td>
+<td>initialiser ran when the State was created</td>
+<td>Hot <strong>restart</strong></td>
+</tr>
+<tr>
+<td>New assets in <code>pubspec.yaml</code></td>
+<td>asset bundle is only rebuilt on a restart</td>
+<td>stop + <code>flutter run</code> (or <code>R</code>)</td>
+</tr>
+<tr>
+<td>New package in <code>pubspec.yaml</code></td>
+<td>needs <code>flutter pub get</code> + rebuild</td>
+<td><code>flutter pub get</code>, full restart</td>
+</tr>
+<tr>
+<td>Native code (<code>android/</code>, <code>ios/</code>)</td>
+<td>engine and runners are native</td>
+<td>full restart / rebuild</td>
+</tr>
+<tr>
+<td>Changes that need a new <strong>generic type</strong> or
+<code>typedef</code></td>
+<td>type system is fixed for the running VM</td>
+<td>Hot <strong>restart</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<p>You edit <code>initState</code> to change a
+<code>TextEditingController</code>’s initial text, press save, and
+nothing happens. Beginners then “fix” the wrong code for ten minutes.
+The rule: <strong><code>build</code> → reload; anything before
+<code>build</code> → restart.</strong></p>
+</div>
+<div class="why">
+<p>Why does Hot Reload preserve state at all — wouldn’t a restart be
+simpler? Because state is what you are usually testing: you are on a
+screen, halfway through a form, with a list scrolled down, and you want
+to adjust padding. Losing that position every tweak would make the
+design loop painfully slow. Preserving state works because state lives
+in the <strong>element/State</strong> (Chapter 1 §6), not in the widget
+that <code>build()</code> recreates.</p>
+</div>
+<h3 id="reload-and-the-lifecycle-in-one-picture">6.5 Reload and the
+lifecycle in one picture</h3>
+
+<div class="code-card kind-diagram" id="b02-0314" data-block="b02-0314" data-kind="diagram" data-demo="hot-reload-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">6.5 Reload and the lifecycle in one picture</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0314" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>   FLUTTER RUN (debug)
+        │
+        ▼
+  main() → runApp() → root element → createState → initState
+        │                                        │
+        │                                   didChangeDependencies
+        │                                        │
+        │                                     build()
+        │                                        ▲
+   EDIT + SAVE ──► HOT RELOAD  ──► reassemble() ─┘   (State KEPT)
+        │
+        └───────► HOT RESTART ──► main() → … → createState → initState …  (State LOST)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0314"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0314" title="Hot Reload vs Hot Restart">✨ Hot Reload vs Hot Restart</a></div>
+  
+</div>
+<h2 id="project-structure-the-professional-standard">7. Project
+structure: the professional standard</h2>
+<p>Chapter 2’s class deck is really about <strong>how to organise a
+growing Flutter app</strong>. You will not be asked to write a folder
+tree in the exam, but you may be asked to explain <em>why</em>
+<code>lib/src</code> exists or <em>what</em> feature-first means.</p>
+<h3 id="feature-first-vs-layer-first">7.1 Feature-first vs
+layer-first</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><strong>Layer-first</strong></th>
+<th><strong>Feature-first</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Folders</td>
+<td><code>models/</code>, <code>views/</code>, <code>services/</code>,
+<code>widgets/</code></td>
+<td><code>features/auth/</code>, <code>features/cart/</code>,
+<code>features/profile/</code></td>
+</tr>
+<tr>
+<td>All code for one feature lives…</td>
+<td>spread across every folder</td>
+<td>together in one folder</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>tiny apps / demos</td>
+<td>medium and large apps</td>
+</tr>
+<tr>
+<td>Refactoring</td>
+<td>touches many folders</td>
+<td>moves one folder</td>
+</tr>
+<tr>
+<td>Team ownership</td>
+<td>unclear</td>
+<td>one team owns a feature</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Feature-first wins for real apps.</strong> Inside each
+feature you keep its own layers:</p>
+
+<div class="code-card kind-diagram" id="b02-0345" data-block="b02-0345" data-kind="diagram" data-demo="project-explorer">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">7.1 Feature-first vs layer-first</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0345" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>lib/
+├── main.dart                     # only: runApp + app widget
+└── src/
+    ├── app.dart                  # MaterialApp, theme, router
+    ├── features/
+    │   ├── auth/
+    │   │   ├── presentation/     # screens, widgets, controllers/state
+    │   │   ├── domain/           # entities, use cases (pure Dart)
+    │   │   └── data/             # repositories, API clients, models
+    │   └── cart/
+    │       ├── presentation/
+    │       ├── domain/
+    │       └── data/
+    └── shared/
+        ├── widgets/              # buttons, cards, inputs used everywhere
+        ├── theme.dart            # colours, text styles, spacing
+        ├── constants.dart
+        └── routing/app_router.dart</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0345"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0345" title="Project structure explorer">✨ Project structure explorer</a></div>
+  
+</div>
+<h3 id="the-rules-that-matter">7.2 The rules that matter</h3>
+<ul>
+<li><strong>Keep <code>main.dart</code> slim.</strong> It should only
+call <code>runApp</code> with your root widget. Business logic, UI and
+setup belong in <code>src/</code>.</li>
+<li><strong>Put your code in <code>lib/src/</code>.</strong> It removes
+clutter from the root and signals a structured codebase.</li>
+<li><strong>Barrel files:</strong> an <code>index.dart</code> that
+<code>export</code>s the files of a folder, so others write one import
+instead of six.</li>
+</ul>
+
+<div class="code-card kind-fragment" id="b02-0371" data-block="b02-0371" data-kind="fragment" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">7.2 The rules that matter</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0371" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code>  <span class="t-c">// lib/src/features/auth/index.dart</span>
+  <span class="t-kw">export</span> <span class="t-st">&#x27;</span><span class="t-st">presentation/login_page.dart</span><span class="t-st">&#x27;</span>;
+  <span class="t-kw">export</span> <span class="t-st">&#x27;</span><span class="t-st">data/auth_repository.dart</span><span class="t-st">&#x27;</span>;</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b02-0371"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b02-0371"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b02-0371"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<ul>
+<li><strong>Shared code lives in <code>lib/src/shared/</code></strong>:
+reusable widgets, one <code>theme.dart</code>, constants and string
+keys.</li>
+<li><strong>One router file</strong> owns all navigation
+(<code>app_router.dart</code>), not every button pushing routes by
+hand.</li>
+<li><strong>The dependency rule:</strong> presentation may use domain;
+domain never knows about Flutter or the network; data implements
+domain’s repositories. Dependencies point inward.</li>
+</ul>
+<div class="why">
+<p>Why keep domain “pure Dart”? So it can be tested without a widget, an
+emulator or a network — which is exactly the kind of function Part E of
+the exam asks you to write two tests for. The less your logic depends on
+Flutter, the easier it is to test.</p>
+</div>
+<h3 id="state-management-and-tooling-from-the-deck">7.3 State management
+and tooling (from the deck)</h3>
+<p>Modern Flutter teams pair the structure above with a
+<strong>state-management library</strong> — the deck highlights
+<strong>Riverpod</strong> (Book 5 covers the simpler
+<code>Provider</code> you will actually write in the exam):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Riverpod advantage</th>
+<th>Meaning in plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declarative data binding</td>
+<td>widgets rebuild by themselves when data changes — no chains of
+<code>setState</code></td>
+</tr>
+<tr>
+<td>Built-in caching &amp; re-fetching</td>
+<td>a provider computes the value once and caches it; async states are
+handled for you</td>
+</tr>
+<tr>
+<td>Error handling by default</td>
+<td><code>AsyncValue</code> gives data / loading / error states without
+extra flags</td>
+</tr>
+<tr>
+<td><code>riverpod_lint</code></td>
+<td>static analysis warns you about provider misuse</td>
+</tr>
+</tbody>
+</table>
+<p>The deck’s automation rule: if you generate code (for example with
+<code>build_runner</code>), <strong>let a tool regenerate it</strong>
+instead of editing generated files — set up
+<code>build_runner watch</code> and <code>riverpod_lint</code>, and add
+<code>riverpod_lint</code> to <code>analysis_options.yaml</code>. “Don’t
+edit platform code” and “don’t hand-edit generated files” are the same
+principle: generated code is an output, not a source.</p>
+<h2 id="vs-code-superpowers">8. VS Code superpowers</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Command palette</strong> — <code>Ctrl+Shift+P</code></td>
+<td>run <code>Flutter: New Project</code>,
+<code>Flutter: Hot Reload</code>, <code>Flutter: Hot Restart</code>,
+<code>Dart: Format Document</code>, <code>Flutter: Run Tests</code>
+without leaving the keyboard</td>
+</tr>
+<tr>
+<td><strong>Flutter extension</strong></td>
+<td>syntax highlighting, hot reload on save, widget inspector,
+autocomplete</td>
+</tr>
+<tr>
+<td><strong>Dart fix / quick fix</strong> (<code>Ctrl+.</code>)</td>
+<td>offers “Wrap with Column/Widget”, “Convert to StatefulWidget”,
+“Import library” — use it instead of writing boilerplate by hand</td>
+</tr>
+<tr>
+<td><strong>Snippets</strong></td>
+<td>typing <code>stful</code> / <code>stless</code> expands to a
+StatefulWidget / StatelessWidget skeleton</td>
+</tr>
+<tr>
+<td><strong>Flutter DevTools</strong></td>
+<td>widget inspector (look at the real tree), performance overlay,
+memory, network, <strong>debug console</strong> for print output</td>
+</tr>
+<tr>
+<td><strong><code>flutter analyze</code></strong></td>
+<td>catches errors <em>before</em> you run — run it before every
+submission</td>
+</tr>
+<tr>
+<td><strong><code>flutter test</code></strong></td>
+<td>runs your Part E tests</td>
+</tr>
+</tbody>
+</table>
+<div class="exam">
+<p>A practical exam could ask: <em>“Name two things you can do with the
+command palette in VS Code while developing Flutter.”</em> — hot reload
+/ hot restart / new project / open widget inspector / format. Or:
+<em>“Why use <code>flutter analyze</code>?”</em> — to find type and lint
+errors statically, before build time.</p>
+</div>
+<h2 id="errors-and-traps-from-this-chapter">9. Errors and traps from
+this chapter</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Target of URI doesn't exist: 'package:x/...'</code></td>
+<td>package not in <code>pubspec.yaml</code>, or no
+<code>flutter pub get</code></td>
+<td>add dependency / run <code>pub get</code></td>
+</tr>
+<tr>
+<td><code>Error: Unable to load asset: "assets/..."</code></td>
+<td>path typo, not listed in <code>pubspec.yaml</code>, or indentation
+wrong</td>
+<td>match the path exactly, list it under <code>flutter: assets:</code>,
+restart</td>
+</tr>
+<tr>
+<td><code>No Directionality widget found</code></td>
+<td>using <code>Text</code> or Material widgets with no
+<code>MaterialApp</code>/<code>WidgetsApp</code> ancestor</td>
+<td>wrap the root in <code>MaterialApp</code></td>
+</tr>
+<tr>
+<td><code>A RenderFlex overflowed…</code> after adding to the body</td>
+<td>layout problem (Book 4), not project setup</td>
+<td>see Book 4</td>
+</tr>
+<tr>
+<td>Hot reload seems to do nothing</td>
+<td>change was in <code>initState</code>, <code>main</code>, a
+<code>const</code>, a global, or the initial value of a state field</td>
+<td>hot <strong>restart</strong> (<code>R</code>)</td>
+</tr>
+<tr>
+<td>New asset won’t show</td>
+<td>assets need a rebuild</td>
+<td>stop the app and <code>flutter run</code></td>
+</tr>
+<tr>
+<td><code>flutter: command not found</code></td>
+<td>SDK <code>bin</code> not on PATH</td>
+<td>add it to PATH, restart terminal</td>
+</tr>
+<tr>
+<td><code>MissingPluginException</code></td>
+<td>native plugin called without a full restart/rebuild</td>
+<td>rebuild the app</td>
+</tr>
+<tr>
+<td>Android build fails with licences</td>
+<td>licences not accepted</td>
+<td><code>flutter doctor --android-licenses</code></td>
+</tr>
+<tr>
+<td>Project name rejected</td>
+<td>used capitals/spaces</td>
+<td>lowercase <code>snake_case</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="recap">10. Recap</h2>
+<div class="recap">
+<ul>
+<li><strong>Install:</strong> Flutter SDK + editor;
+<code>flutter doctor</code> → <code>flutter create my_app</code> →
+<code>flutter run</code>.</li>
+<li><strong>Project:</strong> <code>lib/</code> code,
+<code>pubspec.yaml</code> manifest (name, SDK, dependencies, assets),
+<code>test/</code>, one folder per platform (native embedder glue),
+<code>analysis_options.yaml</code> lints.</li>
+<li><strong>Manifest rules:</strong> YAML is indentation-sensitive; list
+every asset; <code>flutter pub get</code> after edits;
+<code>uses-material-design: true</code> for Material.</li>
+<li><strong>App shell:</strong> <code>main()</code> →
+<code>runApp</code> → <code>MaterialApp</code> → <code>Scaffold</code> →
+body widgets.</li>
+<li><strong>Hot Reload</strong> (<code>r</code>/save): recompiles
+changed Dart into the running VM and re-runs <code>build()</code>;
+<strong>keeps state</strong>; nothing before <code>build()</code> is
+re-run (no <code>main</code>, no <code>initState</code>).</li>
+<li><strong>Hot Restart</strong> (<code>R</code>): restarts Dart from
+<code>main()</code>; state lost; for
+<code>initState</code>/<code>main</code>/const/global edits.</li>
+<li><strong>Full restart:</strong> for pubspec, assets, plugins, native
+code.</li>
+<li><strong>Structure:</strong> slim <code>main.dart</code>; code in
+<code>lib/src/</code>; feature-first for anything large; presentation →
+domain ← data, with domain pure Dart; shared widgets/theme/routing in
+<code>lib/src/shared/</code>; automate generated code.</li>
+</ul>
+</div>
+<h2 id="self-test">11. Self-test</h2>
+<ol type="1">
+<li><strong>A.</strong> Explain the difference between Hot Reload and
+Hot Restart in two or three sentences.</li>
+<li><strong>B.</strong> You are running the counter app with the value
+7. You edit the text <code>'You have pushed the button'</code> →
+<code>'You pressed it'</code> and save. What does the screen show
+immediately after?</li>
+<li><strong>B.</strong> Same app, value 7. You edit
+<code>int _counter = 0;</code> to <code>int _counter = 100;</code> and
+save (Hot Reload). What is shown? What after a Hot Restart?</li>
+<li><strong>B.</strong> You add <code>provider: ^6.1.2</code> to
+<code>pubspec.yaml</code> and press save (Hot Reload). Will the app
+compile? What should you do?</li>
+<li><strong>C.</strong> A student puts <code>assets/img/logo.png</code>
+in the project and writes
+<code>Image.asset('assets/img/logo.png')</code>. The app throws
+<em>Unable to load asset</em>. Two things may be wrong — name them.</li>
+<li><strong>C.</strong> Find the problem:</li>
+</ol>
+
+<div class="code-card kind-flutter" id="b02-0449" data-block="b02-0449" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">11. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0449" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>   <span class="t-kt">void</span> main() {
+     runApp(Scaffold(body: Text(<span class="t-st">&#x27;</span><span class="t-st">Hi</span><span class="t-st">&#x27;</span>)));
+   }</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0449"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<ol start="7" type="1">
+<li><strong>D.</strong> Complete the manifest so the asset
+<code>assets/images/logo.png</code> ships with the app.</li>
+</ol>
+
+<div class="code-card kind-yaml" id="b02-0455" data-block="b02-0455" data-kind="yaml" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-yaml">YAML</span>
+    <span class="cc-ctx">11. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b02-0455" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-yaml"><code>   <span class="t-kw">flutter</span>:
+     <span class="t-kw">uses-material-design</span>: <span class="t-st">____</span>
+     <span class="t-kw">assets</span>:
+       - <span class="t-st">______________________</span></code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<ol start="8" type="1">
+<li><strong>A.</strong> What is feature-first structure and why is it
+preferred for larger apps?</li>
+</ol>
+<div class="answer">
+<ol type="1">
+<li>Hot Reload injects changed Dart code into the running VM and
+re-executes <code>build()</code>, so UI changes appear in under two
+seconds while the app’s state is preserved. Hot Restart restarts the
+Dart application from <code>main()</code>, which resets all state and is
+required for changes that happen before <code>build()</code> such as
+<code>initState</code> or <code>main()</code>. Neither rebuilds native
+code — that needs a full restart.</li>
+<li>It shows <code>You pressed it</code> together with the counter
+<strong>still showing 7</strong>, because reload re-ran
+<code>build</code> but kept the State.</li>
+<li>After Hot Reload it still shows <strong>7</strong>, because the
+field initialiser is not re-run (the State object survived). After Hot
+Restart it shows <strong>100</strong>, because a brand new State is
+created.</li>
+<li>No. Adding a dependency needs <code>flutter pub get</code> (to
+download and wire the package) followed by a full restart, not just a
+hot reload.</li>
+<li><ol type="a">
+<li>The asset is not listed under <code>flutter: assets:</code> in
+<code>pubspec.yaml</code> (or indentation is wrong); (b) the path string
+does not match the folder exactly (case-sensitive), or the app was only
+hot-reloaded instead of restarted after adding the asset.</li>
+</ol></li>
+<li>There is no <code>MaterialApp</code> (or <code>WidgetsApp</code>)
+above the <code>Scaffold</code>, so there is no
+<code>Directionality</code>, theme or Material localisations. Wrap it:
+<code>runApp(MaterialApp(home: Scaffold(...)))</code>.</li>
+<li><code>true</code> and <code>assets/images/logo.png</code>.</li>
+<li>Code is grouped by feature (auth, cart, profile), with each feature
+holding its own presentation, domain and data files. It is preferred
+because a change to one feature touches one folder, making refactoring,
+testing and team ownership much easier than spreading a feature across
+global <code>models/</code>, <code>views/</code> and
+<code>services/</code> folders.</li>
+</ol>
+</div>
+<p>Next: <strong>Book 3 — Dart Basics</strong>, the biggest book in the
+pack and the home of Part B’s “predict the output”
+questions.</p>
+    </div>
+    <div class="book-pager"><a class="pager prev" href="01.html"><span>← Previous</span><strong>🦋 Introducing Flutter</strong></a><a class="pager next" href="03.html"><span>Next →</span><strong>🎯 Dart Basics</strong></a></div>
+    <footer class="site-footer">
+      <p>Book 02 of 7 · Built from <code>src/02_Chapter2_Hello_World_Project.md</code> · The PDF version stays available in <code>output/</code>.</p>
+      <p><a href="../index.html">Hub</a> · <a href="../demos.html">All simulations</a> · <a href="../library.html">Code library</a> · <a href="../search.html">Search</a></p>
+    </footer>
+  </main>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/catalog.js"></script>
+<script src="../assets/dartlite.js"></script>
+<script src="../assets/widgetmock.js"></script>
+<script src="../assets/demos-core.js"></script>
+<script src="../assets/demos-ch1.js"></script>
+<script src="../assets/demos-ch2.js"></script>
+<script src="../assets/demos-ch3.js"></script>
+<script src="../assets/demos-ch4.js"></script>
+<script src="../assets/demos-ch5.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

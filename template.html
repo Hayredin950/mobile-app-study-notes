@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$title$</title>
+<style>
+$style$
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">$kicker$</div>
+  <h1 class="title">$title$</h1>
+  <div class="subtitle">$subtitle$</div>
+  <div class="rule"></div>
+  <div class="meta">
+$covermeta$
+  </div>
+  <div class="box">
+    <h4>$boxhead$</h4>
+$coverbox$
+  </div>
+</div>
+
+$if(toc)$
+<nav id="TOC" role="doc-toc">
+$table-of-contents$
+</nav>
+$endif$
+
+$body$
+
+</body>
+</html>

@@ -1,0 +1,2937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 — Using Common Widgets · Study Hub</title>
+<meta name="description" content="SafeArea, Container, Text, RichText, Row, Column, buttons, FloatingActionButton, assets and orientation — plus the layout rules that explain every overflow error you will ever meet.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="book-page" data-book="04">
+<a class="skip-link" href="#book-body">Skip to content</a>
+<div class="read-progress"><span id="readBar"></span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a class="" href="../index.html">Hub</a>
+      <a class="active" href="../index.html#books">Books</a>
+      <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../library.html">Code library</a>
+      <a class="" href="../search.html">Search</a>
+    </nav>
+    <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+  </div>
+</header>
+<div class="mobile-bar">
+  <button class="toc-toggle" type="button" aria-label="Open contents">☰ Contents</button>
+  <span class="mobile-title">🧱 Common Widgets</span>
+  <a class="mobile-pdf" href="../../output/04_Chapter4_Common_Widgets.pdf" target="_blank" rel="noopener">PDF</a>
+</div>
+<div class="book-shell">
+  <aside class="book-side" id="bookSide">
+    <div class="side-head">
+      <div class="side-kicker">Book 04 · 29 pages</div>
+      <div class="side-title">🧱 Common Widgets</div>
+      <div class="side-actions">
+        <a href="../index.html">← All books</a>
+        <a href="../../output/04_Chapter4_Common_Widgets.pdf" target="_blank" rel="noopener">PDF ↗</a>
+      </div>
+    </div>
+    <nav class="side-toc"><div class="toc-label">Contents</div><ul>
+<li><a href="#what-the-exam-asks-from-this-chapter"
+id="toc-what-the-exam-asks-from-this-chapter">1. What the exam asks from
+this chapter</a></li>
+<li><a href="#how-to-read-any-flutter-widget-constructor"
+id="toc-how-to-read-any-flutter-widget-constructor">2. How to read any
+Flutter widget constructor</a></li>
+<li><a href="#layout-the-rules-that-explain-every-error"
+id="toc-layout-the-rules-that-explain-every-error">3. Layout: the rules
+that explain every error</a>
+<ul>
+<li><a href="#the-three-constraint-shapes"
+id="toc-the-three-constraint-shapes">3.1 The three constraint
+shapes</a></li>
+<li><a href="#a-worked-example" id="toc-a-worked-example">3.2 A worked
+example</a></li>
+<li><a href="#how-row-and-column-distribute-space"
+id="toc-how-row-and-column-distribute-space">3.3 How <code>Row</code>
+and <code>Column</code> distribute space</a></li>
+<li><a href="#expanded-vs-flexible" id="toc-expanded-vs-flexible">3.4
+<code>Expanded</code> vs <code>Flexible</code></a></li>
+</ul></li>
+<li><a href="#basic-widgets-one-by-one"
+id="toc-basic-widgets-one-by-one">4. Basic widgets, one by one</a>
+<ul>
+<li><a href="#text" id="toc-text">4.1 <code>Text</code></a></li>
+<li><a href="#richtext-and-textspan" id="toc-richtext-and-textspan">4.2
+<code>RichText</code> and <code>TextSpan</code></a></li>
+<li><a href="#container" id="toc-container">4.3
+<code>Container</code></a></li>
+<li><a href="#padding-center-align-sizedbox-divider-icon-spacer"
+id="toc-padding-center-align-sizedbox-divider-icon-spacer">4.4
+<code>Padding</code>, <code>Center</code>, <code>Align</code>,
+<code>SizedBox</code>, <code>Divider</code>, <code>Icon</code>,
+<code>Spacer</code></a></li>
+<li><a href="#expanded-and-flexible-in-practice"
+id="toc-expanded-and-flexible-in-practice">4.5 <code>Expanded</code> and
+<code>Flexible</code> in practice</a></li>
+</ul></li>
+<li><a href="#safearea" id="toc-safearea">5.
+<code>SafeArea</code></a></li>
+<li><a href="#column-and-row-in-detail"
+id="toc-column-and-row-in-detail">6. <code>Column</code> and
+<code>Row</code> in detail</a>
+<ul>
+<li><a href="#the-two-axes" id="toc-the-two-axes">6.1 The two
+axes</a></li>
+<li><a href="#mainaxisalignment-free-space-on-the-main-axis"
+id="toc-mainaxisalignment-free-space-on-the-main-axis">6.2
+<code>mainAxisAlignment</code> (free space on the main axis)</a></li>
+<li><a href="#crossaxisalignment" id="toc-crossaxisalignment">6.3
+<code>crossAxisAlignment</code></a></li>
+<li><a href="#where-all-the-layout-errors-come-from"
+id="toc-where-all-the-layout-errors-come-from">6.4 Where all the layout
+errors come from</a></li>
+<li><a href="#column-row-and-mainaxissize"
+id="toc-column-row-and-mainaxissize">6.5 <code>Column</code> /
+<code>Row</code> and <code>mainAxisSize</code></a></li>
+</ul></li>
+<li><a href="#stack-positioned-and-scrolling"
+id="toc-stack-positioned-and-scrolling">7. <code>Stack</code>,
+<code>Positioned</code>, and scrolling</a>
+<ul>
+<li><a href="#stack" id="toc-stack">7.1 <code>Stack</code></a></li>
+<li><a href="#singlechildscrollview-and-listview"
+id="toc-singlechildscrollview-and-listview">7.2
+<code>SingleChildScrollView</code> and <code>ListView</code></a></li>
+</ul></li>
+<li><a href="#buttons" id="toc-buttons">8. Buttons</a>
+<ul>
+<li><a href="#the-button-family" id="toc-the-button-family">8.1 The
+button family</a></li>
+<li><a href="#enabled-vs-disabled-onpressed-null"
+id="toc-enabled-vs-disabled-onpressed-null">8.2 Enabled vs disabled —
+<code>onPressed: null</code></a></li>
+<li><a href="#styling" id="toc-styling">8.3 Styling</a></li>
+</ul></li>
+<li><a href="#floatingactionbutton-and-bottomappbar"
+id="toc-floatingactionbutton-and-bottomappbar">9.
+<code>FloatingActionButton</code> and <code>BottomAppBar</code></a>
+<ul>
+<li><a href="#locations-and-docking" id="toc-locations-and-docking">9.1
+Locations and docking</a></li>
+<li><a href="#the-fab-traps" id="toc-the-fab-traps">9.2 The FAB
+traps</a></li>
+</ul></li>
+<li><a href="#images-and-assets-assetbundle"
+id="toc-images-and-assets-assetbundle">10. Images and assets
+(<code>AssetBundle</code>)</a>
+<ul>
+<li><a href="#the-asset-pipeline-in-three-steps"
+id="toc-the-asset-pipeline-in-three-steps">10.1 The asset pipeline in
+three steps</a></li>
+<li><a href="#boxfit-the-seven-ways-to-fit-an-image"
+id="toc-boxfit-the-seven-ways-to-fit-an-image">10.2 <code>BoxFit</code>
+— the seven ways to fit an image</a></li>
+<li><a href="#assetbundle-what-actually-loads-the-file"
+id="toc-assetbundle-what-actually-loads-the-file">10.3
+<code>AssetBundle</code>: what actually loads the file</a></li>
+<li><a href="#resolution-variants-and-why-assets-fail"
+id="toc-resolution-variants-and-why-assets-fail">10.4 Resolution
+variants and why assets fail</a></li>
+</ul></li>
+<li><a href="#checking-orientation-and-building-responsive-layouts"
+id="toc-checking-orientation-and-building-responsive-layouts">11.
+Checking orientation and building responsive layouts</a>
+<ul>
+<li><a href="#mediaquery-ask-the-window"
+id="toc-mediaquery-ask-the-window">11.1 <code>MediaQuery</code> — ask
+the window</a></li>
+<li><a href="#orientationbuilder-ask-the-parent-box"
+id="toc-orientationbuilder-ask-the-parent-box">11.2
+<code>OrientationBuilder</code> — ask the parent box</a></li>
+<li><a
+href="#layoutbuilder-ask-the-actual-width-the-best-responsive-tool"
+id="toc-layoutbuilder-ask-the-actual-width-the-best-responsive-tool">11.3
+<code>LayoutBuilder</code> — ask the actual width (the best responsive
+tool)</a></li>
+<li><a href="#a-complete-responsive-example"
+id="toc-a-complete-responsive-example">11.4 A complete responsive
+example</a></li>
+</ul></li>
+<li><a href="#the-widget-error-catalogue-part-c"
+id="toc-the-widget-error-catalogue-part-c">12. The widget error
+catalogue (Part C)</a></li>
+<li><a href="#part-d-skeletons-complete-the-widget"
+id="toc-part-d-skeletons-complete-the-widget">13. Part D skeletons —
+complete the widget</a></li>
+<li><a href="#recap" id="toc-recap">14. Recap</a></li>
+<li><a href="#self-test" id="toc-self-test">15. Self-test</a></li>
+</ul></nav>
+  </aside>
+  <div class="side-scrim" id="sideScrim"></div>
+  <main class="book-main" id="book-main">
+    <header class="book-cover" style="--accent:#b3541e">
+      <div class="cover-kicker">Book 4 · Chapter 4</div>
+      <h1>Chapter 4 — Using Common Widgets</h1>
+      <p class="cover-sub">SafeArea, Container, Text, RichText, Row, Column, buttons, FloatingActionButton, assets and orientation — plus the layout rules that explain every overflow error you will ever meet.</p>
+      <div class="cover-grid">
+        <div class="cover-meta"><h4>At a glance</h4><p><strong>Exam topics:</strong> basic widgets · SafeArea · Container · Text · RichText · Column · Row · Buttons · FloatingActionButton · AssetBundle · checking orientation&lt;br&gt;<br><strong>Paper parts:</strong> B (predict the screen, layout), C (layout errors — very common), D (complete the widget)</p></div>
+        <div class="cover-box"><h4>What you will be able to do</h4><p>This is the last chapter in the exam coverage, and the one where Part B and Part C questions are most concrete: given this widget tree, what appears, what overflows, or what is wrong? Learn the constraint rules first; every answer follows from them.</p></div>
+      </div>
+      <div class="cover-actions">
+        <a class="btn btn-primary" href="../sim.html?book=04">✦ Browse simulations in this book</a>
+        <a class="btn" href="../../output/04_Chapter4_Common_Widgets.pdf" target="_blank" rel="noopener">Download PDF (A4)</a>
+        <span class="cover-count">64 code examples · 23 guided simulations</span>
+      </div>
+    </header>
+    <div class="book-content">
+<p>Chapter 1 gave you the tree. Chapter 3 gave
+you the language. This chapter gives you the widgets you will actually
+write in the exam — and the <strong>layout model</strong> that lets you
+predict what they do before running them.</p>
+<h2 id="what-the-exam-asks-from-this-chapter">1. What the exam asks from
+this chapter</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Typical question</th>
+<th>Part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic widgets</td>
+<td>What does this widget do? Which widget for X?</td>
+<td>A, D</td>
+</tr>
+<tr>
+<td>SafeArea</td>
+<td>Why does content hide under the notch/status bar?</td>
+<td>A, B</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>What happens with <code>color</code> + <code>decoration</code>? Size
+of an empty Container?</td>
+<td>B, C</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>Output/screen; styling; overflow and wrapping</td>
+<td>B, D</td>
+</tr>
+<tr>
+<td>RichText</td>
+<td>Difference from <code>Text</code>; predict styled output</td>
+<td>A, B</td>
+</tr>
+<tr>
+<td>Column / Row</td>
+<td>Alignment, main/cross axis, overflow, Expanded/Flexible</td>
+<td><strong>B, C</strong></td>
+</tr>
+<tr>
+<td>Buttons</td>
+<td>Disabled vs enabled (<code>onPressed: null</code>)</td>
+<td>B, C</td>
+</tr>
+<tr>
+<td>FloatingActionButton</td>
+<td>Where it goes, <code>heroTag</code>, placement with
+BottomAppBar</td>
+<td>B, C</td>
+</tr>
+<tr>
+<td>AssetBundle</td>
+<td>How assets are declared and loaded; why loading fails</td>
+<td>A, C</td>
+</tr>
+<tr>
+<td>Checking orientation</td>
+<td><code>MediaQuery.orientation</code>,
+<code>OrientationBuilder</code>, <code>LayoutBuilder</code></td>
+<td>A, B, D</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-read-any-flutter-widget-constructor">2. How to read any
+Flutter widget constructor</h2>
+<p>Every widget call is the same shape:</p>
+
+<div class="code-card kind-flutter" id="b04-0023" data-block="b04-0023" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">2. How to read any Flutter widget constructor</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0023" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Container(                       <span class="t-c">// the widget (a constructor call)</span>
+  width: <span class="t-num">200</span>,                    <span class="t-c">// a named parameter</span>
+  height: <span class="t-num">100</span>,
+  color: Colors.teal,
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Hello</span><span class="t-st">&#x27;</span>),    <span class="t-c">// most widgets take ONE child</span>
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0023"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>Three facts to keep in mind:</p>
+<ol type="1">
+<li><strong>Widgets are immutable descriptions.</strong> Writing
+<code>Container(...)</code> does not create a box on screen; it creates
+a description of one. <code>build()</code> returns descriptions.</li>
+<li><strong>Arguments are named</strong> (Chapter 3 §7.1). Order does
+not matter in the call; the names do.</li>
+<li><strong>Most widgets take exactly one <code>child</code>.</strong>
+Layout widgets that take many children use <code>children: [...]</code>
+— <code>Column</code>, <code>Row</code>, <code>Stack</code>,
+<code>ListView</code>, <code>Wrap</code>,
+<code>BottomNavigationBar.items</code>.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Widget family</th>
+<th>Takes</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-child presentational</td>
+<td><code>child:</code></td>
+<td><code>Container</code>, <code>Padding</code>, <code>Center</code>,
+<code>SafeArea</code>, <code>SizedBox</code>, <code>Align</code></td>
+</tr>
+<tr>
+<td>Single-child layout</td>
+<td><code>child:</code></td>
+<td><code>Expanded</code>, <code>Flexible</code>,
+<code>Positioned</code>, <code>SingleChildScrollView</code></td>
+</tr>
+<tr>
+<td>Multi-child</td>
+<td><code>children:</code></td>
+<td><code>Column</code>, <code>Row</code>, <code>Stack</code>,
+<code>ListView</code>, <code>Wrap</code></td>
+</tr>
+<tr>
+<td>Skeleton / role widgets</td>
+<td>named slots (<code>appBar:</code>, <code>body:</code>,
+<code>floatingActionButton:</code>, <code>drawer:</code>)</td>
+<td><code>Scaffold</code></td>
+</tr>
+<tr>
+<td>App-level</td>
+<td><code>home:</code>, <code>routes:</code>, <code>theme:</code></td>
+<td><code>MaterialApp</code></td>
+</tr>
+</tbody>
+</table>
+<div class="exam">
+<p>A Part D “complete the widget” task is almost always about the
+<strong>named parameters</strong>: <code>mainAxisAlignment</code>,
+<code>crossAxisAlignment</code>, <code>padding</code>,
+<code>decoration</code>, <code>onPressed</code>, <code>fit</code>,
+<code>maxLines</code>, <code>overflow</code>. Learn the exact spelling
+of those (case-sensitive: <code>crossAxisAlignment</code>, not
+<code>crossAxisAlignment</code>).</p>
+</div>
+<h2 id="layout-the-rules-that-explain-every-error">3. Layout: the rules
+that explain every error</h2>
+<p>Before the widgets, the model. Flutter layout is one repeated
+conversation between every parent and child:</p>
+<ol type="1">
+<li><strong>The parent passes constraints DOWN</strong> — a
+<code>BoxConstraints(minWidth, maxWidth, minHeight, maxHeight)</code>
+saying what sizes the child may be.</li>
+<li><strong>The child picks a size inside those constraints</strong>
+(and lays out its own children the same way).</li>
+<li><strong>The parent tells the child where to sit</strong> — and the
+parent then reports its own size to <em>its</em> parent.</li>
+</ol>
+
+<div class="code-card kind-diagram" id="b04-0058" data-block="b04-0058" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">3. Layout: the rules that explain every error</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0058" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>   PARENT                                    CHILD
+   &quot;you may be between          ───────►     &quot;I will be 120 × 40&quot;
+    80 and 360 wide,                          (within the limits)
+    and 0 to 600 tall&quot;         ◄───────
+   &quot;I place you at x=40, y=0&quot;</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>That is the whole of Flutter layout: <strong>C</strong>onstraints
+down, <strong>S</strong>izes up, <strong>P</strong>arents set
+<strong>p</strong>osition.</p>
+<h3 id="the-three-constraint-shapes">3.1 The three constraint
+shapes</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it looks like</th>
+<th>Typical source</th>
+<th>What the child does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tight</strong></td>
+<td>min == max (e.g. <code>width: 100..100</code>)</td>
+<td><code>Scaffold</code> body, <code>SizedBox(width: 100)</code>,
+<code>Expanded</code></td>
+<td>has <strong>no choice</strong> — must be exactly that size</td>
+</tr>
+<tr>
+<td><strong>Loose</strong></td>
+<td>min = 0, max = finite</td>
+<td><code>Center</code>, <code>Align</code>, <code>Container</code>
+without size</td>
+<td>may be <strong>anything up to</strong> the max</td>
+</tr>
+<tr>
+<td><strong>Unbounded</strong></td>
+<td>max = infinity</td>
+<td>inside a <code>Row</code>/<code>Column</code> main axis, inside a
+scroll view</td>
+<td>must <strong>decide its own size</strong>; cannot “fill”
+infinity</td>
+</tr>
+</tbody>
+</table>
+<p>Most layout errors are one of two sentences:</p>
+<ul>
+<li><em>“I was told to fill infinite space”</em> →
+<strong>unbounded</strong> error
+(<code>Vertical viewport was given unbounded height</code>,
+<code>RenderFlex children have non-zero flex but incoming height constraints are unbounded</code>,
+<code>RenderConstrainedBox object was given an infinite size</code>).</li>
+<li><em>“I needed more room than the max I was given”</em> →
+<strong>overflow</strong>
+(<code>A RenderFlex overflowed by N pixels on the right/bottom</code>).</li>
+</ul>
+<h3 id="a-worked-example">3.2 A worked example</h3>
+
+<div class="code-card kind-flutter" id="b04-0083" data-block="b04-0083" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">3.2 A worked example</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0083" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Scaffold(
+  body: Center(                 <span class="t-c">// gives the child LOOSE constraints (0..screen)</span>
+    child: Container(           <span class="t-c">// no width/height, no alignment, has child</span>
+      color: Colors.teal,
+      child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Hi</span><span class="t-st">&#x27;</span>), <span class="t-c">// Text asks for its natural size</span>
+    ),
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0083"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<ol type="1">
+<li><code>Scaffold</code> gives <code>Center</code>
+<strong>tight</strong> screen-size constraints.</li>
+<li><code>Center</code> gives <code>Container</code>
+<strong>loose</strong> constraints (0..width, 0..height).</li>
+<li><code>Container</code> has a child and no size/alignment → it
+<strong>shrinks to the child</strong>.</li>
+<li><code>Text('Hi')</code> reports its natural size, say 14 × 16.</li>
+<li><code>Container</code> reports 14 × 16 (plus any padding).
+<code>Center</code> places it in the middle.</li>
+</ol>
+<p>Now remove the child: <code>Container(color: Colors.teal)</code> with
+no child and no size. Step 3 changes: with nothing inside,
+<code>Container</code> <strong>expands to the largest size
+allowed</strong> → fills the screen. Same widget, completely different
+size, because of constraints.</p>
+<div class="keyidea">
+<p>A <code>Container</code> with <strong>no child and no
+width/height</strong> fills its parent. A <code>Container</code>
+<strong>with a child</strong> wraps that child. A <code>Container</code>
+with <code>alignment</code> set <strong>fills the parent and positions
+the child</strong>. This single rule explains most “why is my box the
+whole screen?” questions.</p>
+</div>
+<h3 id="how-row-and-column-distribute-space">3.3 How <code>Row</code>
+and <code>Column</code> distribute space</h3>
+<p>A <code>Row</code> lays children horizontally (main axis =
+horizontal, cross axis = vertical); a <code>Column</code> does the same
+vertically.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Step</th>
+<th><code>Row</code> / <code>Column</code> behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Main axis</td>
+<td>Children are laid out one after another. Non-flex children are given
+<strong>unbounded</strong> main-axis constraints (they take their
+natural size).</td>
+</tr>
+<tr>
+<td>2. Flex children (<code>Expanded</code>, <code>Flexible</code>)</td>
+<td>Space left over after the non-flex children is divided among them by
+<code>flex</code> (default 1). <code>Expanded</code> gets it
+<strong>tight</strong>; <code>Flexible</code> gets it
+<strong>loose</strong>.</td>
+</tr>
+<tr>
+<td>3. Cross axis</td>
+<td>Children receive the parent’s cross-axis constraints (tight if the
+parent’s are tight unless <code>crossAxisAlignment</code> says
+otherwise).</td>
+</tr>
+<tr>
+<td>4. Own size</td>
+<td>Main axis: as large as allowed if <code>mainAxisSize.max</code>
+(default) or as small as the children if <code>.min</code>. Cross axis:
+the larger child (unless stretched).</td>
+</tr>
+<tr>
+<td>5. Positioning</td>
+<td>Remaining main-axis space is given to
+<code>mainAxisAlignment</code>; each child’s cross-axis position comes
+from <code>crossAxisAlignment</code>.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="code-card kind-flutter" id="b04-0118" data-block="b04-0118" data-kind="flutter" data-demo="layout-playground">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">3.3 How Row and Column distribute space</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0118" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween, <span class="t-c">// horizontal distribution</span>
+  crossAxisAlignment: CrossAxisAlignment.center,     <span class="t-c">// vertical alignment</span>
+  children: <span class="t-kw">const</span> [
+    Icon(Icons.home),
+    Text(<span class="t-st">&#x27;</span><span class="t-st">Home</span><span class="t-st">&#x27;</span>),
+    Icon(Icons.star),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0118"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0118" title="Row &amp; Column layout lab">✨ Row &amp; Column layout lab</a></div>
+  
+</div>
+<p><code>mainAxisAlignment</code> only has an effect when there is
+<strong>free space</strong> on the main axis. That is why it seems to
+“do nothing” inside a <code>Column</code> whose height is unbounded or
+inside a <code>Row</code> that is completely full.</p>
+<h3 id="expanded-vs-flexible">3.4 <code>Expanded</code> vs
+<code>Flexible</code></h3>
+
+<div class="code-card kind-flutter" id="b04-0134" data-block="b04-0134" data-kind="flutter" data-demo="layout-playground">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">3.4 Expanded vs Flexible</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0134" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Row(
+  children: [
+    Expanded(flex: <span class="t-num">1</span>, child: Container(color: Colors.red, height: <span class="t-num">50</span>)),
+    Expanded(flex: <span class="t-num">2</span>, child: Container(color: Colors.blue, height: <span class="t-num">50</span>)),
+  ],
+)
+<span class="t-c">// The red box gets 1/3 of the width, the blue box 2/3.</span></code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0134"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0134" title="Row &amp; Column layout lab">✨ Row &amp; Column layout lab</a></div>
+  
+</div>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Widget</th>
+<th>Fit</th>
+<th>Child size</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Expanded(flex: n)</code></td>
+<td><strong>tight</strong></td>
+<td>forced to fill its share</td>
+<td>you want the child to take all remaining space</td>
+</tr>
+<tr>
+<td><code>Flexible(flex: n)</code></td>
+<td><strong>loose</strong></td>
+<td>up to its share, may be smaller</td>
+<td>you want a child to wrap text or shrink if it needs to</td>
+</tr>
+</tbody>
+</table>
+<p><code>Spacer()</code> is shorthand for
+<code>Expanded(child: SizedBox.shrink())</code> — it eats space to push
+its siblings to the edges.</p>
+<div class="trap">
+<p><code>Expanded</code> and <code>Flexible</code> must be
+<strong>direct children of <code>Row</code>, <code>Column</code> or
+<code>Flex</code></strong>. Putting an <code>Expanded</code> inside a
+<code>Container</code> inside a <code>Column</code> throws
+<em>“Incorrect use of ParentDataWidget”</em>.</p>
+</div>
+<h2 id="basic-widgets-one-by-one">4. Basic widgets, one by one</h2>
+<h3 id="text">4.1 <code>Text</code></h3>
+
+<div class="code-card kind-fragment" id="b04-0159" data-block="b04-0159" data-kind="fragment" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">4.1 Text</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0159" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code>Text(
+  <span class="t-st">&#x27;</span><span class="t-st">Hello, Flutter!</span><span class="t-st">&#x27;</span>,              <span class="t-c">// the string (required)</span>
+  style: <span class="t-kw">const</span> TextStyle(
+    fontSize: <span class="t-num">22</span>,
+    fontWeight: FontWeight.bold,
+    color: Colors.blue,
+    fontStyle: FontStyle.italic,
+    letterSpacing: <span class="t-num">1.5</span>,
+    decoration: TextDecoration.underline,
+  ),
+  textAlign: TextAlign.center,    <span class="t-c">// start | center | end | justify</span>
+  maxLines: <span class="t-num">2</span>,                    <span class="t-c">// limit lines</span>
+  overflow: TextOverflow.ellipsis,<span class="t-c">// cut with &quot;...&quot; instead of the yellow stripe</span>
+  softWrap: <span class="t-kc">true</span>,                 <span class="t-c">// wrap to next line (default true)</span>
+)</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b04-0159"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b04-0159"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b04-0159"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<ul>
+<li><strong>Where does the default look come from?</strong>
+<code>Text</code> merges its <code>style</code> with the nearest
+<strong><code>DefaultTextStyle</code></strong> (provided by
+<code>MaterialApp</code>, <code>Scaffold</code>, <code>AppBar</code>,
+etc.). That is why a <code>Text</code> without any <code>style</code>
+still has the theme’s font size and colour. If you set a
+<code>style</code>, it overrides only the properties you mention.</li>
+<li><strong>Alignment only works when the <code>Text</code> has more
+width than its text.</strong> A <code>Text</code> inside a
+<code>Center</code> takes the whole width? No — <code>Text</code>
+reports its natural width unless constrained; in a <code>Column</code>
+with <code>crossAxisAlignment: stretch</code> it stretches and then
+<code>textAlign</code> is visible.</li>
+<li><strong>Overflow:</strong> by default, text that does not fit is
+clipped and Flutter paints yellow-and-black stripes in debug. Fix by
+giving it room (<code>Expanded</code>) or telling it how to clip
+(<code>maxLines</code> + <code>overflow</code>).</li>
+</ul>
+
+<div class="code-card kind-flutter" id="b04-0181" data-block="b04-0181" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">4.1 Text</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0181" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-c">// Inside a Row, long text needs Expanded or it overflows the row</span>
+Row(
+  children: [
+    <span class="t-kw">const</span> CircleAvatar(child: Text(<span class="t-st">&#x27;</span><span class="t-st">A</span><span class="t-st">&#x27;</span>)),
+    <span class="t-kw">const</span> SizedBox(width: <span class="t-num">8</span>),
+    Expanded(
+      child: Text(
+        <span class="t-st">&#x27;</span><span class="t-st">A very long description that should wrap onto several lines instead of overflowing</span><span class="t-st">&#x27;</span>,
+        maxLines: <span class="t-num">2</span>,
+        overflow: TextOverflow.ellipsis,
+      ),
+    ),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0181"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<div class="trap">
+<p><code>textOverflow</code> is <strong>not</strong> a parameter of
+<code>Text</code>; it is <code>overflow:</code>. And
+<code>fontWeight</code> takes <code>FontWeight.bold</code> (or
+<code>FontWeight.w600</code>), not a number.</p>
+</div>
+<h3 id="richtext-and-textspan">4.2 <code>RichText</code> and
+<code>TextSpan</code></h3>
+<p><code>RichText</code> paints text made of several differently styled
+pieces. A <strong><code>TextSpan</code></strong> is a piece of text with
+a style and optional child spans; children <strong>inherit</strong>
+their parent’s style and merged changes.</p>
+
+<div class="code-card kind-flutter" id="b04-0206" data-block="b04-0206" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">4.2 RichText and TextSpan</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0206" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>RichText(
+  text: TextSpan(
+    text: <span class="t-st">&#x27;</span><span class="t-st">Your order: </span><span class="t-st">&#x27;</span>,
+    style: <span class="t-kw">const</span> TextStyle(fontSize: <span class="t-num">18</span>, color: Colors.black),
+    children: [
+      TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st">2 x Coffee</span><span class="t-st">&#x27;</span>, style: <span class="t-kw">const</span> TextStyle(fontWeight: FontWeight.bold)),
+      TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st">  =  </span><span class="t-st">&#x27;</span>, style: <span class="t-kw">const</span> TextStyle(color: Colors.grey)),
+      TextSpan(
+        text: <span class="t-st">&#x27;</span><span class="t-st">\$</span><span class="t-st">6.00</span><span class="t-st">&#x27;</span>,
+        style: <span class="t-kw">const</span> TextStyle(color: Colors.green, fontWeight: FontWeight.bold),
+      ),
+    ],
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0206"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><code>Text.rich</code> is the convenient version:</p>
+
+<div class="code-card kind-fragment" id="b04-0225" data-block="b04-0225" data-kind="fragment" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">4.2 RichText and TextSpan</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0225" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code>Text.rich(
+  TextSpan(
+    text: <span class="t-st">&#x27;</span><span class="t-st">Hello </span><span class="t-st">&#x27;</span>,
+    children: [
+      TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st">bold</span><span class="t-st">&#x27;</span>, style: TextStyle(fontWeight: FontWeight.bold)),
+      TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st"> and </span><span class="t-st">&#x27;</span>),
+      TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st">red</span><span class="t-st">&#x27;</span>, style: TextStyle(color: Colors.red)),
+    ],
+  ),
+)</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b04-0225"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b04-0225"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b04-0225"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><code>Text('...')</code></th>
+<th><code>Text.rich(TextSpan)</code></th>
+<th><code>RichText(text: TextSpan)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single style</td>
+<td>yes</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Multiple styles</td>
+<td>—</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Inherits <code>DefaultTextStyle</code>?</td>
+<td><strong>yes</strong></td>
+<td><strong>yes</strong></td>
+<td><strong>no</strong> — you must provide style/direction</td>
+</tr>
+<tr>
+<td>Handles tap on a span</td>
+<td>—</td>
+<td>yes (<code>TapGestureRecognizer</code>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>When to use</td>
+<td>95 % of the time</td>
+<td>mixed style, one text flow</td>
+<td>low-level, custom painting contexts</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<p>A <code>RichText</code> without an explicit <code>style</code> on its
+root <code>TextSpan</code> does <strong>not</strong> pick up the theme’s
+text style — its text may render white-on-white or with the platform
+default. Use <code>Text.rich</code> when you want theme inheritance, or
+give the root span a full <code>TextStyle</code>.</p>
+</div>
+<p>Clickable span:</p>
+
+<div class="code-card kind-fragment" id="b04-0252" data-block="b04-0252" data-kind="fragment" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">4.2 RichText and TextSpan</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0252" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code>Text.rich(
+  TextSpan(
+    text: <span class="t-st">&#x27;</span><span class="t-st">By continuing you agree to </span><span class="t-st">&#x27;</span>,
+    children: [
+      TextSpan(
+        text: <span class="t-st">&#x27;</span><span class="t-st">the Terms</span><span class="t-st">&#x27;</span>,
+        style: <span class="t-kw">const</span> TextStyle(color: Colors.blue, decoration: TextDecoration.underline),
+        recognizer: TapGestureRecognizer()..onTap <span class="t-op">=</span> () {
+          <span class="t-c">// open terms</span>
+        },
+      ),
+    ],
+  ),
+)</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b04-0252"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b04-0252"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b04-0252"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<h3 id="container">4.3 <code>Container</code></h3>
+<p>The all-in-one box: size, background, border, radius, shadow,
+padding, margin, alignment.</p>
+
+<div class="code-card kind-flutter" id="b04-0273" data-block="b04-0273" data-kind="flutter" data-demo="container-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">4.3 Container</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0273" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Container(
+  width: <span class="t-num">220</span>,
+  height: <span class="t-num">120</span>,
+  margin: <span class="t-kw">const</span> EdgeInsets.only(bottom: <span class="t-num">12</span>),   <span class="t-c">// space OUTSIDE</span>
+  padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),            <span class="t-c">// space INSIDE</span>
+  alignment: Alignment.center,
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+    border: Border.all(color: Colors.grey.shade300),
+    boxShadow: <span class="t-kw">const</span> [
+      BoxShadow(color: Colors.black26, blurRadius: <span class="t-num">6</span>, offset: Offset(<span class="t-num">0</span>, <span class="t-num">3</span>)),
+    ],
+    gradient: <span class="t-kw">const</span> LinearGradient(colors: [Colors.white, Colors.teal]),
+  ),
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Profile card</span><span class="t-st">&#x27;</span>),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0273"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0273" title="Container &amp; decoration lab">✨ Container &amp; decoration lab</a></div>
+  
+</div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Property</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code>, <code>height</code></td>
+<td>ask for that size (clamped by parent constraints)</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td>inside: pushes the child away from the border</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>outside: empty space around the box</td>
+</tr>
+<tr>
+<td><code>alignment</code></td>
+<td>positions the child; <strong>setting it makes the Container expand
+to fill available space</strong></td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>shortcut for
+<code>decoration: BoxDecoration(color: color)</code></td>
+</tr>
+<tr>
+<td><code>decoration</code></td>
+<td><code>BoxDecoration</code>: colour, gradient, border, radius,
+shadow, background image</td>
+</tr>
+<tr>
+<td><code>constraints</code></td>
+<td><code>BoxConstraints</code> to limit size instead of fixed
+width/height</td>
+</tr>
+<tr>
+<td><code>clipBehavior</code></td>
+<td>clip the child to the decoration’s shape</td>
+</tr>
+<tr>
+<td><code>transform</code></td>
+<td><code>Matrix4</code> rotation/scale/perspective</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<p><strong><code>color</code> and <code>decoration</code> are mutually
+exclusive.</strong> This crashes with:
+<code>Cannot provide both a color and a decoration. ... To use both a color and other decoration properties, set the color in the BoxDecoration instead.</code>
+Fix:</p>
+
+<div class="code-card kind-flutter" id="b04-0309" data-block="b04-0309" data-kind="flutter" data-demo="container-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">4.3 Container</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0309" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Container(
+  decoration: BoxDecoration(
+    color: Colors.teal,
+    borderRadius: BorderRadius.circular(<span class="t-num">8</span>),
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0309"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0309" title="Container &amp; decoration lab">✨ Container &amp; decoration lab</a></div>
+  
+</div>
+</div>
+<p><code>BoxDecoration</code> essentials:</p>
+
+<div class="code-card kind-fragment" id="b04-0321" data-block="b04-0321" data-kind="fragment" data-demo="container-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">4.3 Container</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0321" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code>decoration: BoxDecoration(
+  color: Colors.amber,
+  borderRadius: BorderRadius.circular(<span class="t-num">16</span>),          <span class="t-c">// rounded corners</span>
+  border: Border.all(color: Colors.black, width: <span class="t-num">2</span>),
+  gradient: LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Colors.orange, Colors.red],
+  ),
+  boxShadow: <span class="t-kw">const</span> [
+    BoxShadow(color: Colors.black38, blurRadius: <span class="t-num">8</span>, spreadRadius: <span class="t-num">1</span>, offset: Offset(<span class="t-num">2</span>, <span class="t-num">4</span>)),
+  ],
+  shape: BoxShape.circle,      <span class="t-c">// circle (with color) — cannot be combined with borderRadius</span>
+)</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b04-0321"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b04-0321"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0321" title="Container &amp; decoration lab">✨ Container &amp; decoration lab</a></div>
+  <div class="cc-output" hidden data-output="b04-0321"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<h3 id="padding-center-align-sizedbox-divider-icon-spacer">4.4
+<code>Padding</code>, <code>Center</code>, <code>Align</code>,
+<code>SizedBox</code>, <code>Divider</code>, <code>Icon</code>,
+<code>Spacer</code></h3>
+
+<div class="code-card kind-flutter" id="b04-0340" data-block="b04-0340" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">4.4 Padding, Center, Align, SizedBox, Divider, Icon, Spacer</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0340" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Padding(
+  padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">16</span>, vertical: <span class="t-num">8</span>), <span class="t-c">// or .all(16), .only(left: 8)</span>
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Padded</span><span class="t-st">&#x27;</span>),
+)
+
+Center(child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Middle of available space</span><span class="t-st">&#x27;</span>))
+
+Align(
+  alignment: Alignment.bottomRight,
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">bottom right</span><span class="t-st">&#x27;</span>),
+)
+
+<span class="t-kw">const</span> SizedBox(height: <span class="t-num">20</span>)                 <span class="t-c">// empty space; also SizedBox(width: 20)</span>
+<span class="t-kw">const</span> SizedBox(height: <span class="t-num">20</span>, child: Text(<span class="t-st">&#x27;</span><span class="t-st">fixed-height box</span><span class="t-st">&#x27;</span>)),
+
+<span class="t-kw">const</span> Divider(thickness: <span class="t-num">1.5</span>, color: Colors.grey, indent: <span class="t-num">16</span>, endIndent: <span class="t-num">16</span>),
+<span class="t-kw">const</span> Icon(Icons.star, size: <span class="t-num">32</span>, color: Colors.amber),
+<span class="t-kw">const</span> Spacer(),                            <span class="t-c">// Expanded(child: SizedBox()) inside Row/Column</span></code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0340"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<ul>
+<li><strong><code>Center</code></strong> is
+<code>Align(alignment: Alignment.center)</code>.</li>
+<li><strong><code>SizedBox</code></strong> without a child is the
+idiomatic spacer; with a child it forces that child’s width/height.</li>
+<li><strong><code>Divider</code></strong> needs a bounded width (inside
+a <code>Column</code> cross axis it gets the column’s width —
+fine).</li>
+<li><strong><code>EdgeInsets</code></strong> is how Flutter spells
+padding/margin: <code>.all(v)</code>,
+<code>.symmetric(horizontal:, vertical:)</code>,
+<code>.only(left:, top:, right:, bottom:)</code>,
+<code>.fromLTRB(l, t, r, b)</code>.</li>
+</ul>
+<h3 id="expanded-and-flexible-in-practice">4.5 <code>Expanded</code> and
+<code>Flexible</code> in practice</h3>
+
+<div class="code-card kind-flutter" id="b04-0368" data-block="b04-0368" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">4.5 Expanded and Flexible in practice</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0368" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  children: [
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Header</span><span class="t-st">&#x27;</span>),
+    <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+    Expanded(                 <span class="t-c">// takes ALL remaining height</span>
+      child: ListView(children: <span class="t-kw">const</span> [Text(<span class="t-st">&#x27;</span><span class="t-st">A</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">B</span><span class="t-st">&#x27;</span>)]),
+    ),
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Footer</span><span class="t-st">&#x27;</span>),     <span class="t-c">// stays pinned at the bottom</span>
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0368"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><code>Expanded</code> is the standard fix for <em>“Vertical viewport
+was given unbounded height”</em> and <em>“RenderFlex overflowed”</em>.
+Later in this chapter you will meet both errors again.</p>
+<h2 id="safearea">5. <code>SafeArea</code></h2>
+<p>A phone screen has a <strong>status bar / notch</strong> at the top,
+a <strong>home indicator</strong> at the bottom, and sometimes rounded
+corners or cutouts on the sides. Flutter’s UI draws edge-to-edge, so
+without help your content can appear <strong>under</strong> the clock or
+behind the notch.</p>
+<p><code>SafeArea</code> inserts padding equal to the parts of the
+screen that are obscured, then lays out its child inside the remaining
+area.</p>
+
+<div class="code-card kind-flutter" id="b04-0389" data-block="b04-0389" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">5. SafeArea</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0389" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Scaffold(
+  body: SafeArea(
+    child: Container(
+      color: Colors.teal.shade50,
+      child: <span class="t-kw">const</span> Center(child: Text(<span class="t-st">&#x27;</span><span class="t-st">Nothing hides under the notch</span><span class="t-st">&#x27;</span>)),
+    ),
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0389"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<ul>
+<li><strong>Where do the numbers come from?</strong>
+<code>MediaQuery.of(context).padding</code> — the insets reported by the
+OS (top for the status bar, bottom for the home indicator, left/right in
+landscape on notched phones).</li>
+<li><code>Scaffold</code> + <code>AppBar</code> already handles the top
+inset for the app bar; you still wrap bodies that extend behind system
+UI (especially when <code>extendBodyBehindAppBar: true</code>, or
+full-screen images at the top of the body).</li>
+<li>In widget tests the insets are zero, so <code>SafeArea</code> adds
+nothing — this is why “it worked in the test / it worked on my phone”
+confusion happens.</li>
+</ul>
+
+<div class="code-card kind-flutter" id="b04-0404" data-block="b04-0404" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">5. SafeArea</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0404" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>SafeArea(
+  minimum: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),     <span class="t-c">// at least this much even with zero insets</span>
+  top: <span class="t-kc">true</span>, bottom: <span class="t-kc">true</span>, left: <span class="t-kc">true</span>, right: <span class="t-kc">true</span>,  <span class="t-c">// choose sides</span>
+  maintainBottomViewPadding: <span class="t-kc">false</span>,
+  child: ...,
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0404"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<div class="def">
+<p><strong>SafeArea</strong> is a widget that wraps its child in padding
+equal to the system intrusions (status bar, notch, home indicator)
+reported by <code>MediaQuery</code>, so content is not hidden behind
+them. It is needed because Flutter paints behind the system UI;
+<code>Scaffold</code>’s <code>AppBar</code> handles the top for you,
+while body content should be wrapped. In tests the insets are zero, so
+it has no visible effect.</p>
+</div>
+<div class="trap">
+<p>Putting a coloured <code>Container</code> <strong>outside</strong>
+<code>SafeArea</code> makes the colour extend under the status bar
+(sometimes wanted), while text <strong>inside</strong> stays visible.
+Putting <code>SafeArea</code> inside the <code>Container</code> leaves
+the colour edge-to-edge and pads the content. Decide which one you want
+— exam questions show both.</p>
+</div>
+<h2 id="column-and-row-in-detail">6. <code>Column</code> and
+<code>Row</code> in detail</h2>
+<h3 id="the-two-axes">6.1 The two axes</h3>
+<ul>
+<li>A <strong><code>Row</code></strong> arranges children left-to-right.
+Its <strong>main axis is horizontal</strong>; its <strong>cross axis is
+vertical</strong>.</li>
+<li>A <strong><code>Column</code></strong> arranges children
+top-to-bottom. Its <strong>main axis is vertical</strong>; its
+<strong>cross axis is horizontal</strong>.</li>
+<li><code>mainAxisAlignment</code> works along the <strong>main</strong>
+axis; <code>crossAxisAlignment</code> works along the
+<strong>cross</strong> axis. They swap meaning between Row and
+Column.</li>
+</ul>
+
+<div class="code-card kind-flutter" id="b04-0428" data-block="b04-0428" data-kind="flutter" data-demo="layout-playground">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.1 The two axes</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0428" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  mainAxisAlignment: MainAxisAlignment.center,      <span class="t-c">// vertical: where the group sits</span>
+  crossAxisAlignment: CrossAxisAlignment.start,      <span class="t-c">// horizontal: each child&#x27;s left/right alignment</span>
+  mainAxisSize: MainAxisSize.max,                   <span class="t-c">// fill the height (default) or .min to shrink</span>
+  children: [
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Title</span><span class="t-st">&#x27;</span>),
+    <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Subtitle</span><span class="t-st">&#x27;</span>),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0428"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0428" title="Row &amp; Column layout lab">✨ Row &amp; Column layout lab</a></div>
+  
+</div>
+<h3 id="mainaxisalignment-free-space-on-the-main-axis">6.2
+<code>mainAxisAlignment</code> (free space on the main axis)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Value</th>
+<th><code>Row</code> (horizontal)</th>
+<th><code>Column</code> (vertical)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code> (default)</td>
+<td>packed left</td>
+<td>packed top</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>packed right</td>
+<td>packed bottom</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td>centred as a group</td>
+<td>centred as a group</td>
+</tr>
+<tr>
+<td><code>spaceBetween</code></td>
+<td>first at start, last at end, equal gaps between</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>spaceAround</code></td>
+<td>equal space around each child</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>spaceEvenly</code></td>
+<td>equal space between and before/after children</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+
+<div class="code-card kind-flutter" id="b04-0452" data-block="b04-0452" data-kind="flutter" data-demo="layout-playground">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.2 mainAxisAlignment (free space on the main axis)</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0452" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Row(
+  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  children: <span class="t-kw">const</span> [
+    ElevatedButton(onPressed: <span class="t-kc">null</span>, child: Text(<span class="t-st">&#x27;</span><span class="t-st">Register</span><span class="t-st">&#x27;</span>)),
+    ElevatedButton(onPressed: <span class="t-kc">null</span>, child: Text(<span class="t-st">&#x27;</span><span class="t-st">Cancel</span><span class="t-st">&#x27;</span>)),
+  ],
+)
+<span class="t-c">// Two buttons with equal gaps before, between and after them.</span></code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0452"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0452" title="Row &amp; Column layout lab">✨ Row &amp; Column layout lab</a></div>
+  
+</div>
+
+<div class="code-card kind-diagram" id="b04-0463" data-block="b04-0463" data-kind="diagram" data-demo="layout-playground">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">6.2 mainAxisAlignment (free space on the main axis)</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0463" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>start         [A][B][C]           center        [  A B C  ]
+end                  [A][B][C]    spaceBetween  [A---B---C]
+spaceAround   [ A  B  C ]         spaceEvenly   [ A  B  C ]</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0463"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0463" title="Row &amp; Column layout lab">✨ Row &amp; Column layout lab</a></div>
+  
+</div>
+<div class="trap">
+<p><code>mainAxisAlignment</code> does nothing when there is no free
+space (children already fill the line, or the parent gave unbounded
+space). In a <code>Column</code> inside a
+<code>SingleChildScrollView</code>, the column is unbounded and shrinks
+to its children, so <code>mainAxisAlignment: center</code> has no
+visible effect.</p>
+</div>
+<h3 id="crossaxisalignment">6.3 <code>crossAxisAlignment</code></h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code></td>
+<td>align children to the left (Column) / top (Row)</td>
+</tr>
+<tr>
+<td><code>center</code> (default for Column/Row? default is
+<code>center</code> for Column, <code>center</code> for Row — but
+<code>start</code> feels natural)</td>
+<td>centre on the cross axis</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>align to the right (Column) / bottom (Row)</td>
+</tr>
+<tr>
+<td><code>stretch</code></td>
+<td>force every child to fill the cross axis (needs bounded cross
+axis!)</td>
+</tr>
+<tr>
+<td><code>baseline</code></td>
+<td>align text baselines (Row)</td>
+</tr>
+</tbody>
+</table>
+
+<div class="code-card kind-flutter" id="b04-0483" data-block="b04-0483" data-kind="flutter" data-demo="layout-playground">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.3 crossAxisAlignment</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0483" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  crossAxisAlignment: CrossAxisAlignment.stretch,   <span class="t-c">// every child becomes full width</span>
+  children: [
+    ElevatedButton(onPressed: () {}, child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Full-width button</span><span class="t-st">&#x27;</span>)),
+    <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+    ElevatedButton(onPressed: () {}, child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Another</span><span class="t-st">&#x27;</span>)),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0483"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0483" title="Row &amp; Column layout lab">✨ Row &amp; Column layout lab</a></div>
+  
+</div>
+<div class="trap">
+<p><code>crossAxisAlignment: CrossAxisAlignment.stretch</code> inside an
+<strong>unbounded</strong> cross axis throws (you cannot stretch to
+infinity). And <code>Expanded</code> children ignore
+<code>crossAxisAlignment</code> on the main axis but obey it on the
+cross axis.</p>
+<p>The default for <code>crossAxisAlignment</code> is
+<code>CrossAxisAlignment.center</code>. Text inside a <code>Row</code>
+looks vertically centred because of that; use <code>start</code> if you
+want the icon aligned to the top of a multi-line text.</p>
+</div>
+<h3 id="where-all-the-layout-errors-come-from">6.4 Where all the layout
+errors come from</h3>
+<p><strong>(a) The Row/Column is over-full → overflow</strong></p>
+
+<div class="code-card kind-flutter" id="b04-0504" data-block="b04-0504" data-kind="flutter" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0504" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Row(
+  children: <span class="t-kw">const</span> [
+    Icon(Icons.info),
+    Text(<span class="t-st">&#x27;</span><span class="t-st">This sentence is far too long to fit on one line next to the icon and it will overflow</span><span class="t-st">&#x27;</span>),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0504"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0504" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+
+<div class="code-card kind-diagram" id="b04-0513" data-block="b04-0513" data-kind="diagram" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0513" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>A RenderFlex overflowed by 283 pixels on the right.</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0513"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0513" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+<p>The <code>Row</code> gives the <code>Text</code> <strong>unbounded
+width</strong>, so the <code>Text</code> takes its full single-line
+width, which is wider than the screen. Fixes, from best:</p>
+
+<div class="code-card kind-flutter" id="b04-0519" data-block="b04-0519" data-kind="flutter" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0519" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Row(
+  children: <span class="t-kw">const</span> [
+    Icon(Icons.info),
+    Expanded(                       <span class="t-c">// 1. give the text the remaining width</span>
+      child: Text(
+        <span class="t-st">&#x27;</span><span class="t-st">This sentence wraps nicely inside the remaining space instead of overflowing</span><span class="t-st">&#x27;</span>,
+        maxLines: <span class="t-num">2</span>,                <span class="t-c">// 2. and let it clip with dots if still too long</span>
+        overflow: TextOverflow.ellipsis,
+      ),
+    ),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0519"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0519" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+<p>or <code>Flexible</code> (allows shrinking), or
+<code>SizedBox(width: 200)</code> if you really want a fixed width.</p>
+<p><strong>(b) A vertically-scrolling widget inside a Column → unbounded
+height</strong></p>
+
+<div class="code-card kind-flutter" id="b04-0538" data-block="b04-0538" data-kind="flutter" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0538" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  children: [
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Header</span><span class="t-st">&#x27;</span>),
+    ListView(children: <span class="t-kw">const</span> [Text(<span class="t-st">&#x27;</span><span class="t-st">A</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">B</span><span class="t-st">&#x27;</span>)]),   <span class="t-c">// wants infinite height</span>
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0538"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0538" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+
+<div class="code-card kind-diagram" id="b04-0547" data-block="b04-0547" data-kind="diagram" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0547" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Vertical viewport was given unbounded height.</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0547"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0547" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+<p>A <code>Column</code> gives its children <strong>unbounded
+height</strong> along its main axis, and a <code>ListView</code> expands
+to fill whatever height it is given — infinite is impossible. Fix: make
+the ListView take a <strong>finite</strong> share:</p>
+
+<div class="code-card kind-flutter" id="b04-0553" data-block="b04-0553" data-kind="flutter" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0553" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  children: [
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Header</span><span class="t-st">&#x27;</span>),
+    Expanded(child: ListView(children: <span class="t-kw">const</span> [Text(<span class="t-st">&#x27;</span><span class="t-st">A</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">B</span><span class="t-st">&#x27;</span>)])),  <span class="t-c">// finite = remaining height</span>
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0553"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0553" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+<p>or <code>SizedBox(height: 300, child: ListView(...))</code>. The same
+applies to <code>SingleChildScrollView</code>, <code>GridView</code>,
+<code>PageView</code>, <code>TabBarView</code> and any
+<code>Expanded</code>/<code>Spacer</code> inside a scroll view.</p>
+<p><strong>(c) <code>Expanded</code> inside a scroll view</strong></p>
+
+<div class="code-card kind-flutter" id="b04-0566" data-block="b04-0566" data-kind="flutter" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0566" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>SingleChildScrollView(
+  child: Column(
+    children: <span class="t-kw">const</span> [Expanded(child: Text(<span class="t-st">&#x27;</span><span class="t-st">x</span><span class="t-st">&#x27;</span>))],
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0566"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0566" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+
+<div class="code-card kind-diagram" id="b04-0574" data-block="b04-0574" data-kind="diagram" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0574" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>RenderFlex children have non-zero flex but incoming height constraints are unbounded.</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0574"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0574" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+<p>Fix: remove <code>Expanded</code> (a scroll view already sizes to its
+content) or replace the whole thing with a <code>ListView</code>.</p>
+<p><strong>(d) Forcing an infinite size</strong></p>
+<p><code>SizedBox(height: double.infinity)</code>,
+<code>Container(height: double.infinity)</code> or
+<code>width: double.infinity</code> inside a
+<code>Column</code>/<code>Row</code> that is unbounded on that axis:</p>
+
+<div class="code-card kind-diagram" id="b04-0584" data-block="b04-0584" data-kind="diagram" data-demo="overflow-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">6.4 Where all the layout errors come from</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0584" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>RenderConstrainedBox object was given an infinite size during layout.</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0584"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0584" title="Overflow &amp; unbounded height errors">✨ Overflow &amp; unbounded height errors</a></div>
+  
+</div>
+<p><code>double.infinity</code> is only legal where the parent has a
+finite maximum on that axis (e.g. <code>width: double.infinity</code>
+inside a <code>Column</code> is fine because the Column’s width is
+bounded; <code>height: double.infinity</code> inside a Column is
+not).</p>
+<div class="memory">
+<p><strong>Unbounded error = “I was asked to fill infinite
+space.”</strong> Find the widget that expands (ListView, Expanded,
+double.infinity) and give its parent a finite limit
+(<code>Expanded</code>, <code>SizedBox</code>). <strong>Overflow = “my
+children are bigger than me.”</strong> Wrap the eager child in
+<code>Expanded</code>/<code>Flexible</code>, or scroll.</p>
+</div>
+<h3 id="column-row-and-mainaxissize">6.5 <code>Column</code> /
+<code>Row</code> and <code>mainAxisSize</code></h3>
+
+<div class="code-card kind-flutter" id="b04-0596" data-block="b04-0596" data-kind="flutter" data-demo="layout-playground">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">6.5 Column / Row and mainAxisSize</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0596" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  mainAxisSize: MainAxisSize.min,   <span class="t-c">// shrink-wrap to the children&#x27;s height</span>
+  children: <span class="t-kw">const</span> [Text(<span class="t-st">&#x27;</span><span class="t-st">One</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">Two</span><span class="t-st">&#x27;</span>)],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0596"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0596" title="Row &amp; Column layout lab">✨ Row &amp; Column layout lab</a></div>
+  
+</div>
+<p>The default is <code>MainAxisSize.max</code> — a <code>Column</code>
+fills the full height it is offered, which is why its
+<code>mainAxisAlignment</code> works. <code>MainAxisSize.min</code> is
+used when a Column is inside another Row/Column and should only take
+what it needs.</p>
+<h2 id="stack-positioned-and-scrolling">7. <code>Stack</code>,
+<code>Positioned</code>, and scrolling</h2>
+<h3 id="stack">7.1 <code>Stack</code></h3>
+<p>A <code>Stack</code> paints its children <strong>on top of each
+other</strong>, in list order (last child is on top). Its size is the
+size of its largest non-positioned child (or the constraints if all
+children are positioned and it is bounded).</p>
+
+<div class="code-card kind-flutter" id="b04-0611" data-block="b04-0611" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">7.1 Stack</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0611" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Stack(
+  alignment: Alignment.center,
+  children: [
+    Container(width: <span class="t-num">200</span>, height: <span class="t-num">200</span>, color: Colors.teal.shade100),
+    <span class="t-kw">const</span> Icon(Icons.star, size: <span class="t-num">80</span>, color: Colors.amber),   <span class="t-c">// on top, centred</span>
+    Positioned(
+      right: <span class="t-num">8</span>,
+      top: <span class="t-num">8</span>,
+      child: Container(
+        padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">4</span>),
+        color: Colors.red,
+        child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">NEW</span><span class="t-st">&#x27;</span>, style: TextStyle(color: Colors.white)),
+      ),
+    ),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0611"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<ul>
+<li><code>Positioned(left:, top:, right:, bottom:, width:, height:, child:)</code>
+places a child relative to the Stack’s edges. It must be a
+<strong>direct child</strong> of the Stack.</li>
+<li><code>Positioned.fill(child:)</code> stretches to all edges.</li>
+</ul>
+<h3 id="singlechildscrollview-and-listview">7.2
+<code>SingleChildScrollView</code> and <code>ListView</code></h3>
+
+<div class="code-card kind-flutter" id="b04-0635" data-block="b04-0635" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">7.2 SingleChildScrollView and ListView</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0635" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-c">// Content that is known and small</span>
+SingleChildScrollView(
+  padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+  child: Column(children: <span class="t-kw">const</span> [Text(<span class="t-st">&#x27;</span><span class="t-st">A</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">B</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">C</span><span class="t-st">&#x27;</span>)]),
+)
+
+<span class="t-c">// A dynamic list — builds only visible items (lazy)</span>
+ListView.builder(
+  itemCount: <span class="t-num">100</span>,
+  itemBuilder: (context, index) <span class="t-op">=</span><span class="t-op">&gt;</span> ListTile(title: Text(<span class="t-st">&#x27;</span><span class="t-st">Item </span><span class="t-st">$</span>index<span class="t-st">&#x27;</span>)),
+)
+
+<span class="t-c">// A small fixed list that we want to size itself inside a Column</span>
+Column(
+  children: [
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Options</span><span class="t-st">&#x27;</span>),
+    Expanded(
+      child: ListView(
+        children: <span class="t-kw">const</span> [
+          ListTile(leading: Icon(Icons.home), title: Text(<span class="t-st">&#x27;</span><span class="t-st">Home</span><span class="t-st">&#x27;</span>)),
+          ListTile(leading: Icon(Icons.search), title: Text(<span class="t-st">&#x27;</span><span class="t-st">Search</span><span class="t-st">&#x27;</span>)),
+        ],
+      ),
+    ),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0635"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<div class="trap">
+<p>Putting <code>shrinkWrap: true</code> and
+<code>physics: const NeverScrollableScrollPhysics()</code> on a
+<code>ListView</code> inside a <code>Column</code> “fixes” the unbounded
+error but builds <strong>every</strong> item at once and breaks lazy
+loading — it is a performance trap, not the right fix. Use
+<code>Expanded</code> instead.</p>
+</div>
+<h2 id="buttons">8. Buttons</h2>
+<h3 id="the-button-family">8.1 The button family</h3>
+
+<div class="code-card kind-flutter" id="b04-0672" data-block="b04-0672" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">8.1 The button family</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0672" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>ElevatedButton(                  <span class="t-c">// filled, raised — the main action</span>
+  onPressed: () { print(<span class="t-st">&#x27;</span><span class="t-st">tapped</span><span class="t-st">&#x27;</span>); },
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Register</span><span class="t-st">&#x27;</span>),
+)
+
+TextButton(                      <span class="t-c">// no background — secondary action</span>
+  onPressed: () {},
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Skip</span><span class="t-st">&#x27;</span>),
+)
+
+OutlinedButton(                  <span class="t-c">// bordered, transparent</span>
+  onPressed: () {},
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Cancel</span><span class="t-st">&#x27;</span>),
+)
+
+FilledButton(                    <span class="t-c">// Material 3 filled button</span>
+  onPressed: () {},
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Save</span><span class="t-st">&#x27;</span>),
+)
+
+IconButton(                      <span class="t-c">// just an icon</span>
+  onPressed: () {},
+  icon: <span class="t-kw">const</span> Icon(Icons.delete),
+  tooltip: <span class="t-st">&#x27;</span><span class="t-st">Delete</span><span class="t-st">&#x27;</span>,
+)
+
+ElevatedButton.icon(             <span class="t-c">// icon + label</span>
+  onPressed: () {},
+  icon: <span class="t-kw">const</span> Icon(Icons.add),
+  label: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Add item</span><span class="t-st">&#x27;</span>),
+)
+
+ElevatedButton(
+  onPressed: <span class="t-kc">null</span>,               <span class="t-c">// DISABLED</span>
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Cannot press</span><span class="t-st">&#x27;</span>),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0672"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h3 id="enabled-vs-disabled-onpressed-null">8.2 Enabled vs disabled —
+<code>onPressed: null</code></h3>
+<p>This is the single most examined button fact.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Code</th>
+<th>Appearance</th>
+<th>Tappable?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onPressed: () {}</code></td>
+<td>normal (coloured)</td>
+<td><strong>yes</strong> (does nothing)</td>
+<td>a non-null callback exists</td>
+</tr>
+<tr>
+<td><code>onPressed: null</code></td>
+<td>greyed out</td>
+<td><strong>no</strong></td>
+<td>Material buttons are disabled when the callback is null</td>
+</tr>
+<tr>
+<td><code>onPressed: _handler</code></td>
+<td>normal</td>
+<td>yes</td>
+<td>tear-off of a method</td>
+</tr>
+<tr>
+<td><code>onPressed: _handler()</code></td>
+<td>compiles only if <code>_handler</code> returns a
+<code>void Function()</code></td>
+<td>calls now</td>
+<td><strong>wrong</strong> — calls at build time</td>
+</tr>
+</tbody>
+</table>
+
+<div class="code-card kind-flutter" id="b04-0722" data-block="b04-0722" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">8.2 Enabled vs disabled — onPressed: null</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0722" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>ElevatedButton(
+  onPressed: isLoading <span class="t-op">?</span> <span class="t-kc">null</span> <span class="t-op">:</span> _submit,     <span class="t-c">// classic &quot;disable while loading&quot;</span>
+  child: Text(isLoading <span class="t-op">?</span> <span class="t-st">&#x27;</span><span class="t-st">Please wait...</span><span class="t-st">&#x27;</span> <span class="t-op">:</span> <span class="t-st">&#x27;</span><span class="t-st">Submit</span><span class="t-st">&#x27;</span>),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0722"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<div class="exam">
+<p>A Part B question: “What does the screen show?” If one button has
+<code>onPressed: null</code>, say <strong>it is greyed out/disabled and
+cannot be tapped</strong>. If the callback is <code>() {}</code>, it is
+enabled but does nothing. Those two are different marks.</p>
+</div>
+<h3 id="styling">8.3 Styling</h3>
+
+<div class="code-card kind-flutter" id="b04-0735" data-block="b04-0735" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">8.3 Styling</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0735" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>ElevatedButton(
+  onPressed: _submit,
+  style: ElevatedButton.styleFrom(
+    backgroundColor: Colors.teal,          <span class="t-c">// background colour (older: primary)</span>
+    foregroundColor: Colors.white,         <span class="t-c">// text/icon colour</span>
+    minimumSize: <span class="t-kw">const</span> Size(<span class="t-kt">double</span>.infinity, <span class="t-num">48</span>),   <span class="t-c">// full width, 48 high</span>
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(<span class="t-num">8</span>)),
+    elevation: <span class="t-num">0</span>,
+    padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">24</span>, vertical: <span class="t-num">12</span>),
+  ),
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Full-width button</span><span class="t-st">&#x27;</span>),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0735"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h2 id="floatingactionbutton-and-bottomappbar">9.
+<code>FloatingActionButton</code> and <code>BottomAppBar</code></h2>
+<p>A <code>FloatingActionButton</code> (FAB) is the round button for the
+screen’s primary action. In a <code>Scaffold</code> it is not part of
+<code>body</code>: you pass it to the <code>floatingActionButton:</code>
+slot, and <code>Scaffold</code> positions it.</p>
+
+<div class="code-card kind-flutter" id="b04-0754" data-block="b04-0754" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">9. FloatingActionButton and BottomAppBar</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0754" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Scaffold(
+  appBar: AppBar(title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Counter</span><span class="t-st">&#x27;</span>)),
+  body: <span class="t-kw">const</span> Center(child: Text(<span class="t-st">&#x27;</span><span class="t-st">Body</span><span class="t-st">&#x27;</span>)),
+  floatingActionButton: FloatingActionButton(
+    onPressed: () {},
+    tooltip: <span class="t-st">&#x27;</span><span class="t-st">Add</span><span class="t-st">&#x27;</span>,                    <span class="t-c">// long-press tooltip</span>
+    backgroundColor: Colors.lightGreen,
+    foregroundColor: Colors.white,
+    shape: <span class="t-kw">const</span> CircleBorder(),       <span class="t-c">// default is a rounded rectangle in M3</span>
+    mini: <span class="t-kc">false</span>,                       <span class="t-c">// true = smaller FAB</span>
+    heroTag: <span class="t-st">&#x27;</span><span class="t-st">add-fab</span><span class="t-st">&#x27;</span>,                <span class="t-c">// needed if more than one FAB is on screen</span>
+    child: <span class="t-kw">const</span> Icon(Icons.add),      <span class="t-c">// or a Text/any widget</span>
+  ),
+  floatingActionButtonLocation: FloatingActionButtonLocation.endFloat, <span class="t-c">// default: bottom right</span>
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0754"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h3 id="locations-and-docking">9.1 Locations and docking</h3>
+<p><code>Scaffold</code>’s default is
+<code>FloatingActionButtonLocation.endFloat</code> — bottom-right, above
+the bottom bar. Common alternatives:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Location</th>
+<th>Where it sits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>endFloat</code> (default)</td>
+<td>bottom-right, floating above the body</td>
+</tr>
+<tr>
+<td><code>centerFloat</code></td>
+<td>bottom-centre</td>
+</tr>
+<tr>
+<td><code>centerDocked</code></td>
+<td>bottom-centre, <strong>docked into</strong> a notched
+<code>BottomAppBar</code></td>
+</tr>
+<tr>
+<td><code>startFloat</code> / <code>startDocked</code></td>
+<td>bottom-left variants</td>
+</tr>
+<tr>
+<td><code>endTop</code></td>
+<td>near the top-right (rare)</td>
+</tr>
+</tbody>
+</table>
+<p>A docked FAB with a notched bottom bar (this is the pattern in your
+<code>commonw</code> lab):</p>
+
+<div class="code-card kind-flutter" id="b04-0786" data-block="b04-0786" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">9.1 Locations and docking</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0786" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Scaffold(
+  floatingActionButton: FloatingActionButton(
+    onPressed: () {},
+    child: <span class="t-kw">const</span> Icon(Icons.add),
+  ),
+  floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+  bottomNavigationBar: BottomAppBar(
+    shape: <span class="t-kw">const</span> CircularNotchedRectangle(),   <span class="t-c">// the notch around the FAB</span>
+    notchMargin: <span class="t-num">8.0</span>,
+    color: Colors.lightGreen.shade100,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        IconButton(onPressed: () {}, icon: <span class="t-kw">const</span> Icon(Icons.menu)),
+        Padding(padding: <span class="t-kw">const</span> EdgeInsets.only(right: <span class="t-num">16</span>), child: IconButton(onPressed: () {}, icon: <span class="t-kw">const</span> Icon(Icons.search))),
+      ],
+    ),
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0786"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h3 id="the-fab-traps">9.2 The FAB traps</h3>
+<ul>
+<li><strong>Two FABs, same default <code>heroTag</code></strong> →
+during a route transition Flutter throws <em>“There are multiple heroes
+that share the same tag within a subtree”</em>. Fix: give each a
+distinct <code>heroTag: 'fab-1'</code>, <code>'fab-2'</code>, or
+<code>heroTag: null</code> to opt out of hero animation.</li>
+<li><strong>Only one FAB per Scaffold.</strong> You cannot pass a list;
+if you need two, put the second inside <code>body</code> (e.g. in a
+<code>Stack</code>) with its own tag.</li>
+<li><strong>A FAB is not a <code>BottomNavigationBar</code>
+item</strong> — don’t add it to <code>items:</code>.</li>
+</ul>
+<div class="memory">
+<p><strong>FAB = a Scaffold slot, not a body child.</strong> If you put
+it in the body it scrolls away; if you put it in
+<code>floatingActionButton:</code> it floats above the body and animates
+into new routes.</p>
+</div>
+<h2 id="images-and-assets-assetbundle">10. Images and assets
+(<code>AssetBundle</code>)</h2>
+<h3 id="the-asset-pipeline-in-three-steps">10.1 The asset pipeline in
+three steps</h3>
+<ol type="1">
+<li><strong>Put the file in the project</strong>,
+e.g. <code>assets/images/coffee.png</code>.</li>
+<li><strong>Declare it in <code>pubspec.yaml</code></strong> under
+<code>flutter: assets:</code>:</li>
+</ol>
+
+<div class="code-card kind-yaml" id="b04-0824" data-block="b04-0824" data-kind="yaml" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-yaml">YAML</span>
+    <span class="cc-ctx">10.1 The asset pipeline in three steps</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0824" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-yaml"><code>   <span class="t-kw">flutter</span>:
+     <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span>
+     <span class="t-kw">assets</span>:
+       - <span class="t-st">assets/images/coffee.png</span>
+       - <span class="t-st">assets/images/logo.png</span></code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>or a whole directory:</p>
+
+<div class="code-card kind-yaml" id="b04-0832" data-block="b04-0832" data-kind="yaml" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-yaml">YAML</span>
+    <span class="cc-ctx">10.1 The asset pipeline in three steps</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0832" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-yaml"><code>     <span class="t-kw">assets</span>:
+       - <span class="t-st">assets/images/</span>          <span class="t-c"># all files directly in this folder (not sub-folders)</span></code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<ol start="3" type="1">
+<li><strong>Use it</strong> with
+<code>Image.asset('assets/images/coffee.png')</code> or
+<code>AssetImage</code>.</li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-0838" data-block="b04-0838" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">10.1 The asset pipeline in three steps</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0838" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Image.asset(
+  <span class="t-st">&#x27;</span><span class="t-st">assets/images/coffee.png</span><span class="t-st">&#x27;</span>,
+  width: <span class="t-num">120</span>,
+  height: <span class="t-num">120</span>,
+  fit: BoxFit.cover,             <span class="t-c">// how to scale/crop inside the box</span>
+  alignment: Alignment.center,
+  errorBuilder: (context, error, stackTrace) <span class="t-op">=</span><span class="t-op">&gt;</span> <span class="t-kw">const</span> Icon(Icons.broken_image),
+)
+
+Image.network(
+  <span class="t-st">&#x27;</span><span class="t-st">https://example.com/pic.jpg</span><span class="t-st">&#x27;</span>,
+  loadingBuilder: (context, child, progress) <span class="t-op">=</span><span class="t-op">&gt;</span>
+      progress <span class="t-op">=</span><span class="t-op">=</span> <span class="t-kc">null</span> <span class="t-op">?</span> child <span class="t-op">:</span> <span class="t-kw">const</span> CircularProgressIndicator(),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0838"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h3 id="boxfit-the-seven-ways-to-fit-an-image">10.2 <code>BoxFit</code>
+— the seven ways to fit an image</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th><code>BoxFit</code></th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fill</code> (default)</td>
+<td>stretch to fill the box, <strong>distorts</strong> aspect ratio</td>
+</tr>
+<tr>
+<td><code>cover</code></td>
+<td>scale to cover the box, crop the overflow (keeps proportions) —
+usual for thumbnails</td>
+</tr>
+<tr>
+<td><code>contain</code></td>
+<td>scale to fit entirely inside the box (keeps proportions, may leave
+gaps)</td>
+</tr>
+<tr>
+<td><code>fitWidth</code></td>
+<td>match the width, overflow clipped vertically</td>
+</tr>
+<tr>
+<td><code>fitHeight</code></td>
+<td>match the height, overflow clipped horizontally</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>don’t scale; crop to the box</td>
+</tr>
+<tr>
+<td><code>scaleDown</code></td>
+<td>like <code>contain</code> but never enlarges (good for small
+icons)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="assetbundle-what-actually-loads-the-file">10.3
+<code>AssetBundle</code>: what actually loads the file</h3>
+<p>Every asset is packaged into a <strong>bundle</strong> at build time.
+<code>AssetBundle</code> is the class that reads from it.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>API</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rootBundle</code></td>
+<td>global <code>AssetBundle</code> for the app’s assets; usable
+anywhere (no <code>BuildContext</code>)</td>
+</tr>
+<tr>
+<td><code>DefaultAssetBundle.of(context)</code></td>
+<td>the bundle provided by the widget tree; the recommended one inside
+widgets because tests and nested apps can override it</td>
+</tr>
+<tr>
+<td><code>AssetBundle.loadString(key)</code></td>
+<td>the file’s text as a <code>Future&lt;String&gt;</code></td>
+</tr>
+<tr>
+<td><code>AssetBundle.load(key)</code></td>
+<td>raw <code>ByteData</code> (bytes)</td>
+</tr>
+<tr>
+<td><code>AssetImage(path)</code></td>
+<td>an image provider that loads from the bundle when painted</td>
+</tr>
+</tbody>
+</table>
+
+<div class="code-card kind-flutter" id="b04-0879" data-block="b04-0879" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">10.3 AssetBundle: what actually loads the file</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0879" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">dart:convert</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/services.dart</span><span class="t-st">&#x27;</span>;        <span class="t-c">// rootBundle</span>
+
+Future<span class="t-op">&lt;</span><span class="t-kt">void</span><span class="t-op">&gt;</span> loadJson() <span class="t-kw">async</span> {
+  <span class="t-kw">final</span> <span class="t-kt">String</span> raw <span class="t-op">=</span> <span class="t-kw">await</span> rootBundle.loadString(<span class="t-st">&#x27;</span><span class="t-st">assets/data.json</span><span class="t-st">&#x27;</span>);
+  <span class="t-kw">final</span> Map<span class="t-op">&lt;</span><span class="t-kt">String</span>, <span class="t-kt">dynamic</span><span class="t-op">&gt;</span> data <span class="t-op">=</span> jsonDecode(raw);
+  print(data.keys);
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0879"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+
+<div class="code-card kind-flutter" id="b04-0890" data-block="b04-0890" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">10.3 AssetBundle: what actually loads the file</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0890" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-c">// Inside a widget: pass context so the right bundle (and tests) work</span>
+<span class="t-kw">class</span> <span class="t-cls">DataLoader</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> DataLoader({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> FutureBuilder<span class="t-op">&lt;</span><span class="t-kt">String</span><span class="t-op">&gt;</span>(
+      future: DefaultAssetBundle.of(context).loadString(<span class="t-st">&#x27;</span><span class="t-st">assets/data.json</span><span class="t-st">&#x27;</span>),
+      builder: (context, snapshot) <span class="t-op">=</span><span class="t-op">&gt;</span>
+          snapshot.hasData <span class="t-op">?</span> Text(snapshot.data<span class="t-op">!</span>) <span class="t-op">:</span> <span class="t-kw">const</span> CircularProgressIndicator(),
+    );
+  }
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0890"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h3 id="resolution-variants-and-why-assets-fail">10.4 Resolution
+variants and why assets fail</h3>
+<ul>
+<li>If you name the folder <code>assets/images/</code>, you can add
+<code>assets/images/2.0x/logo.png</code> and <code>3.0x/logo.png</code>;
+Flutter picks the right one for the screen’s pixel density. In code you
+still write <code>assets/images/logo.png</code>.</li>
+<li><strong>Why <code>Unable to load asset</code> happens:</strong> (1)
+the path is wrong, case-sensitive; (2) the file is not listed in
+<code>pubspec.yaml</code> (or the indentation is wrong); (3) the app was
+only hot-reloaded after adding the asset — assets are bundled at build
+time, so <strong>restart</strong> (or <code>flutter run</code> again);
+(4) you wrote <code>assets/images/logo.png</code> in code but declared
+only the folder with a typo.</li>
+<li>In widget tests, <code>Image.asset</code> may fail to find files
+unless the test bundle is set up; many tests use
+<code>find.byType(Image)</code> instead of loading real images.</li>
+</ul>
+<div class="trap">
+<p><code>Image.asset</code> needs a <code>String</code> path that
+<strong>exactly</strong> matches the <code>pubspec.yaml</code> entry.
+<code>assets/img/coffee_bean.png</code> ≠
+<code>assets/img/Coffee_Bean.png</code>. Adding the folder
+<code>assets/img/</code> to pubspec picks up files directly inside it,
+but does <strong>not</strong> recurse into
+<code>assets/img/icons/</code>.</p>
+</div>
+<div class="def">
+<p><strong>AssetBundle</strong> is Flutter’s interface for loading
+bundled resources (images, fonts, JSON, text) that were declared in
+<code>pubspec.yaml</code>. <code>rootBundle</code> is the app-wide
+bundle; <code>DefaultAssetBundle.of(context)</code> is the bundle
+available in the widget tree and is preferred inside widgets because it
+can be replaced in tests. Assets are read asynchronously, so loading
+returns <code>Future&lt;String&gt;</code> or
+<code>Future&lt;ByteData&gt;</code>.</p>
+</div>
+<h2 id="checking-orientation-and-building-responsive-layouts">11.
+Checking orientation and building responsive layouts</h2>
+<p>Phones turn. Tablets fold. A layout that is good in portrait is often
+bad in landscape. Flutter gives you three tools; know which to use
+when.</p>
+<h3 id="mediaquery-ask-the-window">11.1 <code>MediaQuery</code> — ask
+the window</h3>
+
+<div class="code-card kind-flutter" id="b04-0926" data-block="b04-0926" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">11.1 MediaQuery — ask the window</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0926" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-at">@override</span>
+Widget build(BuildContext context) {
+  <span class="t-kw">final</span> media <span class="t-op">=</span> MediaQuery.of(context);
+  <span class="t-kw">final</span> isPortrait <span class="t-op">=</span> media.orientation <span class="t-op">=</span><span class="t-op">=</span> Orientation.portrait;
+  <span class="t-kw">final</span> width <span class="t-op">=</span> media.size.width;
+  <span class="t-kw">final</span> height <span class="t-op">=</span> media.size.height;
+  <span class="t-kw">final</span> padding <span class="t-op">=</span> media.padding;          <span class="t-c">// SafeArea uses this</span>
+
+  <span class="t-kw">return</span> isPortrait
+      <span class="t-op">?</span> _buildPortrait()
+      <span class="t-op">:</span> _buildLandscape();
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0926"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><code>MediaQuery.of(context)</code> rebuilds the widget whenever
+<em>any</em> media value changes (size, padding, brightness, text
+scale…). When you only need one value, use the specific accessor, which
+only subscribes to that value:</p>
+
+<div class="code-card kind-fragment" id="b04-0943" data-block="b04-0943" data-kind="fragment" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">11.1 MediaQuery — ask the window</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0943" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code><span class="t-kw">final</span> isPortrait <span class="t-op">=</span> MediaQuery.orientationOf(context) <span class="t-op">=</span><span class="t-op">=</span> Orientation.portrait;
+<span class="t-kw">final</span> width <span class="t-op">=</span> MediaQuery.sizeOf(context).width;</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b04-0943"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b04-0943"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b04-0943"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><code>Orientation</code> is <code>portrait</code> when height ≥
+width, <code>landscape</code> otherwise.</p>
+<h3 id="orientationbuilder-ask-the-parent-box">11.2
+<code>OrientationBuilder</code> — ask the parent box</h3>
+
+<div class="code-card kind-flutter" id="b04-0952" data-block="b04-0952" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">11.2 OrientationBuilder — ask the parent box</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0952" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>OrientationBuilder(
+  builder: (context, orientation) {
+    <span class="t-kw">return</span> orientation <span class="t-op">=</span><span class="t-op">=</span> Orientation.portrait
+        <span class="t-op">?</span> <span class="t-kw">const</span> Column(children: [Text(<span class="t-st">&#x27;</span><span class="t-st">Top</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">Bottom</span><span class="t-st">&#x27;</span>)])
+        <span class="t-op">:</span> <span class="t-kw">const</span> Row(children: [Text(<span class="t-st">&#x27;</span><span class="t-st">Left</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">Right</span><span class="t-st">&#x27;</span>)]);
+  },
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0952"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><code>OrientationBuilder</code> gives its child the parent’s
+constraints and reports the orientation of <strong>that box</strong>,
+not the whole device. It rebuilds when its own box’s orientation changes
+(for example a panel resized by a <code>Draggable</code>, or a
+split-screen window).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><code>MediaQuery.orientationOf(context)</code></th>
+<th><code>OrientationBuilder</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measures</td>
+<td>the app window / device</td>
+<td>the constraints given to this widget</td>
+</tr>
+<tr>
+<td>Rebuilds when</td>
+<td>device/window rotates</td>
+<td>its available box changes shape</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>hiding the app bar in landscape, full-screen layouts</td>
+<td>reusable widgets inside panels, split views</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="layoutbuilder-ask-the-actual-width-the-best-responsive-tool">11.3
+<code>LayoutBuilder</code> — ask the actual width (the best responsive
+tool)</h3>
+
+<div class="code-card kind-flutter" id="b04-0972" data-block="b04-0972" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">11.3 LayoutBuilder — ask the actual width (the best responsive tool)</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0972" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>LayoutBuilder(
+  builder: (context, constraints) {
+    <span class="t-kw">if</span> (constraints.maxWidth <span class="t-op">&lt;</span> <span class="t-num">600</span>) {
+      <span class="t-kw">return</span> <span class="t-kw">const</span> Column(children: [Text(<span class="t-st">&#x27;</span><span class="t-st">Narrow: stacked</span><span class="t-st">&#x27;</span>)]);   <span class="t-c">// phone</span>
+    }
+    <span class="t-kw">return</span> <span class="t-kw">const</span> Row(children: [Text(<span class="t-st">&#x27;</span><span class="t-st">Wide: side by side</span><span class="t-st">&#x27;</span>)]);     <span class="t-c">// tablet/desktop</span>
+  },
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0972"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>Breakpoints by <strong>width</strong> are how real apps decide layout
+(600, 840, 1200 dp are Material’s suggested breakpoints).
+<code>LayoutBuilder</code> is more precise than
+<code>OrientationBuilder</code> for this because a landscape phone is
+wide but short, and a split-screen tablet can be narrow.</p>
+<h3 id="a-complete-responsive-example">11.4 A complete responsive
+example</h3>
+
+<div class="code-card kind-flutter" id="b04-0987" data-block="b04-0987" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">11.4 A complete responsive example</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-0987" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-kw">class</span> <span class="t-cls">ProfileScreen</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> ProfileScreen({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Profile</span><span class="t-st">&#x27;</span>)),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            <span class="t-kw">final</span> isWide <span class="t-op">=</span> constraints.maxWidth <span class="t-op">&gt;</span><span class="t-op">=</span> <span class="t-num">600</span>;
+            <span class="t-kw">final</span> avatar <span class="t-op">=</span> <span class="t-kw">const</span> CircleAvatar(radius: <span class="t-num">40</span>, child: Icon(Icons.person, size: <span class="t-num">40</span>));
+            <span class="t-kw">final</span> info <span class="t-op">=</span> Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <span class="t-kw">const</span> [
+                Text(<span class="t-st">&#x27;</span><span class="t-st">Liya Tesfaye</span><span class="t-st">&#x27;</span>, style: TextStyle(fontSize: <span class="t-num">20</span>, fontWeight: FontWeight.bold)),
+                Text(<span class="t-st">&#x27;</span><span class="t-st">Flutter student</span><span class="t-st">&#x27;</span>),
+              ],
+            );
+
+            <span class="t-kw">return</span> Padding(
+              padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+              child: isWide
+                  <span class="t-op">?</span> Row(children: [avatar, <span class="t-kw">const</span> SizedBox(width: <span class="t-num">16</span>), Expanded(child: info)])
+                  <span class="t-op">:</span> Column(children: [avatar, <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>), info]),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0987"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<div class="exam">
+<p>“How do you check orientation in Flutter?” →
+<strong><code>MediaQuery.of(context).orientation</code></strong> (or
+<code>MediaQuery.orientationOf(context)</code>) returns
+<code>Orientation.portrait</code> or <code>Orientation.landscape</code>.
+For a widget that responds to its own available space, use
+<strong><code>OrientationBuilder</code></strong> or
+<strong><code>LayoutBuilder</code></strong>. If the question asks for
+the <em>best</em> responsive approach, say <code>LayoutBuilder</code>
+with width breakpoints.</p>
+</div>
+<div class="trap">
+<p><code>MediaQuery.of(context)</code> in <code>build()</code> is fine,
+but calling it in <code>initState()</code> throws (dependencies not
+ready — Book 1 §8.5). Use <code>didChangeDependencies</code> or
+<code>MediaQuery.sizeOf</code> — wait, <code>sizeOf</code> is also a
+dependency lookup, so still not in <code>initState</code>. Call it in
+<code>build</code>.</p>
+</div>
+<h2 id="the-widget-error-catalogue-part-c">12. The widget error
+catalogue (Part C)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Error message</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A RenderFlex overflowed by N pixels on the right/bottom</code></td>
+<td>Row/Column children exceed available space</td>
+<td>wrap flexible child in <code>Expanded</code>/<code>Flexible</code>;
+add <code>maxLines</code>+<code>overflow</code>; scroll</td>
+</tr>
+<tr>
+<td><code>Vertical viewport was given unbounded height</code></td>
+<td><code>ListView</code>/<code>GridView</code>/<code>SingleChildScrollView</code>
+inside a <code>Column</code> (unbounded height)</td>
+<td>wrap in <code>Expanded</code> or <code>SizedBox(height:)</code></td>
+</tr>
+<tr>
+<td><code>RenderFlex children have non-zero flex but incoming height constraints are unbounded</code></td>
+<td><code>Expanded</code>/<code>Flexible</code>/<code>Spacer</code>
+inside a <code>Column</code> in a scroll view</td>
+<td>remove the <code>Expanded</code> or constrain the height</td>
+</tr>
+<tr>
+<td><code>RenderConstrainedBox object was given an infinite size during layout</code></td>
+<td><code>SizedBox(height: double.infinity)</code> in an unbounded
+axis</td>
+<td>use a finite number or <code>Expanded</code></td>
+</tr>
+<tr>
+<td><code>Cannot provide both a color and a decoration</code></td>
+<td><code>Container(color:, decoration:)</code></td>
+<td>put colour inside <code>BoxDecoration</code></td>
+</tr>
+<tr>
+<td><code>Incorrect use of ParentDataWidget</code></td>
+<td><code>Expanded</code>/<code>Flexible</code>/<code>Positioned</code>
+not a direct child of
+<code>Row</code>/<code>Column</code>/<code>Stack</code></td>
+<td>make it direct, or use <code>Align</code>/<code>SizedBox</code>
+instead</td>
+</tr>
+<tr>
+<td><code>No Directionality widget found</code> /
+<code>RichText widgets require a Directionality widget ancestor</code></td>
+<td>text rendered outside
+<code>MaterialApp</code>/<code>WidgetsApp</code></td>
+<td>wrap in <code>MaterialApp</code></td>
+</tr>
+<tr>
+<td><code>Unable to load asset: ...</code></td>
+<td>asset not declared, wrong path, or no restart</td>
+<td>fix <code>pubspec.yaml</code>, restart</td>
+</tr>
+<tr>
+<td><code>There are multiple heroes that share the same tag</code></td>
+<td>two FABs (or Heroes) with the same <code>heroTag</code> on one
+route</td>
+<td>unique <code>heroTag</code>, or <code>heroTag: null</code></td>
+</tr>
+<tr>
+<td><code>BoxConstraints forces an infinite width</code></td>
+<td>e.g. <code>Row</code>/<code>Expanded</code> inside a horizontal
+scroll view with no finite width</td>
+<td>give a finite width or remove the flex</td>
+</tr>
+<tr>
+<td><code>A RenderFlex ... unbounded</code> with
+<code>CrossAxisAlignment.stretch</code></td>
+<td>stretch in an unbounded cross axis</td>
+<td>give the cross axis a bounded size</td>
+</tr>
+<tr>
+<td><code>RenderBox was not laid out</code></td>
+<td>a consequence of one of the above errors — not the root cause</td>
+<td>fix the <strong>first</strong> error in the log</td>
+</tr>
+</tbody>
+</table>
+<div class="exam">
+<p>When several errors are printed, the <strong>first</strong> one is
+the cause; the rest (<code>RenderBox was not laid out</code>,
+<code>Null check operator used on a null value</code> during paint) are
+consequences. Part C answers should name the first error and the minimal
+fix.</p>
+</div>
+<h2 id="part-d-skeletons-complete-the-widget">13. Part D skeletons —
+complete the widget</h2>
+<p>Cover the right-hand side, then check.</p>
+<p><strong>(a) A bordered card with rounded corners and a
+shadow</strong></p>
+
+<div class="code-card kind-flutter" id="b04-1058" data-block="b04-1058" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">13. Part D skeletons — complete the widget</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1058" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Container(
+  padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+    border: Border.all(color: Colors.grey.shade300),
+    boxShadow: <span class="t-kw">const</span> [
+      BoxShadow(color: Colors.black26, blurRadius: <span class="t-num">6</span>, offset: Offset(<span class="t-num">0</span>, <span class="t-num">3</span>)),
+    ],
+  ),
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Card title</span><span class="t-st">&#x27;</span>),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1058"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>(b) A row: icon, flexible text, trailing button</strong></p>
+
+<div class="code-card kind-flutter" id="b04-1075" data-block="b04-1075" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">13. Part D skeletons — complete the widget</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1075" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Row(
+  children: [
+    <span class="t-kw">const</span> Icon(Icons.coffee),
+    <span class="t-kw">const</span> SizedBox(width: <span class="t-num">12</span>),
+    <span class="t-kw">const</span> Expanded(
+      child: Text(
+        <span class="t-st">&#x27;</span><span class="t-st">Freshly roasted coffee beans delivered every week</span><span class="t-st">&#x27;</span>,
+        maxLines: <span class="t-num">2</span>,
+        overflow: TextOverflow.ellipsis,
+      ),
+    ),
+    TextButton(onPressed: () {}, child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">View</span><span class="t-st">&#x27;</span>)),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1075"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>(c) A full-screen column that never goes under the
+notch</strong></p>
+
+<div class="code-card kind-flutter" id="b04-1094" data-block="b04-1094" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">13. Part D skeletons — complete the widget</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1094" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Scaffold(
+  body: SafeArea(
+    child: Padding(
+      padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Welcome</span><span class="t-st">&#x27;</span>, style: TextStyle(fontSize: <span class="t-num">24</span>, fontWeight: FontWeight.bold)),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">24</span>),
+          ElevatedButton(onPressed: () {}, child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Sign in</span><span class="t-st">&#x27;</span>)),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+          OutlinedButton(onPressed: <span class="t-kc">null</span>, child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Continue (disabled)</span><span class="t-st">&#x27;</span>)),
+        ],
+      ),
+    ),
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1094"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>(d) Mixed-style text on one line</strong></p>
+
+<div class="code-card kind-flutter" id="b04-1116" data-block="b04-1116" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">13. Part D skeletons — complete the widget</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1116" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>RichText(
+  text: TextSpan(
+    text: <span class="t-st">&#x27;</span><span class="t-st">Total: </span><span class="t-st">&#x27;</span>,
+    style: <span class="t-kw">const</span> TextStyle(fontSize: <span class="t-num">16</span>, color: Colors.black87),
+    children: <span class="t-kw">const</span> [
+      TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st">150 ETB </span><span class="t-st">&#x27;</span>, style: TextStyle(fontWeight: FontWeight.bold)),
+      TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st">(incl. VAT)</span><span class="t-st">&#x27;</span>, style: TextStyle(color: Colors.grey)),
+    ],
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1116"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>(e) One screen, two layouts</strong></p>
+
+<div class="code-card kind-flutter" id="b04-1131" data-block="b04-1131" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">13. Part D skeletons — complete the widget</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1131" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>OrientationBuilder(
+  builder: (context, orientation) {
+    <span class="t-kw">return</span> orientation <span class="t-op">=</span><span class="t-op">=</span> Orientation.portrait
+        <span class="t-op">?</span> <span class="t-kw">const</span> Column(children: [Expanded(child: Text(<span class="t-st">&#x27;</span><span class="t-st">Portrait top</span><span class="t-st">&#x27;</span>)), Expanded(child: Text(<span class="t-st">&#x27;</span><span class="t-st">Portrait bottom</span><span class="t-st">&#x27;</span>))])
+        <span class="t-op">:</span> <span class="t-kw">const</span> Row(children: [Expanded(child: Text(<span class="t-st">&#x27;</span><span class="t-st">Landscape left</span><span class="t-st">&#x27;</span>)), Expanded(child: Text(<span class="t-st">&#x27;</span><span class="t-st">Landscape right</span><span class="t-st">&#x27;</span>))]);
+  },
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1131"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h2 id="recap">14. Recap</h2>
+<div class="recap">
+<ul>
+<li><strong>Constraints:</strong> parent sets
+<code>BoxConstraints</code>; child picks a size inside them; parent
+positions the child. Tight / loose / unbounded.</li>
+<li><strong>Row/Column:</strong> main axis = direction of layout;
+non-flex children are unbounded on it; <code>Expanded</code> (tight) /
+<code>Flexible</code> (loose) split the remaining space by
+<code>flex</code>; <code>mainAxisAlignment</code>,
+<code>crossAxisAlignment</code>, <code>mainAxisSize</code>;
+<code>Spacer</code> = empty <code>Expanded</code>.</li>
+<li><strong>Overflow</strong> = children bigger than the parent → wrap
+in <code>Expanded</code>/<code>Flexible</code>, clip text, or scroll.
+<strong>Unbounded</strong> = asked to fill infinite space → give a
+finite parent (<code>Expanded</code>, <code>SizedBox</code>).</li>
+<li><strong>Container:</strong> padding inside, margin outside,
+<code>decoration</code> for anything visual; never <code>color</code> +
+<code>decoration</code>; no child + no size fills the parent;
+<code>alignment</code> makes it fill.</li>
+<li><strong>Text:</strong> style, <code>textAlign</code>,
+<code>maxLines</code>, <code>overflow</code>; inherits
+<code>DefaultTextStyle</code>. <strong>RichText:</strong>
+<code>TextSpan</code> tree; does not inherit theme style;
+<code>Text.rich</code> does.</li>
+<li><strong>SafeArea:</strong> pads by <code>MediaQuery.padding</code>
+so content avoids notch/status bar/home indicator.</li>
+<li><strong>Buttons:</strong> <code>onPressed: null</code> → disabled;
+<code>() {}</code> → enabled, no-op; <code>ElevatedButton</code>,
+<code>TextButton</code>, <code>OutlinedButton</code>,
+<code>FilledButton</code>, <code>IconButton</code>.</li>
+<li><strong>FAB:</strong> passed to
+<code>Scaffold.floatingActionButton</code>;
+<code>floatingActionButtonLocation</code>; <code>heroTag</code> must be
+unique if more than one; <code>centerDocked</code> +
+<code>BottomAppBar(shape: CircularNotchedRectangle())</code>.</li>
+<li><strong>Assets:</strong> file → list in <code>pubspec.yaml</code> →
+<code>Image.asset</code> / <code>AssetImage</code>;
+<code>AssetBundle</code> loads (<code>rootBundle</code>,
+<code>DefaultAssetBundle.of(context)</code>); missing entry/path/restart
+= <code>Unable to load asset</code>.</li>
+<li><strong>Orientation:</strong> <code>MediaQuery.orientationOf</code>,
+<code>OrientationBuilder</code> (local box), <code>LayoutBuilder</code>
+(best for responsive breakpoints).</li>
+</ul>
+</div>
+<h2 id="self-test">15. Self-test</h2>
+<p><strong>Part A.</strong></p>
+<ol type="1">
+<li>What is <code>SafeArea</code> for and when do you use it?</li>
+<li>What is <code>RichText</code> and how is it different from
+<code>Text</code>?</li>
+<li>What is an <code>AssetBundle</code>?</li>
+</ol>
+<p><strong>Part B — predict the screen or the error.</strong></p>
+<ol start="4" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1167" data-block="b04-1167" data-kind="flutter" data-demo="container-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1167" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Container(color: Colors.red)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1167"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-1167" title="Container &amp; decoration lab">✨ Container &amp; decoration lab</a></div>
+  
+</div>
+<p>placed directly as <code>Scaffold.body</code> — how big is the red
+area?</p>
+<ol start="5" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1173" data-block="b04-1173" data-kind="flutter" data-demo="container-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1173" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Container(color: Colors.red, child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Hi</span><span class="t-st">&#x27;</span>))</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1173"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-1173" title="Container &amp; decoration lab">✨ Container &amp; decoration lab</a></div>
+  
+</div>
+<p>as <code>Scaffold.body</code> — how big is the red area?</p>
+<ol start="6" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1179" data-block="b04-1179" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1179" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  children: [
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Title</span><span class="t-st">&#x27;</span>),
+    ListView(children: <span class="t-kw">const</span> [Text(<span class="t-st">&#x27;</span><span class="t-st">a</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">b</span><span class="t-st">&#x27;</span>)]),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1179"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>What happens? Give two different fixes.</p>
+<ol start="7" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1190" data-block="b04-1190" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1190" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Row(
+  children: <span class="t-kw">const</span> [
+    Icon(Icons.star),
+    Text(<span class="t-st">&#x27;</span><span class="t-st">Welcome to the Mobile Application Development course</span><span class="t-st">&#x27;</span>),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1190"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>What do you see? Give the fix.</p>
+<ol start="8" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1201" data-block="b04-1201" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1201" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>ElevatedButton(onPressed: <span class="t-kc">null</span>, child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Save</span><span class="t-st">&#x27;</span>))</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1201"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>Is the button tappable? Why?</p>
+<ol start="9" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1207" data-block="b04-1207" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1207" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: <span class="t-kw">const</span> [Text(<span class="t-st">&#x27;</span><span class="t-st">A</span><span class="t-st">&#x27;</span>), Text(<span class="t-st">&#x27;</span><span class="t-st">B</span><span class="t-st">&#x27;</span>)],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1207"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>inside <code>Scaffold.body</code> (full height) — where are A and
+B?</p>
+<ol start="10" type="1">
+<li>A <code>Row</code> has
+<code>children: [Expanded(flex: 1, ...), Expanded(flex: 3, ...)]</code>
+in a 400 px-wide screen. How wide is each?</li>
+</ol>
+<p><strong>Part C — find the error and fix it.</strong></p>
+<ol start="11" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1220" data-block="b04-1220" data-kind="flutter" data-demo="container-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1220" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Container(
+  width: <span class="t-num">100</span>,
+  height: <span class="t-num">100</span>,
+  color: Colors.white,
+  decoration: BoxDecoration(
+    borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+    color: Colors.blue,
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1220"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-1220" title="Container &amp; decoration lab">✨ Container &amp; decoration lab</a></div>
+  
+</div>
+<ol start="12" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1233" data-block="b04-1233" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1233" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Column(
+  children: [
+    <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Notes</span><span class="t-st">&#x27;</span>),
+    Expanded(
+      child: SingleChildScrollView(child: Column(children: <span class="t-kw">const</span> [Text(<span class="t-st">&#x27;</span><span class="t-st">one</span><span class="t-st">&#x27;</span>)])),
+    ),
+  ],
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1233"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>inside a <code>SingleChildScrollView</code> on the outside — name the
+error and the fix.</p>
+<ol start="13" type="1">
+<li></li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1246" data-block="b04-1246" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1246" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>RichText(
+  text: TextSpan(
+    text: <span class="t-st">&#x27;</span><span class="t-st">Hello </span><span class="t-st">&#x27;</span>,
+    children: [TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st">world</span><span class="t-st">&#x27;</span>, style: TextStyle(color: Colors.blue))],
+  ),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1246"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>inside a <code>MaterialApp</code> with a dark background. What is
+wrong with the first span’s style?</p>
+<p><strong>Part D — complete the code.</strong></p>
+<ol start="14" type="1">
+<li>Fill the blanks: a <code>Row</code> where the middle text takes all
+remaining space and clips with <code>...</code> after 1 line.</li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1259" data-block="b04-1259" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1259" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Row(children: [
+  <span class="t-kw">const</span> Icon(Icons.info),
+  ________(child: Text(<span class="t-st">&#x27;</span><span class="t-st">Long text here</span><span class="t-st">&#x27;</span>, maxLines: <span class="t-num">1</span>, ________: TextOverflow.ellipsis)),
+])</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1259"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<ol start="15" type="1">
+<li>Fill the blanks: a <code>Container</code> with rounded corners and a
+shadow, no colour conflict.</li>
+</ol>
+
+<div class="code-card kind-flutter" id="b04-1266" data-block="b04-1266" data-kind="flutter" data-demo="container-lab">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">15. Self-test</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b04-1266" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>Container(
+  padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">12</span>),
+  decoration: ________(
+    color: Colors.white,
+    borderRadius: ________.circular(<span class="t-num">16</span>),
+    boxShadow: <span class="t-kw">const</span> [BoxShadow(color: Colors.black26, blurRadius: <span class="t-num">8</span>, ________: Offset(<span class="t-num">0</span>, <span class="t-num">4</span>))],
+  ),
+  child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Card</span><span class="t-st">&#x27;</span>),
+)</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-1266"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-1266" title="Container &amp; decoration lab">✨ Container &amp; decoration lab</a></div>
+  
+</div>
+<div class="answer">
+<ol type="1">
+<li><code>SafeArea</code> wraps content in padding equal to the system
+intrusions (<code>MediaQuery.padding</code>) — status bar, notch, home
+indicator — so the content is not hidden behind them. Use it around the
+body content of screens that draw to the screen edges;
+<code>Scaffold</code> with an <code>AppBar</code> already handles the
+top.</li>
+<li><code>RichText</code> renders text built from
+<code>TextSpan</code>s, each with its own style, so one paragraph can
+mix colours, weights and sizes. Unlike <code>Text</code>, it is
+low-level and does <strong>not</strong> inherit
+<code>DefaultTextStyle</code>, so the root span needs its own style
+(<code>Text.rich</code> fixes that).</li>
+<li><code>AssetBundle</code> is the interface Flutter uses to load
+bundled assets (images, JSON, fonts) declared in
+<code>pubspec.yaml</code>. <code>rootBundle</code> is the global bundle;
+<code>DefaultAssetBundle.of(context)</code> is the bundle from the
+widget tree that you should use inside widgets.</li>
+<li>The whole body: with no child and no width/height, the Container
+expands to the maximum allowed size.</li>
+<li>Only the area of the text (plus nothing else): with a child and no
+size/alignment, the Container shrinks to fit the child.</li>
+<li>Error: <code>Vertical viewport was given unbounded height</code> —
+the Column gives the ListView infinite height. Fixes: wrap the ListView
+in <code>Expanded</code>, or in <code>SizedBox(height: 300)</code>.</li>
+<li>A yellow-and-black overflow stripe:
+<code>A RenderFlex overflowed by N pixels on the right</code>. The Row
+gives the Text unbounded width so it draws on one long line. Fix: wrap
+the <code>Text</code> in <code>Expanded</code> (optionally with
+<code>maxLines</code>/<code>overflow</code>).</li>
+<li>No. A null <code>onPressed</code> makes Material buttons disabled
+(greyed out).</li>
+<li><code>A</code> at the very top, <code>B</code> at the very bottom,
+with the free space between them (<code>spaceBetween</code>).</li>
+<li>The 400 px is split 1:4 and 3:4 → the first gets <strong>100
+px</strong> and the second <strong>300 px</strong>.</li>
+<li><code>color</code> and <code>decoration</code> cannot both be set.
+Remove <code>color: Colors.white</code> and keep the colour inside
+<code>Decoration</code> (it is already there as
+<code>Colors.blue</code>).</li>
+<li><code>RenderFlex children have non-zero flex but incoming height constraints are unbounded</code>
+(the outer scroll view makes the outer Column unbounded, so
+<code>Expanded</code> has no finite height). Fix: drop the outer
+<code>SingleChildScrollView</code> (the inner one already scrolls), or
+remove the <code>Expanded</code> and use a
+<code>SizedBox(height:)</code>.</li>
+<li>The root <code>TextSpan</code> has no <code>style</code>.
+<code>RichText</code> does not merge <code>DefaultTextStyle</code>, so
+the first span uses the default text style and may be invisible on a
+dark background. Fix: give the root <code>TextSpan</code> a
+<code>TextStyle(color: ..., fontSize: ...)</code> or use
+<code>Text.rich</code>.</li>
+<li><code>Expanded</code>, <code>overflow</code>.</li>
+<li><code>BoxDecoration</code>, <code>BorderRadius</code>,
+<code>offset</code>.</li>
+</ol>
+</div>
+<p>Next: <strong>Book 5 — Exam Skills</strong>, where the widgets meet
+state, routes, forms, keys and tests — the tools behind Parts C, D and E
+of your sample paper.</p>
+    </div>
+    <div class="book-pager"><a class="pager prev" href="03.html"><span>← Previous</span><strong>🎯 Dart Basics</strong></a><a class="pager next" href="05.html"><span>Next →</span><strong>🛠️ Exam Skills</strong></a></div>
+    <footer class="site-footer">
+      <p>Book 04 of 7 · Built from <code>src/04_Chapter4_Common_Widgets.md</code> · The PDF version stays available in <code>output/</code>.</p>
+      <p><a href="../index.html">Hub</a> · <a href="../demos.html">All simulations</a> · <a href="../library.html">Code library</a> · <a href="../search.html">Search</a></p>
+    </footer>
+  </main>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/catalog.js"></script>
+<script src="../assets/dartlite.js"></script>
+<script src="../assets/widgetmock.js"></script>
+<script src="../assets/demos-core.js"></script>
+<script src="../assets/demos-ch1.js"></script>
+<script src="../assets/demos-ch2.js"></script>
+<script src="../assets/demos-ch3.js"></script>
+<script src="../assets/demos-ch4.js"></script>
+<script src="../assets/demos-ch5.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

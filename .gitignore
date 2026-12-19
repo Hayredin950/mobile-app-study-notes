@@ -1,0 +1,11 @@
+# PDF build intermediates (regenerate with build.py)
+build/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp

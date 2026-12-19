@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Simulations · FlutterStudy</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="hub-page">
+<a class="skip-link" href="#demos">Skip to simulations</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a class="" href="index.html">Hub</a>
+      <a class="" href="index.html#books">Books</a>
+      <a class="active" href="demos.html">Simulations</a>
+      <a class="" href="library.html">Code library</a>
+      <a class="" href="search.html">Search</a>
+    </nav>
+    <a class="top-search" href="search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+  </div>
+</header>
+<main>
+  <header class="page-hero">
+    <div class="eyebrow light">Simulations</div>
+    <h1>22 interactive labs for the ideas that matter</h1>
+    <p>Every lab is tied to specific code examples in the books. Open a lab here, or press <em>Open simulation</em> next to any code block. Console snippets also run live in the Dart Playground.</p>
+    <div class="page-hero-actions">
+      <a class="btn btn-light" href="sim.html?demo=dart-playground">Open the Dart Playground</a>
+      <a class="btn btn-ghost-light" href="sim.html?demo=keys-lab">Try the Keys lab</a>
+    </div>
+  </header>
+  <div id="demos">
+<section class="section" style="--accent:#1f8a9c">
+  <div class="section-head compact">
+    <div>
+      <div class="eyebrow">🦋 Book 01</div>
+      <h2>Chapter 1 — Introducing Flutter</h2>
+      <p>Why Flutter exists, the three trees, lifecycle and Hot Reload vs Hot Restart. <a href="books/01.html">Read the book online →</a></p>
+    </div>
+  </div>
+  <div class="demo-grid">
+<a class="demo-card" href="sim.html?demo=layers" style="--accent:#1f8a9c">
+  <div class="dc-icon">🧅</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Introducing Flutter · 1 linked code examples</div>
+    <h3>Three layers of Flutter</h3>
+    <p>Tap each layer (Framework, Engine, Platform) to see its job, then press “Render a frame” to watch a tap travel down and pixels travel up.</p>
+    <div class="dc-tags"><span>architecture</span><span>Chapter 1</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=three-trees" style="--accent:#1f8a9c">
+  <div class="dc-icon">🌳</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Introducing Flutter · 2 linked code examples</div>
+    <h3>Widget → Element → RenderObject</h3>
+    <p>See the same screen as three trees. Press “Rebuild” to watch the widget tree get replaced while elements and render objects are reused.</p>
+    <div class="dc-tags"><span>widgets</span><span>elements</span><span>Chapter 1</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=hello-widget" style="--accent:#1f8a9c">
+  <div class="dc-icon">👋</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Introducing Flutter · 3 linked code examples</div>
+    <h3>Declarative UI: build &amp; rebuild</h3>
+    <p>Edit the greeting and toggle settings — the whole screen is rebuilt from scratch as a new widget description, while the phone stays on screen.</p>
+    <div class="dc-tags"><span>widgets</span><span>build</span><span>Chapter 1–2</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=keys-lab" style="--accent:#1f8a9c">
+  <div class="dc-icon">🔑</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Introducing Flutter · 6 linked code examples</div>
+    <h3>Keys &amp; the reorder bug</h3>
+    <p>Two text fields, a list you can reorder. Toggle keys on/off and see why typed text sticks to the wrong row without ValueKey.</p>
+    <div class="dc-tags"><span>keys</span><span>state</span><span>Chapter 1 &amp; 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=lifecycle-lab" style="--accent:#1f8a9c">
+  <div class="dc-icon">🔄</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Introducing Flutter · 14 linked code examples</div>
+    <h3>StatefulWidget lifecycle machine</h3>
+    <p>Trigger mount, parent rebuild, setState, removal and hot reload. Watch every callback run in order and what each one is allowed to do.</p>
+    <div class="dc-tags"><span>lifecycle</span><span>setState</span><span>dispose</span><span>Chapter 1</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=hot-reload-lab" style="--accent:#1f8a9c">
+  <div class="dc-icon">⚡</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Introducing Flutter · 3 linked code examples</div>
+    <h3>Hot Reload vs Hot Restart</h3>
+    <p>Change code, then choose Hot Reload, Hot Restart or full rebuild and see which state survives and which lifecycle callbacks fire.</p>
+    <div class="dc-tags"><span>hot reload</span><span>state</span><span>Chapter 2</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a></div>
+</section>
+<section class="section" style="--accent:#2e7d4f">
+  <div class="section-head compact">
+    <div>
+      <div class="eyebrow">📱 Book 02</div>
+      <h2>Chapter 2 — Creating a Hello World App</h2>
+      <p>Project setup, pubspec.yaml, main()/runApp, keys and the generated app. <a href="books/02.html">Read the book online →</a></p>
+    </div>
+  </div>
+  <div class="demo-grid">
+<a class="demo-card" href="sim.html?demo=cli-terminal" style="--accent:#2e7d4f">
+  <div class="dc-icon">⌨️</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Hello World Project · 4 linked code examples</div>
+    <h3>Flutter CLI terminal</h3>
+    <p>Run flutter doctor, create, pub get, pub add provider and run in a simulated terminal and read what each command really does.</p>
+    <div class="dc-tags"><span>CLI</span><span>setup</span><span>Chapter 2</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=project-explorer" style="--accent:#2e7d4f">
+  <div class="dc-icon">🗂️</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Hello World Project · 2 linked code examples</div>
+    <h3>Project structure explorer</h3>
+    <p>Click any file in the generated project tree (and the feature-first layout) to see what it is for and whether you should edit it.</p>
+    <div class="dc-tags"><span>project structure</span><span>Chapter 2</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=pubspec-lab" style="--accent:#2e7d4f">
+  <div class="dc-icon">📦</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Hello World Project · 3 linked code examples</div>
+    <h3>pubspec.yaml anatomy</h3>
+    <p>Click lines of pubspec.yaml to see what they control, switch the app name and add provider to see the file change.</p>
+    <div class="dc-tags"><span>pubspec</span><span>packages</span><span>Chapter 2</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a></div>
+</section>
+<section class="section" style="--accent:#c98a00">
+  <div class="section-head compact">
+    <div>
+      <div class="eyebrow">🎯 Book 03</div>
+      <h2>Chapter 3 — Learning Dart Basics</h2>
+      <p>Variables, null safety, operators, control flow, OOP, mixins, async and the event loop. <a href="books/03.html">Read the book online →</a></p>
+    </div>
+  </div>
+  <div class="demo-grid">
+<a class="demo-card" href="sim.html?demo=dart-playground" style="--accent:#c98a00">
+  <div class="dc-icon">🎯</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Dart Basics · 7 linked code examples</div>
+    <h3>Dart Playground (live simulator)</h3>
+    <p>A Dart subset that runs right in your browser. Edit the snippet, press Run, and read every printed line — plus why it happened.</p>
+    <div class="dc-tags"><span>Dart</span><span>console</span><span>Chapter 3–6</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=event-loop" style="--accent:#c98a00">
+  <div class="dc-icon">⏱️</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Dart Basics · 19 linked code examples</div>
+    <h3>Async &amp; the event loop</h3>
+    <p>Step through synchronous code, microtasks and event-queue timers, then see the exact print order for async/await and Future.delayed.</p>
+    <div class="dc-tags"><span>async</span><span>await</span><span>Future</span><span>Chapter 3</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a></div>
+</section>
+<section class="section" style="--accent:#b3541e">
+  <div class="section-head compact">
+    <div>
+      <div class="eyebrow">🧱 Book 04</div>
+      <h2>Chapter 4 — Using Common Widgets</h2>
+      <p>Container, Text, Row, Column, buttons, scrolling, Stack, SafeArea and layout debugging. <a href="books/04.html">Read the book online →</a></p>
+    </div>
+  </div>
+  <div class="demo-grid">
+<a class="demo-card" href="sim.html?demo=layout-playground" style="--accent:#b3541e">
+  <div class="dc-icon">📐</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Common Widgets · 12 linked code examples</div>
+    <h3>Row &amp; Column layout lab</h3>
+    <p>Switch between Row and Column, change mainAxisAlignment and crossAxisAlignment, add Expanded — and see the phone update live.</p>
+    <div class="dc-tags"><span>layout</span><span>Row</span><span>Column</span><span>Chapter 4</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=overflow-lab" style="--accent:#b3541e">
+  <div class="dc-icon">🚨</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Common Widgets · 11 linked code examples</div>
+    <h3>Overflow &amp; unbounded height errors</h3>
+    <p>Drag the widths until the yellow-and-black overflow stripes appear, and toggle Expanded / shrinkWrap / SingleChildScrollView to fix unbounded height.</p>
+    <div class="dc-tags"><span>errors</span><span>layout</span><span>Chapter 4</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=container-lab" style="--accent:#b3541e">
+  <div class="dc-icon">🎨</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Common Widgets · 8 linked code examples</div>
+    <h3>Container &amp; decoration lab</h3>
+    <p>Experiment with color, padding, margin, border, borderRadius and shadow — and trigger the color + decoration error on purpose.</p>
+    <div class="dc-tags"><span>Container</span><span>styling</span><span>Chapter 4</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a></div>
+</section>
+<section class="section" style="--accent:#6a4c93">
+  <div class="section-head compact">
+    <div>
+      <div class="eyebrow">🛠️ Book 05</div>
+      <h2>Exam Skills — State, Provider, Navigation, Forms, Keys &amp; Testing</h2>
+      <p>Ephemeral vs app state, Provider watch/read, routes, keys, validators, tests and debugging. <a href="books/05.html">Read the book online →</a></p>
+    </div>
+  </div>
+  <div class="demo-grid">
+<a class="demo-card" href="sim.html?demo=counter-state" style="--accent:#6a4c93">
+  <div class="dc-icon">🔢</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Exam Skills · 8 linked code examples</div>
+    <h3>Ephemeral state &amp; lifting state up</h3>
+    <p>Compare a private counter (resets when you leave the page) with lifted/app state that two screens share and survive navigation.</p>
+    <div class="dc-tags"><span>state</span><span>setState</span><span>Chapter 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=provider-lab" style="--accent:#6a4c93">
+  <div class="dc-icon">📡</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Exam Skills · 11 linked code examples</div>
+    <h3>Provider: watch vs read</h3>
+    <p>A live Cart notifier in a widget tree. Add items and watch which widgets rebuild, which stay still, and why read() inside onPressed is the rule.</p>
+    <div class="dc-tags"><span>Provider</span><span>ChangeNotifier</span><span>watch/read</span><span>Chapter 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=provider-errors" style="--accent:#6a4c93">
+  <div class="dc-icon">🧯</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Exam Skills · 5 linked code examples</div>
+    <h3>Provider errors &amp; fixes</h3>
+    <p>Break the provider setup on purpose: wrong place in the tree, wrong BuildContext, listen outside the widget tree — read the real error and apply the fix.</p>
+    <div class="dc-tags"><span>Provider</span><span>errors</span><span>Chapter 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=routes-lab" style="--accent:#6a4c93">
+  <div class="dc-icon">🧭</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Exam Skills · 16 linked code examples</div>
+    <h3>Navigator, routes &amp; arguments</h3>
+    <p>Push, pop, return a result and send arguments. Toggle route registration to reproduce the “Could not find a generator for route” error.</p>
+    <div class="dc-tags"><span>Navigator</span><span>routes</span><span>Chapter 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=forms-lab" style="--accent:#6a4c93">
+  <div class="dc-icon">✅</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Exam Skills · 14 linked code examples</div>
+    <h3>Forms &amp; validators lab</h3>
+    <p>A working order form. Type values, press validate, switch autovalidate modes and see the exact validator messages — plus the classic missing-key trap.</p>
+    <div class="dc-tags"><span>Form</span><span>validator</span><span>TextFormField</span><span>Chapter 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=futurebuilder-lab" style="--accent:#6a4c93">
+  <div class="dc-icon">⏳</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Exam Skills · 2 linked code examples</div>
+    <h3>FutureBuilder: waiting → data → error</h3>
+    <p>Drive a Future through loading, data and error states, and see how the three builder branches produce completely different screens.</p>
+    <div class="dc-tags"><span>FutureBuilder</span><span>async</span><span>Chapter 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=test-runner" style="--accent:#6a4c93">
+  <div class="dc-icon">🧪</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Exam Skills · 30 linked code examples</div>
+    <h3>Unit &amp; widget test runner</h3>
+    <p>Run realistic test suites, see pass/fail output with the real matcher messages, and break the code to watch a test catch it.</p>
+    <div class="dc-tags"><span>testing</span><span>testWidgets</span><span>Chapter 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a>
+<a class="demo-card" href="sim.html?demo=error-decoder" style="--accent:#6a4c93">
+  <div class="dc-icon">🔍</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Exam Skills · 3 linked code examples</div>
+    <h3>Flutter error decoder</h3>
+    <p>Given a red-screen error message, pick the cause and the fix. Ten of the most common Flutter errors from all chapters.</p>
+    <div class="dc-tags"><span>debugging</span><span>errors</span><span>Chapter 5</span></div>
+  </div>
+  <span class="dc-go">Open →</span>
+</a></div>
+</section></div>
+</main>
+<footer class="site-footer site-footer-wide">
+  <div>
+    <strong>FlutterStudy</strong> — interactive companion to the Mobile Application Development notes.
+    <span class="muted">The eight PDFs in <code>output/</code> remain the print version.</span>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Hub</a>
+    <a href="index.html#books">All books</a>
+    <a href="demos.html">Simulations</a>
+    <a href="library.html">Code library</a>
+    <a href="search.html">Search</a>
+  </div>
+</footer>
+<script src="assets/catalog.js"></script>
+<script src="assets/dartlite.js"></script>
+<script src="assets/widgetmock.js"></script>
+<script src="assets/demos-core.js"></script>
+<script src="assets/demos-ch1.js"></script>
+<script src="assets/demos-ch2.js"></script>
+<script src="assets/demos-ch3.js"></script>
+<script src="assets/demos-ch4.js"></script>
+<script src="assets/demos-ch5.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
