@@ -452,6 +452,7 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(meta.get("title", book["title"]))} · Study Hub</title>
 <meta name="description" content="{html.escape(meta.get("subtitle", ""))}">
+{favicon_tags("../assets/")}
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body class="book-page" data-book="{bid_book}">
@@ -569,6 +570,16 @@ BOOK_NAV_JS = """<script src="assets/catalog.js"></script>
 <script src="assets/site.js"></script>"""
 
 
+def favicon_tags(prefix="assets/"):
+    return (
+        f'<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">\n'
+        f'<link rel="icon" href="{prefix}favicon-32x32.png" sizes="32x32" type="image/png">\n'
+        f'<link rel="icon" href="{prefix}favicon.ico" sizes="any">\n'
+        f'<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">\n'
+        f'<meta name="theme-color" content="#12365e">\n'
+    )
+
+
 def topbar(prefix="", active="hub"):
     def cls(name):
         return " active" if name == active else ""
@@ -652,6 +663,7 @@ def write_hub(books, blocks):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlutterStudy — Interactive Study Hub</title>
 <meta name="description" content="Interactive companion to the Mobile Application Development study notes: eight books, 400+ code simulations and three mock exams.">
+{favicon_tags("assets/")}
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="hub-page">
@@ -812,6 +824,7 @@ def write_demos_page(books, blocks):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive Simulations · FlutterStudy</title>
+{favicon_tags("assets/")}
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="hub-page">
@@ -854,6 +867,7 @@ def write_library_page(books, blocks):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code Library · FlutterStudy</title>
+{favicon_tags("assets/")}
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="hub-page library-page">
@@ -889,6 +903,7 @@ def write_search_page(books):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search · FlutterStudy</title>
+{favicon_tags("assets/")}
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="hub-page search-page">
@@ -935,6 +950,7 @@ def write_sim_page(books, blocks):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulation · FlutterStudy</title>
+{favicon_tags("assets/")}
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="hub-page sim-page">
