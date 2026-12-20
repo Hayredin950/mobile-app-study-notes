@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past-Year Test 2 — Full Paper, Worked Answers &amp; Explanations · Study Hub</title>
+<meta name="description" content="A second real past-year paper — 20 multiple-choice questions, 4 determine-the-output snippets and a Flutter UI program — transcribed from the six photographed pages, with a verified answer key, compiler-checked Dart outputs and a complete runnable model app.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12365e">
+
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="book-page" data-book="09">
+<a class="skip-link" href="#book-body">Skip to content</a>
+<div class="read-progress"><span id="readBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
+    <nav class="topnav" id="topnav" aria-label="Main">
+      <a class="" href="../index.html">Hub</a>
+      <a class="active" href="../index.html#books">Books</a>
+      <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
+      <a class="" href="../library.html">Code library</a>
+      <a class="" href="../search.html">Search</a>
+    </nav>
+    <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
+  </div>
+</header>
+<div class="mobile-bar">
+  <button class="toc-toggle" type="button" aria-label="Open contents">☰ Contents</button>
+  <span class="mobile-title">🗂️ Past-Year Test 2</span>
+  <a class="mobile-pdf" href="../../output/09_Past_Year_Test_2.pdf" target="_blank" rel="noopener">PDF</a>
+</div>
+<div class="book-shell">
+  <aside class="book-side" id="bookSide">
+    <div class="side-head">
+      <div class="side-kicker">Book 09 · 16 pages</div>
+      <div class="side-title">🗂️ Past-Year Test 2</div>
+      <div class="side-actions">
+        <a href="../index.html">← All books</a>
+        <a href="../../output/09_Past_Year_Test_2.pdf" target="_blank" rel="noopener">PDF ↗</a>
+      </div>
+    </div>
+    <nav class="side-toc"><div class="toc-label">Contents</div><ul>
+<li><a href="#how-to-use-this-past-year-paper"
+id="toc-how-to-use-this-past-year-paper">0. How to use this past-year
+paper</a></li>
+<li><a href="#part-i-multiple-choice-questions"
+id="toc-part-i-multiple-choice-questions">Part I — Multiple Choice
+Questions</a></li>
+<li><a href="#part-ii-determine-the-output-10-pts."
+id="toc-part-ii-determine-the-output-10-pts.">Part II — Determine the
+Output [10 Pts.]</a></li>
+<li><a href="#part-iii-program-writing-10-pts."
+id="toc-part-iii-program-writing-10-pts.">Part III — Program Writing [10
+Pts.]</a></li>
+<li><a href="#answer-key-part-i" id="toc-answer-key-part-i">Answer key —
+Part I</a>
+<ul>
+<li><a href="#part-i-explanations" id="toc-part-i-explanations">Part I —
+explanations</a></li>
+</ul></li>
+<li><a href="#answer-key-part-ii" id="toc-answer-key-part-ii">Answer key
+— Part II</a>
+<ul>
+<li><a href="#snippet-1-future.delayed-and-.then"
+id="toc-snippet-1-future.delayed-and-.then">Snippet 1 —
+<code>Future.delayed</code> and <code>.then</code></a></li>
+<li><a href="#snippet-2-inheritance-super-and-overridden-methods"
+id="toc-snippet-2-inheritance-super-and-overridden-methods">Snippet 2 —
+inheritance, <code>super</code> and overridden methods</a></li>
+<li><a href="#snippet-3-fixed-length-list-with-unassigned-slots"
+id="toc-snippet-3-fixed-length-list-with-unassigned-slots">Snippet 3 —
+fixed-length list with unassigned slots</a></li>
+<li><a href="#snippet-4-a-simple-class-constructor-and-interpolation"
+id="toc-snippet-4-a-simple-class-constructor-and-interpolation">Snippet
+4 — a simple class, constructor and interpolation</a></li>
+</ul></li>
+<li><a href="#answer-key-part-iii" id="toc-answer-key-part-iii">Answer
+key — Part III</a>
+<ul>
+<li><a href="#what-the-task-is-testing"
+id="toc-what-the-task-is-testing">What the task is testing</a></li>
+<li><a href="#model-solution-verified-with-flutter-3.47"
+id="toc-model-solution-verified-with-flutter-3.47">Model solution
+(verified with Flutter 3.47)</a></li>
+<li><a href="#how-it-works" id="toc-how-it-works">How it works</a></li>
+<li><a href="#marking-guide-10-marks"
+id="toc-marking-guide-10-marks">Marking guide (10 marks)</a></li>
+<li><a href="#common-mistakes-to-avoid"
+id="toc-common-mistakes-to-avoid">Common mistakes to avoid</a></li>
+</ul></li>
+<li><a href="#final-checklist" id="toc-final-checklist">Final
+checklist</a></li>
+</ul></nav>
+  </aside>
+  <div class="side-scrim" id="sideScrim"></div>
+  <main class="book-main" id="book-main">
+    <header class="book-cover" style="--accent:#5b4b8a">
+      <div class="cover-kicker">Book 9 · Past-Year Test 2</div>
+      <h1>Past-Year Test 2 — Full Paper, Worked Answers &amp; Explanations</h1>
+      <p class="cover-sub">A second real past-year paper — 20 multiple-choice questions, 4 determine-the-output snippets and a Flutter UI program — transcribed from the six photographed pages, with a verified answer key, compiler-checked Dart outputs and a complete runnable model app.</p>
+      <div class="cover-grid">
+        <div class="cover-meta"><h4>At a glance</h4><p><strong>Part I:</strong> 20 multiple-choice questions (20 marks) · <strong>Part II:</strong> determine the output, 4 code snippets (10 marks) · <strong>Part III:</strong> program writing, 1 Flutter UI task (10 marks)&lt;br&gt;<br><strong>Topics:</strong> Flutter widgets (`setState`, `Container`, `Scaffold`, `Stack`, the widget tree) · Dart OOP (`is`, inheritance, `final`/`const`, optional parameters, `Future`, functions) · Flutter UI (`PopupMenuButton`, hot reload, `BottomNavigationBar`)&lt;br&gt;<br><strong>Inside:</strong> clean exam transcription · quick answer grid · explanation for every option · exact Dart compiler output · full runnable Flutter model app</p></div>
+        <div class="cover-box"><h4>How to use this book</h4><p>Sit the paper first under exam conditions, then mark it with the explained key. The photographed copy contains no answer key or marks; nothing is copied from handwriting. Every Dart output was checked by running Dart 3.13, and the Flutter program was checked with Flutter 3.47 (`flutter analyze` and a widget test). Four questions have wording or null-safety problems — Q13, Q15, Q19 and Q20 — and each is flagged instead of being silently repeated.</p></div>
+      </div>
+      <div class="cover-actions">
+        <a class="btn btn-primary" href="../sim.html?book=09">✦ Browse simulations in this book</a>
+        <a class="btn" href="../../output/09_Past_Year_Test_2.pdf" target="_blank" rel="noopener">Download PDF (A4)</a>
+        <span class="cover-count">16 code examples · 0 guided simulations</span>
+      </div>
+    </header>
+    <div class="book-content">
+<p>This is the <strong>second past-year
+test</strong>, transcribed from the six photographed pages, followed by
+a full answer key and teaching explanations. It follows the same pattern
+as Book 8: sit the paper first, then mark yourself and read why every
+wrong option is wrong.</p>
+<h2 id="how-to-use-this-past-year-paper">0. How to use this past-year
+paper</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Part</th>
+<th>Task</th>
+<th>Questions</th>
+<th>Marks</th>
+<th>Suggested time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part I</strong></td>
+<td>Multiple choice</td>
+<td>20</td>
+<td>20 (1 each)</td>
+<td>20 minutes</td>
+</tr>
+<tr>
+<td><strong>Part II</strong></td>
+<td>Determine the output</td>
+<td>4 code snippets</td>
+<td>10 (2.5 each)</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td><strong>Part III</strong></td>
+<td>Program writing</td>
+<td>1 Flutter app</td>
+<td>10</td>
+<td>25 minutes</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td>25</td>
+<td><strong>40</strong></td>
+<td><strong>60 minutes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The paper prints <strong>Part II — Determine the output [10
+Pts.]</strong> and <strong>Part III — Program Writing [10
+Pts.]</strong>. The Part I score box is out of 20, so each MCQ is worth
+one mark.</p>
+<div class="exam">
+<p><strong>Sit the paper before reading the answers.</strong> Close this
+book after Part III, write your MCQ letters on paper, and write out the
+outputs and the Flutter program by hand or in a Dart/Flutter file. Then
+mark with the key in Part I and the worked solutions in Parts II and
+III. A question you got right by guessing is worth re-reading as much as
+one you missed.</p>
+</div>
+<div class="note">
+<p><strong>About this transcription.</strong> Spelling, option order and
+wording are kept as printed on the paper; only line-wrapping and spacing
+have been tidied. Four questions need a comment: <strong>Q13</strong>
+prints two identical options, <strong>Q15</strong> has two valid
+syntaxes, <strong>Q19</strong> uses a non-nullable optional parameter
+that modern Dart rejects, and <strong>Q20</strong> prints two identical
+map literals. The answer key gives the expected exam letter and the
+precise Dart 3 behaviour for each.</p>
+</div>
+<h2 id="part-i-multiple-choice-questions">Part I — Multiple Choice
+Questions</h2>
+<p><em>Instruction: For each question, choose the best answer from the
+choices given and put the letter of your choice in the space
+provided.</em></p>
+<p><strong>1.</strong> What does the <code>setState()</code> method do
+in Flutter?<br />
+<strong>a.</strong> It triggers a rebuild of the widget tree when the
+state of the widget changes.<br />
+<strong>b.</strong> It sets the initial state of the widget when it is
+first created.<br />
+<strong>c.</strong> It only updates the appearance of the widget without
+rebuilding the widget tree.<br />
+<strong>d.</strong> It is used to navigate to different screens in the
+app.</p>
+<p><strong>2.</strong> What is the default color of an
+<code>ElevatedButton</code> in Flutter when no color is provided?<br />
+<strong>a.</strong> Red<br />
+<strong>b.</strong> Blue<br />
+<strong>c.</strong> Gray<br />
+<strong>d.</strong> The primary color of the app’s theme</p>
+<p><strong>3.</strong> Which of the following best describes the
+<code>Container</code> widget in Flutter?<br />
+<strong>a.</strong> A flexible widget that automatically sizes itself
+based on its children.<br />
+<strong>b.</strong> A widget that allows you to modify the padding,
+margin, color, and decoration of its child widget.<br />
+<strong>c.</strong> A widget that only holds one child, and cannot be
+used to arrange multiple widgets.<br />
+<strong>d.</strong> A widget used exclusively for animation
+purposes.</p>
+<p><strong>4.</strong> What is the primary function of the
+<code>Scaffold</code> widget in Flutter?<br />
+<strong>a.</strong> To manage the navigation stack and routes.<br />
+<strong>b.</strong> To define the basic visual structure of the screen,
+such as <code>AppBar</code>, <code>Drawer</code>, and
+<code>BottomNavigationBar</code>.<br />
+<strong>c.</strong> To create a background color for the screen.<br />
+<strong>d.</strong> To define custom animations for widgets.</p>
+<p><strong>5.</strong> Which of the following Flutter widgets allows you
+to control the position of child widgets relative to each other?<br />
+<strong>a.</strong> <code>Stack</code><br />
+<strong>b.</strong> <code>Container</code><br />
+<strong>c.</strong> <code>Scaffold</code><br />
+<strong>d.</strong> <code>Row</code></p>
+<p><strong>6.</strong> What is the root widget of a Flutter application
+typically?<br />
+<strong>a.</strong> <code>MaterialApp</code><br />
+<strong>b.</strong> <code>Widget</code><br />
+<strong>c.</strong> <code>Scaffold</code><br />
+<strong>d.</strong> <code>RunApp</code></p>
+<p><strong>7.</strong> What is the difference between
+<code>StatelessWidget</code> and <code>StatefulWidget</code>?<br />
+<strong>a.</strong> A <code>StatefulWidget</code> can hold mutable
+state, while a <code>StatelessWidget</code> cannot.<br />
+<strong>b.</strong> A <code>StatelessWidget</code> is a container for
+other widgets, while a <code>StatefulWidget</code> is not.<br />
+<strong>c.</strong> A <code>StatefulWidget</code> cannot update its
+state, while a <code>StatelessWidget</code> can.<br />
+<strong>d.</strong> There is no difference between them.</p>
+<p><strong>8.</strong> Which of the following is true about the widget
+tree in Flutter?<br />
+<strong>a.</strong> Widgets are immutable and cannot be changed after
+they are created.<br />
+<strong>b.</strong> Widgets are mutable and can be updated
+frequently.<br />
+<strong>c.</strong> Widgets are always rebuilt when the app state
+changes.<br />
+<strong>d.</strong> Widgets can only be modified by their parent
+widget.</p>
+<p><strong>9.</strong> What does the <code>is</code> keyword do in
+Dart?<br />
+<strong>a.</strong> It checks if an object is an instance of a specific
+class.<br />
+<strong>b.</strong> It compares two objects for equality.<br />
+<strong>c.</strong> It defines a method.<br />
+<strong>d.</strong> It creates a new instance of a class.</p>
+<p><strong>10.</strong> Which of the following is a characteristic of
+inheritance in Dart OOP?<br />
+<strong>a.</strong> A subclass can access all private members of the
+parent class.<br />
+<strong>b.</strong> A subclass can only access public members of the
+parent class.<br />
+<strong>c.</strong> A subclass cannot override methods of the parent
+class.<br />
+<strong>d.</strong> Inheritance is not supported in Dart.</p>
+<p><strong>11.</strong> What is the result of the following Dart
+code?</p>
+
+<div class="code-card kind-console" id="b09-0089" data-block="b09-0089" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Part I — Multiple Choice Questions</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0089" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kw">class</span> <span class="t-cls">Animal</span> {
+  <span class="t-kt">void</span> sound() {
+    print(<span class="t-st">&quot;</span><span class="t-st">Animal sound</span><span class="t-st">&quot;</span>);
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">Dog</span> <span class="t-kw">extends</span> Animal {
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> sound() {
+    print(<span class="t-st">&quot;</span><span class="t-st">Bark</span><span class="t-st">&quot;</span>);
+  }
+}
+
+<span class="t-kt">void</span> main() {
+  <span class="t-kw">var</span> dog <span class="t-op">=</span> Dog();
+  dog.sound();
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b09-0089"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b09-0089"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b09-0089"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>a.</strong> Animal sound<br />
+<strong>b.</strong> Bark<br />
+<strong>c.</strong> Error<br />
+<strong>d.</strong> null</p>
+<p><strong>12.</strong> What is the primary difference between
+<code>final</code> and <code>const</code> in Dart?<br />
+<strong>a.</strong> <code>final</code> variables can be assigned at
+runtime, while <code>const</code> variables must be assigned at compile
+time.<br />
+<strong>b.</strong> <code>const</code> variables can be reassigned,
+while <code>final</code> cannot.<br />
+<strong>c.</strong> <code>const</code> variables are mutable, while
+<code>final</code> are immutable.<br />
+<strong>d.</strong> There is no difference.</p>
+<p><strong>13.</strong> Which of the following is a valid way to declare
+an optional named parameter in a Dart function?<br />
+<strong>a.</strong> <code>void func(int a, int b) {}</code><br />
+<strong>b.</strong> <code>void func(int a, int b) {}</code><br />
+<strong>c.</strong>
+<code>void func(int a, int b, {optional}) {}</code><br />
+<strong>d.</strong>
+<code>void func(int a, int b, [optional]) {}</code></p>
+<p><strong>14.</strong> Which of the following is true about the
+<code>Future</code> class in Dart?<br />
+<strong>a.</strong> It represents a value that might not be available
+yet but will be available in the future.<br />
+<strong>b.</strong> It is used to handle synchronous operations.<br />
+<strong>c.</strong> It represents a value that will never be
+available.<br />
+<strong>d.</strong> It is used to define a function that runs in
+parallel with the main thread.</p>
+<p><strong>15.</strong> Which of the following is the correct syntax for
+creating a function in Dart that takes two integers and returns their
+sum?<br />
+<strong>a.</strong>
+<code>int add(int a, int b) { return a + b; }</code><br />
+<strong>b.</strong> <code>add(int a, int b) =&gt; a + b;</code><br />
+<strong>c.</strong>
+<code>function add(a, b) { return a + b; }</code><br />
+<strong>d.</strong> Both A and B</p>
+<p><strong>16.</strong> Which of the following is the primary purpose of
+the Dart programming language?<br />
+<strong>a.</strong> Web development<br />
+<strong>b.</strong> Mobile app development (iOS/Android)<br />
+<strong>c.</strong> Desktop development<br />
+<strong>d.</strong> All of the above</p>
+<p><strong>17.</strong> Which of the following code snippets correctly
+defines a <code>PopupMenuButton</code> with custom menu items that
+return integers?</p>
+
+<div class="code-card kind-flutter" id="b09-0146" data-block="b09-0146" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">Part I — Multiple Choice Questions</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0146" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code>PopupMenuButton<span class="t-op">&lt;</span><span class="t-kt">int</span><span class="t-op">&gt;</span>(
+  onSelected: (<span class="t-kt">int</span> value) { print(value); },
+  itemBuilder: (BuildContext context) {
+    <span class="t-kw">return</span> [
+      PopupMenuItem<span class="t-op">&lt;</span><span class="t-kt">int</span><span class="t-op">&gt;</span>(
+        value: <span class="t-num">1</span>,
+        child: Text(<span class="t-st">&#x27;</span><span class="t-st">Item 1</span><span class="t-st">&#x27;</span>),
+      ),
+    ];
+  },
+);</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b09-0146"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>a.</strong> Correct<br />
+<strong>b.</strong> Incorrect — You cannot pass integer values to
+<code>PopupMenuItem</code><br />
+<strong>c.</strong> Incorrect — <code>onSelected</code> should not take
+a dynamic argument<br />
+<strong>d.</strong> Incorrect — You should not use
+<code>itemBuilder</code> for this purpose</p>
+<p><strong>18.</strong> Which of the following is the primary benefit of
+Flutter’s “hot reload” feature?<br />
+<strong>a.</strong> It increases the speed of app execution<br />
+<strong>b.</strong> It enables faster development by preserving the app
+state during code changes<br />
+<strong>c.</strong> It optimizes the memory usage of the app<br />
+<strong>d.</strong> It allows apps to run on multiple platforms
+simultaneously</p>
+<p><strong>19.</strong> Which statement calls function
+<code>fullName</code> correctly? Given <code>fullName</code> is defined
+as:</p>
+
+<div class="code-card kind-fragment" id="b09-0173" data-block="b09-0173" data-kind="fragment" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">Part I — Multiple Choice Questions</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0173" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code><span class="t-kt">String</span> fullName(<span class="t-kt">String</span> first, <span class="t-kt">String</span> last, [<span class="t-kt">String</span> middle]) {
+  <span class="t-kw">return</span> middle <span class="t-op">=</span><span class="t-op">=</span> <span class="t-kc">null</span> <span class="t-op">?</span> <span class="t-st">&#x27;</span><span class="t-st">$</span>first<span class="t-st"> </span><span class="t-st">$</span>last<span class="t-st">&#x27;</span> <span class="t-op">:</span> <span class="t-st">&#x27;</span><span class="t-st">$</span>first<span class="t-st"> </span><span class="t-st">$</span>middle<span class="t-st"> </span><span class="t-st">$</span>last<span class="t-st">&#x27;</span>;
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b09-0173"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b09-0173"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b09-0173"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>a.</strong>
+<code>var a = fullName('First', 'Last', ['Middle']);</code><br />
+<strong>b.</strong>
+<code>var a = fullName('First', 'Last', null);</code><br />
+<strong>c.</strong>
+<code>var a = fullName('First', 'last', middle: 'Middle');</code><br />
+<strong>d.</strong> None of the above</p>
+<p><strong>20.</strong> Which initialization is true in map?<br />
+<strong>a.</strong>
+<code>Map user_map={'User1':23,'User2':27,'User3':25};</code><br />
+<strong>b.</strong>
+<code>Map user_map={'User1':23,'User2':27,'User3':25};</code><br />
+<strong>c.</strong> Both A &amp; B<br />
+<strong>d.</strong> None of above</p>
+<h2 id="part-ii-determine-the-output-10-pts.">Part II — Determine the
+Output [10 Pts.]</h2>
+<p><em>Write the exact output produced by each snippet, or state clearly
+why it produces no output.</em></p>
+<p><strong>1.</strong></p>
+
+<div class="code-card kind-console" id="b09-0196" data-block="b09-0196" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Part II — Determine the Output [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0196" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kt">void</span> main() <span class="t-kw">async</span> {
+  <span class="t-kw">var</span> future <span class="t-op">=</span> Future.delayed(Duration(seconds: <span class="t-num">2</span>),
+      () <span class="t-op">=</span><span class="t-op">&gt;</span> <span class="t-st">&#x27;</span><span class="t-st">Hello!</span><span class="t-st">&#x27;</span>);
+  future.then((value) <span class="t-op">=</span><span class="t-op">&gt;</span> print(value));
+  print(<span class="t-st">&#x27;</span><span class="t-st">Start</span><span class="t-st">&#x27;</span>);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b09-0196"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b09-0196"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b09-0196"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>2.</strong></p>
+
+<div class="code-card kind-console" id="b09-0207" data-block="b09-0207" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Part II — Determine the Output [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0207" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kw">class</span> <span class="t-cls">Vehicle</span> {
+  <span class="t-kt">String</span> brand;
+
+  Vehicle(<span class="t-kw">this</span>.brand);
+
+  <span class="t-kt">void</span> showBrand() {
+    print(<span class="t-st">&quot;</span><span class="t-st">Brand: </span><span class="t-st">$</span>brand<span class="t-st">&quot;</span>);
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">Car</span> <span class="t-kw">extends</span> Vehicle {
+  <span class="t-kt">int</span> wheels;
+
+  Car(<span class="t-kt">String</span> brand, <span class="t-kw">this</span>.wheels) <span class="t-op">:</span> <span class="t-kw">super</span>(brand);
+
+  <span class="t-kt">void</span> showDetails() {
+    showBrand();
+    print(<span class="t-st">&quot;</span><span class="t-st">Wheels: </span><span class="t-st">$</span>wheels<span class="t-st">&quot;</span>);
+  }
+}
+
+<span class="t-kt">void</span> main() {
+  <span class="t-kw">var</span> car <span class="t-op">=</span> Car(<span class="t-st">&quot;</span><span class="t-st">Toyota</span><span class="t-st">&quot;</span>, <span class="t-num">4</span>);
+  car.showDetails();
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b09-0207"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b09-0207"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b09-0207"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>3.</strong></p>
+
+<div class="code-card kind-console" id="b09-0237" data-block="b09-0237" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Part II — Determine the Output [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0237" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kt">void</span> main()
+{
+    List<span class="t-op">?</span> list1 <span class="t-op">=</span> List.filled(<span class="t-num">3</span>, <span class="t-kc">null</span>, growable: <span class="t-kc">false</span>);
+    list1[<span class="t-num">0</span>] <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">iOS</span><span class="t-st">&#x27;</span>;
+    list1[<span class="t-num">1</span>] <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">Android</span><span class="t-st">&#x27;</span>;
+    print(list1);
+    print(list1[<span class="t-num">2</span>]);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b09-0237"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b09-0237"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b09-0237"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>4.</strong></p>
+
+<div class="code-card kind-console" id="b09-0250" data-block="b09-0250" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Part II — Determine the Output [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0250" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kw">class</span> <span class="t-cls">Person</span> {
+  <span class="t-kt">String</span> name;
+
+  Person(<span class="t-kw">this</span>.name);
+
+  <span class="t-kt">void</span> greet() {
+    print(<span class="t-st">&quot;</span><span class="t-st">Hello, </span><span class="t-st">$</span>name<span class="t-st">&quot;</span>);
+  }
+}
+
+<span class="t-kt">void</span> main() {
+  <span class="t-kw">var</span> p <span class="t-op">=</span> Person(<span class="t-st">&quot;</span><span class="t-st">Abebe</span><span class="t-st">&quot;</span>);
+  p.greet();
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b09-0250"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b09-0250"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b09-0250"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<div style="page-break-before: always;">
+
+</div>
+<h2 id="part-iii-program-writing-10-pts.">Part III — Program Writing [10
+Pts.]</h2>
+<p><strong>1.</strong> Create a Flutter app that has the following look
+with the necessary widgets (Layout and UI elements).<br />
+<strong>NB:</strong> The choices are buttons.</p>
+<p><strong>Target layout (reconstructed from the paper).</strong></p>
+
+<div class="code-card kind-diagram" id="b09-0276" data-block="b09-0276" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Part III — Program Writing [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0276" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>┌─────────────────────────────────────┐
+│ Click Multi color                   │  ← AppBar (dark bar, white title)
+├─────────────────────────────────────┤
+│              Question 0             │
+│  ┌───────────────────────────────┐  │
+│  │              Yes              │  │  ← three full-width buttons
+│  ├───────────────────────────────┤  │
+│  │              No               │  │
+│  ├───────────────────────────────┤  │
+│  │              N/A              │  │
+│  └───────────────────────────────┘  │
+│              Question 1             │
+│  ┌───────────────────────────────┐  │
+│  │              Yes              │  │
+│  ├───────────────────────────────┤  │
+│  │              No               │  │
+│  ├───────────────────────────────┤  │
+│  │              N/A              │  │
+│  └───────────────────────────────┘  │
+│              Question 2             │
+│  ┌───────────────────────────────┐  │
+│  │              Yes              │  │
+│  └───────────────────────────────┘  │
+├─────────────────────────────────────┤
+│         ←          ⌂          ☰     │  ← BottomNavigationBar
+└─────────────────────────────────────┘</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>The third question is cut off by the bottom bar in the photograph;
+the app should still contain all three question groups and scroll if the
+screen is short.</p>
+<h2 id="answer-key-part-i">Answer key — Part I</h2>
+<div class="answer">
+<p><strong>Quick mark grid (20 marks — 1 mark each)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Q</th>
+<th>Ans</th>
+<th>Q</th>
+<th>Ans</th>
+<th>Q</th>
+<th>Ans</th>
+<th>Q</th>
+<th>Ans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>A</strong></td>
+<td>6</td>
+<td><strong>A</strong></td>
+<td>11</td>
+<td><strong>B</strong></td>
+<td>16</td>
+<td><strong>D</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>D</strong></td>
+<td>7</td>
+<td><strong>A</strong></td>
+<td>12</td>
+<td><strong>A</strong></td>
+<td>17</td>
+<td><strong>A</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>B</strong></td>
+<td>8</td>
+<td><strong>A</strong></td>
+<td>13</td>
+<td><strong>C</strong></td>
+<td>18</td>
+<td><strong>B</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>B</strong></td>
+<td>9</td>
+<td><strong>A</strong></td>
+<td>14</td>
+<td><strong>A</strong></td>
+<td>19</td>
+<td><strong>B*</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>A</strong></td>
+<td>10</td>
+<td><strong>B</strong></td>
+<td>15</td>
+<td><strong>D*</strong></td>
+<td>20</td>
+<td><strong>C*</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>*</code> <strong>Q15:</strong> B is valid Dart, so D is the
+technically correct answer; some marking keys accept only A.
+<strong>Q19:</strong> B is the intended answer, but the printed
+signature is invalid under Dart 3 null safety; a strict compiler gives
+D. <strong>Q20:</strong> A and B are printed identically and both are
+valid, so C; if your copy’s B is malformed, A. The explanations below
+give the exact Dart behaviour.</p>
+</div>
+<h3 id="part-i-explanations">Part I — explanations</h3>
+<p><strong>1. A — It triggers a rebuild of the widget tree when the
+state changes.</strong> <code>setState()</code> tells Flutter that the
+<code>State</code> object’s data has changed. Flutter schedules a
+rebuild of that <code>State</code>’s <code>build()</code> method (and
+the widgets below it that need updating), so the UI reflects the new
+values. It does not set the initial state (field initializers or
+<code>initState()</code> do that), it does not update only the
+appearance without rebuilding, and it does not navigate.</p>
+<p><strong>2. D — The primary color of the app’s theme (expected
+key).</strong> The intended answer is that an unstyled
+<code>ElevatedButton</code> takes its colors from the app’s
+<code>ThemeData</code>/<code>ColorScheme</code> rather than a hard-coded
+red, blue or gray. In modern Material 3 the exact default is a
+surface-container fill with a primary-colored label, so the precise
+statement is “it comes from the theme’s color scheme”; for this paper,
+choose <strong>D</strong>.</p>
+<p><strong>3. B — A widget that lets you modify padding, margin, color
+and decoration around its child.</strong> <code>Container</code> is the
+all-purpose box: <code>padding</code> inside, <code>margin</code>
+outside, <code>color</code>/<code>decoration</code> for the background
+and border, plus optional <code>width</code>, <code>height</code> and
+<code>alignment</code>. It takes one <code>child</code>, but that child
+can be a <code>Row</code> or <code>Column</code> containing many
+widgets, so option <strong>c</strong> is false. It is not “flexible” in
+the <code>Flexible</code>/<code>Expanded</code> sense (option a), and it
+is not only for animation (option d).</p>
+<p><strong>4. B — It defines the basic visual structure of the
+screen.</strong> <code>Scaffold</code> supplies the standard Material
+screen skeleton: <code>appBar</code>, <code>body</code>,
+<code>floatingActionButton</code>, <code>drawer</code>,
+<code>bottomNavigationBar</code>, <code>bottomSheet</code>, and so on.
+Navigation is handled by <code>Navigator</code>/routes, a background
+color alone is just a
+<code>Container</code>/<code>Scaffold.backgroundColor</code>, and
+animations are separate widgets/controllers.</p>
+<p><strong>5. A — <code>Stack</code>.</strong> A <code>Stack</code>
+overlays children and, with <code>Positioned</code>, places each child
+at a chosen offset from the stack’s edges. That is the widget used for
+relative positioning. <code>Row</code>/<code>Column</code> arrange
+siblings in sequence, <code>Container</code> is a single-child box, and
+<code>Scaffold</code> is the screen skeleton. (Strictly,
+<code>Stack</code> positions children relative to the stack, not to one
+another; the exam’s expected answer is still <strong>A</strong>.)</p>
+<p><strong>6. A — <code>MaterialApp</code>.</strong> A typical Flutter
+app calls <code>runApp()</code> with a root widget; that root is usually
+<code>MaterialApp</code>, which supplies Material theming, navigation
+and localization. <code>runApp</code> is a function, not a widget;
+<code>Scaffold</code> is a screen inside the app; <code>Widget</code> is
+the base class.</p>
+<p><strong>7. A — A <code>StatefulWidget</code> can hold mutable state,
+while a <code>StatelessWidget</code> cannot.</strong> A
+<code>StatefulWidget</code> creates a <code>State</code> object whose
+fields can change; calling <code>setState()</code> rebuilds it. A
+<code>StatelessWidget</code> is immutable: its <code>build()</code>
+output depends only on its constructor fields and inherited data. The
+other options reverse or deny this.</p>
+<p><strong>8. A — Widgets are immutable and cannot be changed after they
+are created.</strong> A widget is a lightweight, immutable description
+of part of the UI. When something changes, Flutter creates new widget
+objects and compares them with the old tree; it does not mutate the old
+widgets in place. The element/render objects underneath are reused and
+updated. Option <strong>c</strong> is too strong: only affected parts
+are rebuilt, not “always the whole tree”.</p>
+<p><strong>9. A — It checks whether an object is an instance of a
+specific class.</strong> <code>value is String</code> is
+<code>true</code> when <code>value</code> is a <code>String</code> (or a
+subtype), and Dart promotes the variable’s type inside that branch.
+Equality is <code>==</code>; methods are declared with a return
+type/name; instances are created with constructors.</p>
+<p><strong>10. B — A subclass can only access public members of the
+parent class (expected key).</strong> Dart marks members private with a
+leading underscore (<code>_name</code>), and privacy is
+<strong>library-level</strong>, not class-level. A subclass in a
+different library cannot see the parent’s private members; a subclass in
+the same library can. The exam’s textbook answer is <strong>B</strong>.
+A subclass <em>can</em> override methods (option c is false), and Dart
+fully supports single inheritance (option d is false).</p>
+<p><strong>11. B — <code>Bark</code>.</strong> <code>Dog</code> extends
+<code>Animal</code> and overrides <code>sound()</code>. The variable
+<code>dog</code> has static type <code>Dog</code>, and the object is a
+<code>Dog</code>, so the override runs and prints <code>Bark</code>.
+This is runtime polymorphism: the actual object’s method wins. There is
+no error; <code>null</code> would require a null return/print.</p>
+<p><strong>12. A — <code>final</code> can be assigned at runtime;
+<code>const</code> must be a compile-time constant.</strong> A
+<code>final</code> variable is single-assignment but its value can be
+computed when the program runs
+(<code>final now = DateTime.now();</code>). A <code>const</code> value
+must be known at compile time and is deeply immutable. Neither can be
+reassigned, so options b and c are false, and they are not the same
+(d).</p>
+<p><strong>13. C —
+<code>void func(int a, int b, {optional}) {}</code>.</strong> Curly
+braces declare <strong>named</strong> parameters;
+<code>{optional}</code> is an optional named parameter (its type is
+inferred as <code>dynamic</code> here). Option <strong>d</strong> uses
+square brackets, which declare <strong>optional positional</strong>
+parameters, not named ones. Options <strong>a</strong> and
+<strong>b</strong> are printed identically and declare only two required
+positional parameters — no optional parameter at all.</p>
+<p><strong>14. A — It represents a value that might not be available yet
+but will be available in the future.</strong> A
+<code>Future&lt;T&gt;</code> is a placeholder for a value (or error)
+that completes later. <code>async</code>/<code>await</code> and
+<code>.then()</code> consume it. It is for asynchronous work, not
+synchronous work; it does not mean “never available”; and it does not
+create a separate thread — Dart’s event loop handles the callbacks.</p>
+<p><strong>15. D — Both A and B (technically correct).</strong>
+<code>int add(int a, int b) { return a + b; }</code> is the explicit
+form. <code>add(int a, int b) =&gt; a + b;</code> is also valid Dart:
+the return type is inferred (as <code>dynamic</code> here) and the arrow
+body returns the sum. Both compile and print <code>5</code> for
+<code>add(2, 3)</code>. Option <strong>c</strong> is invalid
+(<code>function</code> is not a Dart keyword). If your lecturer requires
+an explicit <code>int</code> return type, they may mark
+<strong>A</strong>; the language itself accepts both.</p>
+<p><strong>16. D — All of the above.</strong> Dart is a general-purpose
+language used for web, mobile (Flutter on iOS/Android), desktop, and
+server/command-line code. Flutter is the UI toolkit most students meet
+first, but the language itself is not limited to mobile.</p>
+<p><strong>17. A — Correct.</strong>
+<code>PopupMenuButton&lt;int&gt;</code> declares the menu value type as
+<code>int</code>; <code>PopupMenuItem&lt;int&gt;(value: 1, ...)</code>
+supplies an integer value, and
+<code>onSelected: (int value) { ... }</code> receives it.
+<code>itemBuilder</code> is exactly the right callback for building the
+menu items. The other options invent restrictions that do not exist.</p>
+<p><strong>18. B — It enables faster development by preserving app state
+during code changes.</strong> Hot reload injects updated Dart code into
+the running app (JIT), rebuilds the widget tree, and usually keeps the
+current state — scroll position, form text, navigation stack — so you
+see the change in about a second. It is not a runtime speed-up, a memory
+optimizer, or a cross-platform switch.</p>
+<p><strong>19. B — <code>var a = fullName('First', 'Last', null);</code>
+(intended key — but see the null-safety note).</strong> The third
+parameter is optional <strong>positional</strong>, so the third argument
+is passed by position. Passing <code>null</code> is the call the author
+intended, because the body checks <code>middle == null</code>. Option
+<strong>a</strong> passes a <code>List&lt;String&gt;</code> where a
+<code>String</code> is expected; option <strong>c</strong> uses a named
+argument (<code>middle:</code>) for a positional parameter.
+<strong>Important:</strong> as printed, <code>[String middle]</code> is
+invalid under Dart 3 null safety — an optional parameter of non-nullable
+type cannot default to <code>null</code>. The declaration itself fails
+to compile:</p>
+
+<div class="code-card kind-diagram" id="b09-0363" data-block="b09-0363" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Part I — explanations</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0363" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Error: The parameter &#x27;middle&#x27; can&#x27;t have a value of &#x27;null&#x27; because of its type &#x27;String&#x27;, but the implicit default value is &#x27;null&#x27;.</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>Fix it to <code>[String? middle]</code>; then <strong>B</strong>
+works and prints <code>First Last</code>. A strict reading of the paper
+as written therefore gives <strong>D</strong> (“none of the above”),
+because no call can compile against the invalid declaration.</p>
+<p><strong>20. C — Both A and B (as printed).</strong> Both options show
+the same valid map literal: a colon between each key and value, commas
+between pairs, and the whole map in braces.
+<code>Map user_map = {'User1': 23, 'User2': 27, 'User3': 25};</code>
+compiles and prints <code>{User1: 23, User2: 27, User3: 25}</code>. If
+your copy of option <strong>b</strong> has the malformed punctuation
+from the earlier paper (<code>'User1';23</code>, missing colons), then
+only <strong>A</strong> is valid. As printed here, the two options are
+identical, so <strong>C</strong> is the logical answer.</p>
+<h2 id="answer-key-part-ii">Answer key — Part II</h2>
+<h3 id="snippet-1-future.delayed-and-.then">Snippet 1 —
+<code>Future.delayed</code> and <code>.then</code></h3>
+<p><strong>Output (the second line appears about 2 seconds after the
+first).</strong></p>
+
+<div class="code-card kind-diagram" id="b09-0377" data-block="b09-0377" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 1 — Future.delayed and .then</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0377" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Start
+Hello!</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>Why.</strong>
+<code>Future.delayed(Duration(seconds: 2), () =&gt; 'Hello!')</code>
+schedules a timer and returns a <code>Future&lt;String&gt;</code>
+immediately. <code>future.then(...)</code> registers a callback but does
+not block. Execution continues to <code>print('Start')</code>, which
+runs first. <code>main</code> then returns; the Dart event loop stays
+alive for the pending timer, and two seconds later the timer completes,
+the <code>.then</code> callback runs, and <code>Hello!</code> is
+printed.</p>
+<p>If you <code>await</code> the future instead, the order reverses:</p>
+
+<div class="code-card kind-console" id="b09-0386" data-block="b09-0386" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Snippet 1 — Future.delayed and .then</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0386" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code>Future<span class="t-op">&lt;</span><span class="t-kt">void</span><span class="t-op">&gt;</span> main() <span class="t-kw">async</span> {
+  <span class="t-kw">var</span> future <span class="t-op">=</span> Future.delayed(<span class="t-kw">const</span> Duration(seconds: <span class="t-num">2</span>), () <span class="t-op">=</span><span class="t-op">&gt;</span> <span class="t-st">&#x27;</span><span class="t-st">Hello!</span><span class="t-st">&#x27;</span>);
+  print(<span class="t-kw">await</span> future); <span class="t-c">// waits, then prints Hello!</span>
+  print(<span class="t-st">&#x27;</span><span class="t-st">Start</span><span class="t-st">&#x27;</span>);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b09-0386"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b09-0386"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b09-0386"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+
+<div class="code-card kind-diagram" id="b09-0394" data-block="b09-0394" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 1 — Future.delayed and .then</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0394" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Hello!
+Start</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h3 id="snippet-2-inheritance-super-and-overridden-methods">Snippet 2 —
+inheritance, <code>super</code> and overridden methods</h3>
+<p><strong>Output.</strong></p>
+
+<div class="code-card kind-diagram" id="b09-0403" data-block="b09-0403" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 2 — inheritance, super and overridden methods</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0403" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Brand: Toyota
+Wheels: 4</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>Why.</strong> <code>Car</code> extends <code>Vehicle</code>.
+The <code>Car</code> constructor
+<code>Car(String brand, this.wheels) : super(brand);</code> initializes
+<code>wheels</code> from the second argument and forwards
+<code>brand</code> to the <code>Vehicle</code> constructor.
+<code>car.showDetails()</code> calls the inherited
+<code>showBrand()</code> (which prints <code>Brand: Toyota</code>) and
+then prints its own <code>wheels</code> field (<code>Wheels: 4</code>).
+The order follows the statements in <code>showDetails()</code>.</p>
+<h3 id="snippet-3-fixed-length-list-with-unassigned-slots">Snippet 3 —
+fixed-length list with unassigned slots</h3>
+<p><strong>Output.</strong></p>
+
+<div class="code-card kind-diagram" id="b09-0414" data-block="b09-0414" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 3 — fixed-length list with unassigned slots</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0414" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>[iOS, Android, null]
+null</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>Why.</strong>
+<code>List.filled(3, null, growable: false)</code> creates a
+fixed-length list of three <code>null</code> elements. Index assignment
+replaces existing elements, so <code>list1[0] = 'iOS'</code> and
+<code>list1[1] = 'Android'</code> are allowed even though the length
+cannot change. Index 2 was never assigned, so it is still
+<code>null</code>. The first <code>print</code> shows the whole list;
+the second prints index 2 on its own line.</p>
+<p><code>growable: false</code> means you cannot <code>add</code>,
+<code>remove</code>, <code>insert</code> or <code>clear</code> — those
+throw
+<code>Unsupported operation: Cannot add to a fixed-length list</code>
+(or the matching remove/clear message). Replacing an existing index,
+sorting, or <code>setAll</code> is allowed.</p>
+<h3 id="snippet-4-a-simple-class-constructor-and-interpolation">Snippet
+4 — a simple class, constructor and interpolation</h3>
+<p><strong>Output.</strong></p>
+
+<div class="code-card kind-diagram" id="b09-0427" data-block="b09-0427" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 4 — a simple class, constructor and interpolation</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0427" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Hello, Abebe</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>Why.</strong> <code>Person("Abebe")</code> calls the
+constructor <code>Person(this.name)</code>, which stores
+<code>"Abebe"</code> in the <code>name</code> field.
+<code>p.greet()</code> runs <code>print("Hello, $name")</code>; the
+<code>$name</code> interpolation inserts the field value, producing
+<code>Hello, Abebe</code>.</p>
+<h2 id="answer-key-part-iii">Answer key — Part III</h2>
+<h3 id="what-the-task-is-testing">What the task is testing</h3>
+<p>The task checks whether you can build a <strong>screen
+skeleton</strong> and a <strong>repeated layout</strong>:</p>
+<ul>
+<li>a <code>Scaffold</code> with an <code>AppBar</code> whose title is
+<code>Click Multi color</code>;</li>
+<li>a scrollable body containing three question groups
+(<code>Question 0</code>, <code>Question 1</code>,
+<code>Question 2</code>);</li>
+<li>three full-width <strong>buttons</strong> per group
+(<code>Yes</code>, <code>No</code>, <code>N/A</code>) — the paper
+explicitly says the choices are buttons, not text;</li>
+<li>a <code>BottomNavigationBar</code> with three icons (back, home,
+menu);</li>
+<li>sensible styling: dark app bar/bottom bar, light buttons with
+rounded corners, spacing that does not overflow on a phone.</li>
+</ul>
+<p>The paper asks for the <strong>look</strong>, so a static layout is
+enough to pass. The model below also makes each choice selectable and
+changes its color, which matches the title “Click Multi color” and
+demonstrates <code>StatefulWidget</code>/<code>setState</code>.</p>
+<h3 id="model-solution-verified-with-flutter-3.47">Model solution
+(verified with Flutter 3.47)</h3>
+
+<div class="code-card kind-flutter" id="b09-0449" data-block="b09-0449" data-kind="flutter" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-flutter">Flutter</span>
+    <span class="cc-ctx">Model solution (verified with Flutter 3.47)</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b09-0449" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-flutter"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kt">void</span> main() <span class="t-op">=</span><span class="t-op">&gt;</span> runApp(<span class="t-kw">const</span> ClickMultiColorApp());
+
+<span class="t-kw">class</span> <span class="t-cls">ClickMultiColorApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> ClickMultiColorApp({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> MaterialApp(
+      title: <span class="t-st">&#x27;</span><span class="t-st">Click Multi color</span><span class="t-st">&#x27;</span>,
+      debugShowCheckedModeBanner: <span class="t-kc">false</span>,
+      home: <span class="t-kw">const</span> QuestionsPage(),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">QuestionsPage</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> QuestionsPage({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.blueGrey,
+        foregroundColor: Colors.white,
+        centerTitle: <span class="t-kc">false</span>,
+        title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Click Multi color</span><span class="t-st">&#x27;</span>),
+      ),
+      body: ListView(
+        padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+        children: <span class="t-kw">const</span> [
+          QuestionCard(number: <span class="t-num">0</span>),
+          QuestionCard(number: <span class="t-num">1</span>),
+          QuestionCard(number: <span class="t-num">2</span>),
+        ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: <span class="t-num">1</span>,
+        backgroundColor: Colors.blueGrey,
+        selectedItemColor: Colors.white,
+        unselectedItemColor: Colors.white70,
+        showSelectedLabels: <span class="t-kc">false</span>,
+        showUnselectedLabels: <span class="t-kc">false</span>,
+        items: <span class="t-kw">const</span> [
+          BottomNavigationBarItem(icon: Icon(Icons.arrow_back), label: <span class="t-st">&#x27;</span><span class="t-st">Back</span><span class="t-st">&#x27;</span>),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: <span class="t-st">&#x27;</span><span class="t-st">Home</span><span class="t-st">&#x27;</span>),
+          BottomNavigationBarItem(icon: Icon(Icons.menu), label: <span class="t-st">&#x27;</span><span class="t-st">Menu</span><span class="t-st">&#x27;</span>),
+        ],
+      ),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">QuestionCard</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">final</span> <span class="t-kt">int</span> number;
+
+  <span class="t-kw">const</span> QuestionCard({<span class="t-kw">super</span>.key, <span class="t-kw">required</span> <span class="t-kw">this</span>.number});
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>QuestionCard<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _QuestionCardState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_QuestionCardState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>QuestionCard<span class="t-op">&gt;</span> {
+  <span class="t-kt">String</span><span class="t-op">?</span> _selected;
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Container(
+      margin: <span class="t-kw">const</span> EdgeInsets.only(bottom: <span class="t-num">16</span>),
+      padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">12</span>, <span class="t-num">12</span>, <span class="t-num">12</span>, <span class="t-num">4</span>),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: Colors.grey.shade300),
+        borderRadius: BorderRadius.circular(<span class="t-num">8</span>),
+      ),
+      child: Column(
+        children: [
+          Text(
+            <span class="t-st">&#x27;</span><span class="t-st">Question </span><span class="t-st">${</span>widget.number<span class="t-st">}</span><span class="t-st">&#x27;</span>,
+            style: <span class="t-kw">const</span> TextStyle(fontSize: <span class="t-num">16</span>, fontWeight: FontWeight.w600),
+          ),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+          _choiceButton(<span class="t-st">&#x27;</span><span class="t-st">Yes</span><span class="t-st">&#x27;</span>, Colors.blue),
+          _choiceButton(<span class="t-st">&#x27;</span><span class="t-st">No</span><span class="t-st">&#x27;</span>, Colors.orange),
+          _choiceButton(<span class="t-st">&#x27;</span><span class="t-st">N/A</span><span class="t-st">&#x27;</span>, Colors.green),
+        ],
+      ),
+    );
+  }
+
+  Widget _choiceButton(<span class="t-kt">String</span> label, Color selectedColor) {
+    <span class="t-kw">final</span> isSelected <span class="t-op">=</span> _selected <span class="t-op">=</span><span class="t-op">=</span> label;
+    <span class="t-kw">return</span> Padding(
+      padding: <span class="t-kw">const</span> EdgeInsets.only(bottom: <span class="t-num">8</span>),
+      child: SizedBox(
+        width: <span class="t-kt">double</span>.infinity,
+        child: ElevatedButton(
+          onPressed: () <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _selected <span class="t-op">=</span> label),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: isSelected <span class="t-op">?</span> selectedColor <span class="t-op">:</span> Colors.grey.shade400,
+            foregroundColor: Colors.white,
+            elevation: <span class="t-num">0</span>,
+            padding: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">14</span>),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(<span class="t-num">24</span>),
+            ),
+          ),
+          child: Text(label),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+  <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b09-0449"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>What you see.</strong> A dark blue-grey app bar with the
+white title <code>Click Multi color</code>; three bordered question
+cards, each with a centred <code>Question N</code> label and three
+full-width rounded buttons; a dark bottom navigation bar with back, home
+and menu icons. Tapping <code>Yes</code>, <code>No</code> or
+<code>N/A</code> changes that button to blue, orange or green
+respectively, while the other two stay grey. The <code>ListView</code>
+scrolls if the screen is too short for all three cards.</p>
+<h3 id="how-it-works">How it works</h3>
+<ul>
+<li><strong><code>MaterialApp</code></strong> is the root widget. It
+supplies Material theming and the navigation context; <code>home:</code>
+is the first screen.</li>
+<li><strong><code>Scaffold</code></strong> supplies the screen
+structure: <code>appBar</code>, <code>body</code> and
+<code>bottomNavigationBar</code>.</li>
+<li><strong><code>AppBar</code></strong> uses
+<code>backgroundColor: Colors.blueGrey</code> and
+<code>foregroundColor: Colors.white</code> so the title and icons are
+readable.</li>
+<li><strong><code>ListView</code></strong> is the body. Unlike a bare
+<code>Column</code>, it scrolls, so three question cards cannot overflow
+on a short phone. <code>padding</code> keeps the cards away from the
+edges.</li>
+<li><strong><code>QuestionCard</code></strong> is a
+<code>StatefulWidget</code> because each question remembers its selected
+choice. Its <code>State</code> class holds
+<code>String? _selected</code>, which starts as <code>null</code>
+(nothing selected).</li>
+<li><strong><code>Question ${widget.number}</code></strong> reads the
+constructor field from the <code>State</code> via
+<code>widget.number</code>. This is how a <code>State</code> accesses
+its owning widget’s fields.</li>
+<li><strong><code>_choiceButton</code></strong> builds one
+<code>ElevatedButton</code>.
+<code>SizedBox(width: double.infinity)</code> makes it full width.
+<code>ElevatedButton.styleFrom</code> sets the background, foreground,
+padding and rounded shape. The conditional
+<code>isSelected ? selectedColor : Colors.grey.shade400</code> is what
+makes the selected answer colorful.</li>
+<li><strong><code>setState(() =&gt; _selected = label)</code></strong>
+changes the state and schedules a rebuild. On the next
+<code>build</code>, the selected button gets its color; the others stay
+grey.</li>
+<li><strong><code>BottomNavigationBar</code></strong> uses
+<code>currentIndex: 1</code> so the home icon is selected, hides the
+labels with
+<code>showSelectedLabels: false</code>/<code>showUnselectedLabels: false</code>,
+and provides three <code>BottomNavigationBarItem</code>s.</li>
+</ul>
+<div class="note">
+<p>If you only need the <strong>layout</strong> for the exam, you can
+keep <code>QuestionCard</code> as a <code>StatelessWidget</code> and
+remove <code>_selected</code>, <code>setState</code> and the conditional
+color. The screen still satisfies the paper. The stateful version is a
+stronger answer because the title says “Click” and the buttons visibly
+respond.</p>
+</div>
+<h3 id="marking-guide-10-marks">Marking guide (10 marks)</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MaterialApp</code> + <code>Scaffold</code> with an
+<code>AppBar</code> titled <code>Click Multi color</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Three question groups labelled <code>Question 0</code>,
+<code>Question 1</code>, <code>Question 2</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>Yes</code>, <code>No</code>, <code>N/A</code> are actual
+buttons (not <code>Text</code>) for every group</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Buttons are full-width, rounded and consistently styled</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>BottomNavigationBar</code> with three icons (back, home,
+menu)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Layout scrolls / does not overflow on a phone-sized screen</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Buttons respond (<code>onPressed</code>; optional
+<code>setState</code> color change)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes-to-avoid">Common mistakes to avoid</h3>
+<ul>
+<li><strong>Using <code>Text</code> instead of buttons.</strong> The
+paper’s NB says the choices are buttons. Use
+<code>ElevatedButton</code>, <code>TextButton</code>,
+<code>OutlinedButton</code> or <code>FilledButton</code>; a plain
+<code>Text</code> loses the interaction marks.</li>
+<li><strong>Forgetting <code>onPressed</code>.</strong> A button with
+<code>onPressed: null</code> is disabled and looks greyed out. Use
+<code>onPressed: () {}</code> for a static layout, or a real
+callback.</li>
+<li><strong>A bare <code>Column</code> for the body.</strong> Three
+question cards plus an app bar and bottom bar can exceed the screen
+height, producing a <code>RenderFlex overflowed</code> error. Use
+<code>ListView</code> or wrap the <code>Column</code> in
+<code>SingleChildScrollView</code>.</li>
+<li><strong>Hard-coded widths.</strong> <code>width: 300</code> can
+overflow a 320-pixel phone. Prefer <code>double.infinity</code> inside a
+padded parent, or <code>Expanded</code>.</li>
+<li><strong><code>BottomNavigationBar</code> with fewer than two
+items.</strong> Flutter asserts that it needs at least two items; this
+paper uses three.</li>
+<li><strong>Putting <code>setState</code> in a
+<code>StatelessWidget</code>.</strong> Only a <code>State</code> has
+<code>setState</code>. If you need selection state, make the card a
+<code>StatefulWidget</code>.</li>
+<li><strong>Nesting a <code>ListView</code> inside a <code>Column</code>
+without a height.</strong> The inner list gets unbounded height. Use
+<code>Expanded</code> around it or <code>shrinkWrap: true</code> with
+<code>NeverScrollableScrollPhysics</code> for a short list.</li>
+</ul>
+<h2 id="final-checklist">Final checklist</h2>
+<div class="checklist">
+<ul class="task-list">
+<li><label><input type="checkbox" />I can explain what
+<code>setState()</code> does and why it must be called inside a
+<code>State</code>.</label></li>
+<li><label><input type="checkbox" />I know the default
+<code>ElevatedButton</code> colors come from the theme, and I can style
+one with <code>styleFrom</code>.</label></li>
+<li><label><input type="checkbox" />I can describe
+<code>Container</code>, <code>Scaffold</code>, <code>Stack</code>,
+<code>Row</code> and <code>ListView</code> in one sentence
+each.</label></li>
+<li><label><input type="checkbox" />I can explain why widgets are
+immutable and what “the widget tree” means.</label></li>
+<li><label><input type="checkbox" />I can distinguish <code>final</code>
+from <code>const</code>, and <code>is</code> from
+<code>==</code>.</label></li>
+<li><label><input type="checkbox" />I can declare optional positional
+(<code>[String? x]</code>) and optional named (<code>{String? x}</code>)
+parameters.</label></li>
+<li><label><input type="checkbox" />I can predict the order of
+<code>print</code> calls around <code>Future.delayed</code> with and
+without <code>await</code>.</label></li>
+<li><label><input type="checkbox" />I can read a subclass constructor
+with <code>super(...)</code> and trace which overridden method
+runs.</label></li>
+<li><label><input type="checkbox" />I can build the
+<code>Click Multi color</code> screen from memory:
+<code>Scaffold</code>, <code>AppBar</code>, <code>ListView</code>, three
+<code>QuestionCard</code>s, three buttons each,
+<code>BottomNavigationBar</code>.</label></li>
+<li><label><input type="checkbox" />I can explain the Q13, Q15, Q19 and
+Q20 wording caveats and the exact Dart 3 behaviour.</label></li>
+</ul>
+</div>
+    </div>
+    <div class="book-pager"><a class="pager prev" href="08.html"><span>← Previous</span><strong>📄 Past-Year Test</strong></a></div>
+    <footer class="site-footer">
+      <p>Book 09 of 10 · Built from <code>src/09_Past_Year_Test_2.md</code> · The PDF version stays available in <code>output/</code>.</p>
+      <p><a href="../index.html">Hub</a> · <a href="../demos.html">All simulations</a> · <a href="../library.html">Code library</a> · <a href="../search.html">Search</a></p>
+    </footer>
+  </main>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/catalog.js"></script>
+<script src="../assets/dartlite.js"></script>
+<script src="../assets/widgetmock.js"></script>
+<script src="../assets/demos-core.js"></script>
+<script src="../assets/demos-ch1.js"></script>
+<script src="../assets/demos-ch2.js"></script>
+<script src="../assets/demos-ch3.js"></script>
+<script src="../assets/demos-ch4.js"></script>
+<script src="../assets/demos-ch5.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

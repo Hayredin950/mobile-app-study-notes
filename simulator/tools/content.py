@@ -34,6 +34,9 @@ BOOKS = [
     dict(id="08", short="Past-Year Test", title="Past-Year Test — Full Paper, Worked Answers & Explanations", pages=15,
          blurb="The real past-year paper: 20 MCQs, 4 determine-the-output snippets and a program-writing task, with verified answers and full explanations.",
          icon="📄", accent="#9a3b26"),
+    dict(id="09", short="Past-Year Test 2", title="Past-Year Test 2 — Full Paper, Worked Answers & Explanations", pages=16,
+         blurb="A second real past-year paper: 20 MCQs, 4 determine-the-output snippets and a Flutter UI program, with verified answers, Dart outputs and a runnable model app.",
+         icon="🗂️", accent="#5b4b8a"),
 ]
 
 DEMOS = [

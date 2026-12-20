@@ -695,7 +695,7 @@ def write_hub(books, blocks):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlutterStudy — Interactive Study Hub</title>
-<meta name="description" content="Interactive companion to the Mobile Application Development study notes: {n_books_word} books, 400+ code simulations, three mock exams and the past-year test.">
+<meta name="description" content="Interactive companion to the Mobile Application Development study notes: {n_books_word} books, 400+ code simulations, three mock exams and two past-year tests.">
 {favicon_tags("assets/")}
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -709,7 +709,7 @@ def write_hub(books, blocks):
       <div class="hero-copy">
         <div class="hero-kicker">Mobile Application Development · Interactive study companion</div>
         <h1>Learn Flutter by <em>poking at it.</em></h1>
-        <p class="hero-sub">All {n_books_word} study-note books in one place — including the transcribed past-year test — with every code example turned into a simulation you can run, edit or step through, plus plain-English explanations of why it behaves that way and what breaks it.</p>
+        <p class="hero-sub">All {n_books_word} study-note books in one place — including two transcribed past-year tests — with every code example turned into a simulation you can run, edit or step through, plus plain-English explanations of why it behaves that way and what breaks it.</p>
         <form class="hero-search" action="search.html" method="get">
           <span class="hs-icon">⌕</span>
           <input type="search" name="q" placeholder="Search all notes &amp; code: keys, Provider, setState, overflow…" aria-label="Search notes and code">
@@ -746,7 +746,7 @@ def write_hub(books, blocks):
       <div><strong>{total_blocks}</strong><span>code examples catalogued</span></div>
       <div><strong>{len(DEMOS)}</strong><span>guided simulations</span></div>
       <div><strong>{len(COURSE_LABS)}</strong><span>class labs, interactive</span></div>
-      <div><strong>3</strong><span>full mock exams</span></div>
+      <div><strong>5</strong><span>mock &amp; past papers</span></div>
       <div><strong>100%</strong><span>offline-friendly</span></div>
     </div>
   </section>
@@ -791,16 +791,18 @@ def write_hub(books, blocks):
     <div class="exam-band">
       <div class="eb-copy">
         <div class="eyebrow light">Exam mode</div>
-        <h2>Sit a full mock or the real past paper, then mark it yourself</h2>
-        <p>Three complete 100-mark, 90-minute papers in the real Parts A–E format, plus the transcribed past-year test (20 MCQs, 4 output questions, 1 program) — each with a detailed answer key, worked solutions and marking scheme. Every code answer links straight to the matching simulation.</p>
+        <h2>Sit a full mock or a real past paper, then mark it yourself</h2>
+        <p>Three complete 100-mark, 90-minute papers in the real Parts A–E format, plus two transcribed past-year tests (20 MCQs, 4 output questions and 1 program each) — each with a detailed answer key, worked solutions and marking scheme. Every code answer links straight to the matching simulation.</p>
         <div class="eb-actions">
           <a class="btn btn-light" href="books/07.html#paper-1-foundations-paper-chapters-14">Mock Exams online</a>
-          <a class="btn btn-ghost-light" href="books/08.html#part-i-multiple-choice-questions">Past-year test online</a>
+          <a class="btn btn-ghost-light" href="books/08.html#part-i-multiple-choice-questions">Past-Year Test 1</a>
+          <a class="btn btn-ghost-light" href="books/09.html#part-i-multiple-choice-questions">Past-Year Test 2</a>
           <a class="btn btn-ghost-light" href="../output/07_Mock_Exams.pdf" target="_blank" rel="noopener">Print PDF (43 pages)</a>
         </div>
       </div>
       <div class="eb-papers">
-        <a href="books/08.html"><span>Past-Year</span>Actual exam paper <em>20 MCQs · output · program</em></a>
+        <a href="books/08.html"><span>Past-Year 1</span>Actual exam paper <em>20 MCQs · output · program</em></a>
+        <a href="books/09.html"><span>Past-Year 2</span>Another exam paper <em>20 MCQs · output · UI task</em></a>
         <a href="books/07.html#paper-1-foundations-paper-chapters-14"><span>Paper 1</span>Foundations <em>Chapters 1–4</em></a>
         <a href="books/07.html#paper-2-sample-simulation-all-sample-exam-topics"><span>Paper 2</span>Sample Simulation <em>all sample-exam topics</em></a>
         <a href="books/07.html#paper-3-integration-challenge-all-topics-harder"><span>Paper 3</span>Integration Challenge <em>harder, mixed</em></a>

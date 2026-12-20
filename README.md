@@ -1,8 +1,8 @@
 # Mobile Application Development — Study Notes
 
 Beginner-friendly, exam-ready study notes for the Mobile Application Development course
-(Chapters 1–4, the sample mid-exam topics, three full mock exams and the transcribed past-year
-test). Every PDF is built from Markdown in `src/` with Pandoc → HTML → WeasyPrint.
+(Chapters 1–4, the sample mid-exam topics, three full mock exams and two transcribed past-year
+tests). Every PDF is built from Markdown in `src/` with Pandoc → HTML → WeasyPrint.
 
 ## Interactive study hub (HTML + simulations)
 
@@ -11,21 +11,23 @@ Live site (GitHub Pages): **https://hayredin950.github.io/mobile-app-study-notes
 Open **`simulator/index.html`** in any browser (or the root `index.html`, which redirects there) —
 no server or install is needed. It is the single hub that links everything:
 
-- **Books 00–08** as navigable HTML pages (`simulator/books/00.html` … `08.html`) with a table of
+- **Books 00–09** as navigable HTML pages (`simulator/books/00.html` … `09.html`) with a table of
   contents, scroll-spy outline, reading progress, checklists saved in `localStorage`, copyable code,
   and PDF downloads. Every PDF in `output/` stays linked from the hub and each book page.
-- **Past-year test** (`simulator/books/08.html`, Book 8) — the real past-year paper transcribed from
-  the four photographed pages: Part I (20 MCQs), Part II (4 determine-the-output snippets) and
-  Part III (1 program-writing task), followed by a quick answer grid, an explanation for every MCQ,
-  compiler-checked Dart outputs with corrected fixes, and a full runnable `Student` model program.
-  Two badly worded questions (Q12 and Q14) are flagged with the exam key and the correct facts.
-- **Every code example** (434 blocks) rendered as a code card with an *Open in playground*,
+- **Past-year tests** (`simulator/books/08.html` and `books/09.html`, Books 8 and 9) — two real
+  past-year papers transcribed from photographed pages: Part I (20 MCQs), Part II (4
+  determine-the-output snippets) and Part III (1 program-writing task), followed by a quick answer
+  grid, an explanation for every MCQ, compiler-checked Dart outputs with corrected fixes, and a full
+  runnable model program. Book 8 flags its badly worded Q12/Q14; Book 9 flags Q13/Q15/Q19/Q20
+  (duplicate options, two valid syntaxes, and a Dart 3 null-safety problem) and ships a runnable
+  `Click Multi color` Flutter UI app.
+- **Every code example** (450 blocks) rendered as a code card with an *Open in playground*,
   *Preview UI* or *Open simulation* link, plus *Run in browser* for Dart examples.
 - **Simulations** — `simulator/sim.html?block=<id>` shows any single block with its expected
   output/UI/error, editable code or phone preview, and “Why it happens / What can fail” notes;
   `simulator/demos.html` lists 22 guided interactive labs (Provider, routes, forms, FutureBuilder,
   test runner, error decoder, …).
-- **Code library** (`simulator/library.html`) — filter all 434 blocks by book, kind or keyword.
+- **Code library** (`simulator/library.html`) — filter all 450 blocks by book, kind or keyword.
 - **Search** (`simulator/search.html`) — full-text search across all books with highlighted matches.
 - **Course labs** (`simulator/labs.html`) — 10 interactive class-project labs built from
   `SemI2026/`, `resource/CommonWidget`, `resource/FormWidget`, `coffee/` and `test/practice/`:
@@ -81,6 +83,7 @@ and is rendered into `labs.html` by `build_site.py`. Page styles live in
 | 6 | `06_Workbook.pdf` | 44 | Exercise workbook: diagnostic, Drills 1–6, 50 Dart predict-output questions, find-the-error, write-code, widget tests, rapid-fire |
 | 7 | `07_Mock_Exams.pdf` | 43 | Three 100-mark, 90-minute mock papers (Foundations, Sample Simulation, Integration Challenge) with full answer keys, marking schemes, score tracker and final checklist |
 | 8 | `08_Past_Year_Test.pdf` | 15 | Transcribed past-year test: 20 MCQs, 4 determine-the-output snippets and 1 program-writing task, with verified answers, compiler-checked outputs and a full Dart model solution |
+| 9 | `09_Past_Year_Test_2.pdf` | 16 | Second transcribed past-year test: 20 MCQs, 4 determine-the-output snippets and 1 Flutter UI program, with verified answers, compiler-checked outputs and a full runnable model app |
 
 Book 7 papers:
 
@@ -90,9 +93,12 @@ Book 7 papers:
 
 Each paper follows the sample weighting: Part A 20% · Part B 25% · Part C 20% · Part D 20% · Part E 15%.
 
-Book 8 is the past-year test (Parts I–III, 40 marks) with its answer key: see `books/08.html` online
-or `output/08_Past_Year_Test.pdf`. Its printed wording is preserved; Q12 and Q14 are flagged as
-ambiguous/flawed and explained alongside the expected exam key.
+Books 8 and 9 are the past-year tests (Parts I–III, 40 marks each) with their answer keys: see
+`books/08.html` and `books/09.html` online, or `output/08_Past_Year_Test.pdf` and
+`output/09_Past_Year_Test_2.pdf`. Their printed wording is preserved. Book 8 flags Q12 and Q14 as
+ambiguous/flawed; Book 9 flags Q13 (duplicate options), Q15 (two valid syntaxes), Q19 (non-nullable
+optional parameter rejected by Dart 3) and Q20 (identical map literals), and gives the expected exam
+key alongside the exact Dart behaviour.
 
 ## Rebuilding the PDFs
 
@@ -100,7 +106,7 @@ From this folder:
 
 ```bash
 python3 build.py            # rebuild every src/*.md into output/*.pdf
-python3 build.py 07_ 08_    # rebuild only Books 7 and 8
+python3 build.py 07_ 08_ 09_    # rebuild only Books 7, 8 and 9
 python3 build.py 05_ 06_    # rebuild 05 and 06
 ```
 
@@ -110,7 +116,7 @@ deprecation warning is harmless.
 
 ## Source layout
 
-- `src/00_Study_Plan.md` … `src/08_Past_Year_Test.md` — the Markdown files Pandoc actually builds.
+- `src/00_Study_Plan.md` … `src/09_Past_Year_Test_2.md` — the Markdown files Pandoc actually builds.
 - `src/parts/` — authoring parts for the longer books. They are concatenated into `src/*.md`:
 
   ```bash
@@ -140,6 +146,7 @@ deprecation warning is harmless.
 
 Dart outputs, Flutter lifecycle/layout/Provider error messages, and the unit/widget tests shown in
 the books were checked by running Dart or Flutter tests before being written into the notes. The
-past-year test's Part II/III code and claimed outputs were run with Dart 3.13 (including the exact
-compile errors). If you change a code snippet or its claimed output, run it again and update the
+past-year tests' Part II/III code and claimed outputs were run with Dart 3.13 (including the exact
+compile errors), and Book 9's Flutter UI program was checked with Flutter 3.47 (`flutter analyze`
+plus a widget test). If you change a code snippet or its claimed output, run it again and update the
 question/solution and marking scheme together.
