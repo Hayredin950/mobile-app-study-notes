@@ -111,7 +111,70 @@
     }
     return best;
   }
+  const NON_WIDGET_CALLS = /^(Color|Colors|EdgeInsets|BorderRadius|TextStyle|BoxDecoration|BoxShadow|Border|IconData|Duration|DateTime|Future|List|Map|Set|Key|ValueKey|GlobalKey|FontWeight|MainAxisAlignment|CrossAxisAlignment|TextAlign|TextOverflow|Alignment|Axis|BoxFit|Offset|Size|Rect|Radius|LinearGradient|Paint|PaintStyle|Curve|Curves|MainAxisSize)$/;
   WM.extractWidgetExpr = extractWidgetExpr;
+
+  // Every top-level widget expression in a snippet of separate examples
+  // (e.g. three teaching snippets in one code block with no semicolons).
+  function extractWidgetExprs(src) {
+    const re = /\b([A-Z][A-Za-z0-9_.]*)\s*(?:<[^<>()]*>)?\s*\(/g;
+    const spans = [];
+    let m;
+    while ((m = re.exec(src))) {
+      const name = m[1];
+      if (NON_WIDGET_CALLS.test(name)) continue;
+      const start = m.index;
+      let i = m.index + m[0].length - 1;
+      let depth = 0; let inStr = null; let end = -1;
+      for (; i < src.length; i++) {
+        const c = src[i];
+        if (inStr) {
+          if (c === '\\') { i++; continue; }
+          if (c === inStr) inStr = null;
+          continue;
+        }
+        if (c === "'" || c === '"') { inStr = c; continue; }
+        if (c === '/' && src[i + 1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue; }
+        if (c === '(') depth++;
+        else if (c === ')') { depth--; if (depth === 0) { end = i + 1; break; } }
+      }
+      if (end < 0) continue;
+      spans.push({ start, end, name, text: src.slice(start, end) });
+    }
+    spans.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+    const top = [];
+    for (const sp of spans) {
+      if (top.some(t => sp.start >= t.start && sp.end <= t.end)) continue;
+      top.push(sp);
+    }
+    top.sort((a, b) => a.start - b.start);
+    return top;
+  }
+  WM.extractWidgetExprs = extractWidgetExprs;
+
+  // Text inside the first call to `callee(...)`, e.g. the widget passed to
+  // tester.pumpWidget(...) in a widget-test snippet.
+  function extractCallArg(src, callee) {
+    const re = new RegExp('\\b' + callee + '\\s*\\(', 'g');
+    const m = re.exec(src);
+    if (!m) return null;
+    let i = m.index + m[0].length - 1;
+    let depth = 0; let inStr = null; let start = i + 1; let end = -1;
+    for (; i < src.length; i++) {
+      const c = src[i];
+      if (inStr) {
+        if (c === '\\') { i++; continue; }
+        if (c === inStr) inStr = null;
+        continue;
+      }
+      if (c === "'" || c === '"') { inStr = c; continue; }
+      if (c === '/' && src[i + 1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue; }
+      if (c === '(') depth++;
+      else if (c === ')') { depth--; if (depth === 0) { end = i; break; } }
+    }
+    return end > start ? src.slice(start, end) : null;
+  }
+  WM.extractCallArg = extractCallArg;
 
   // ---------------------------------------------------------------------
   // Renderer class (evaluation lives here; HTML rendering in part 2)
@@ -138,6 +201,7 @@
       this.fieldSeq = 0;        // stable field index within one render pass
       this.building = false;    // true while a build() method is running
       this.source = '';
+      this.multiExpr = null;    // separate example widgets stacked in one preview
     }
     warn(msg) { if (!this.warnings.includes(msg)) this.warnings.push(msg); }
     error(msg) { if (!this.errors.includes(msg)) this.errors.push(msg); }
@@ -149,20 +213,47 @@
     run(code) {
       code = String(code || '');
       this.source = code;
+      this.multiExpr = null;
       let ast = null;
+      let parseErr = null;
       try { ast = this.parse(code); }
       catch (e0) {
+        parseErr = e0;
         // a bare expression or last statement without a trailing semicolon
         try { ast = this.parse(code.replace(/\s*$/, '') + ';'); }
-        catch (e1) { /* try the widget extractor below */ }
+        catch (e1) { parseErr = e1; /* try the widget extractor below */ }
       }
       if (!ast) {
-        const ex = extractWidgetExpr(code);
-        if (ex) {
-          try { const e = P.parseDartExpr(ex); ast = { type: 'Program', items: [{ type: 'ExprStmt', expr: e }] }; }
-          catch (e2) { /* ignore */ }
+        // Teaching blocks often hold several standalone widget examples with no
+        // semicolons between them. Parse each top-level widget so the preview
+        // can stack every example instead of showing only the longest one.
+        if (!/\b(class|mixin|enum|typedef|extends)\b/.test(code) && !/_{3,}/.test(code)) {
+          const parts = extractWidgetExprs(code);
+          if (parts.length > 1 && !parts.some(p => /^(MaterialApp|Scaffold|runApp)$/.test(p.name))) {
+            const nodes = [];
+            for (const p of parts) {
+              try { const node = P.parseDartExpr(p.text); if (node) nodes.push(node); } catch (e2) { /* skip this example */ }
+            }
+            if (nodes.length) {
+              ast = { type: 'Program', items: nodes.map(n => ({ type: 'ExprStmt', expr: n })) };
+              if (nodes.length > 1) this.multiExpr = nodes;
+            }
+          }
         }
-        if (!ast) return this.failure('This snippet could not be parsed as a complete widget: ' + (e && e.message ? e.message : e));
+        if (!ast) {
+          const ex = extractWidgetExpr(code);
+          if (ex) {
+            const attempts = [ex];
+            // `child: ...` / `body: ...` is deliberately unfinished teaching code.
+            // Keep the surrounding widget and show a placeholder where the dots are.
+            if (/\.\.\./.test(ex)) attempts.push(ex.replace(/\.\.\./g, "Placeholder(temple: 'Code omitted', text: 'The notes use ... here for code you write.')"));
+            for (const src of attempts) {
+              try { const e = P.parseDartExpr(src); ast = { type: 'Program', items: [{ type: 'ExprStmt', expr: e }] }; break; }
+              catch (e2) { /* try the next form */ }
+            }
+          }
+          if (!ast) return this.failure('This snippet could not be parsed as a complete widget: ' + (parseErr && parseErr.message ? parseErr.message : parseErr));
+        }
       }
       this.program = ast;
       for (const it of ast.items || []) {
@@ -212,6 +303,35 @@
           } catch (e) { this.warn(`build() of ${b.name} could not be fully evaluated: ${e.message}`); }
         }
       }
+      // 2a) widget tests: show the widget under test, not the test harness
+      if (!this.usable(value) && /\bpumpWidget\s*\(/.test(String(this.source || ''))) {
+        const inner = extractCallArg(String(this.source || ''), 'pumpWidget');
+        if (inner) {
+          try {
+            const node = P.parseDartExpr(inner.trim().replace(/^const\s+/, ''));
+            this.rootSpec = { kind: 'expr', node };
+            this.instanceCache = new Map();
+            const v = this.evalRootSpec();
+            if (this.usable(v)) value = v;
+          } catch (e) { /* keep trying other roots */ }
+        }
+      }
+      // 2b) several separate example widgets in one snippet: stack every usable one
+      if (!this.usable(value) && this.multiExpr && this.multiExpr.length > 1) {
+        const nodes = [];
+        for (const node of this.multiExpr) {
+          try {
+            this.passCounter = 0;
+            const v = this.ev(node, new Map(), {});
+            if (this.usable(v)) nodes.push(node);
+          } catch (e) { /* skip this example */ }
+        }
+        if (nodes.length) {
+          this.rootSpec = nodes.length > 1 ? { kind: 'multi', nodes } : { kind: 'expr', node: nodes[0] };
+          this.instanceCache = new Map();
+          try { value = this.evalRootSpec(); } catch (e) { value = null; }
+        }
+      }
       // 3) top-level widget expressions / variables
       if (!this.usable(value)) {
         const cands = [];
@@ -225,13 +345,23 @@
           }
         }
         cands.sort((a, b) => b.score - a.score);
+        const usableNodes = [];
         for (const c of cands) {
           this.rootSpec = { kind: 'expr', node: c.node };
           this.instanceCache = new Map();
           try {
             const v = this.evalRootSpec();
-            if (this.usable(v)) { value = v; break; }
+            if (this.usable(v)) usableNodes.push(c.node);
           } catch (e) { /* try next */ }
+        }
+        if (usableNodes.length) {
+          const nameOf = node => node && node.type === 'Call' ? this.calleeName(node.callee) : '';
+          const hasBigRoot = usableNodes.some(node => /^(MaterialApp|Scaffold|runApp)$/.test(nameOf(node)));
+          this.rootSpec = usableNodes.length > 1 && !hasBigRoot
+            ? { kind: 'multi', nodes: usableNodes }
+            : { kind: 'expr', node: usableNodes[0] };
+          this.instanceCache = new Map();
+          try { value = this.evalRootSpec(); } catch (e) { value = null; }
         }
       }
       // 4) raw extraction fallback
@@ -249,6 +379,50 @@
       return value;
     }
 
+    // Resolve the visible page of a MaterialApp: home, a positional child, or
+    // the route builder for initialRoute (default '/'). Many teaching snippets
+    // declare only `routes: { '/': (context) => ... }`, with no home.
+    appHomeWidget(v) {
+      if (!v || v.__w !== 'MaterialApp') return v;
+      const n = v.named || {}, p = v.pos || [];
+      if (n.home != null) return n.home;
+      if (p[0] != null) return p[0];
+      if (n.child != null) return n.child;
+      const routes = n.routes;
+      let routeName = n.initialRoute != null ? String(n.initialRoute).replace(/^['"]|['"]$/g, '') : '/';
+      if (routes && typeof routes === 'object') {
+        let fn = routes[routeName] || routes['/'];
+        if (!fn) for (const k of Object.keys(routes)) { fn = routes[k]; break; }
+        if (fn && (fn.__lambda || fn.__method)) {
+          try {
+            const w = this.unwrapPageRoute(this.invokeCallable(fn, { pos: [sym('context')], named: {} }, new Map(), {}));
+            if (w) return w;
+          } catch (e) { /* fall through to the next source */ }
+        } else if (fn && fn.__w) {
+          return this.unwrapPageRoute(fn);
+        }
+      }
+      const gen = n.onGenerateRoute;
+      if (gen && (gen.__lambda || gen.__method)) {
+        try {
+          const settings = { __w: 'RouteSettings', named: { name: routeName }, pos: [] };
+          const w = this.unwrapPageRoute(this.invokeCallable(gen, { pos: [settings], named: {} }, new Map(), {}));
+          if (w) return w;
+        } catch (e) { /* no route produced */ }
+      }
+      return null;
+    }
+    unwrapPageRoute(w) {
+      if (w && /^(MaterialPageRoute|CupertinoPageRoute|PageRouteBuilder)$/.test(w.__w || '')) {
+        const b = (w.named || {}).builder;
+        if (b && (b.__lambda || b.__method)) {
+          try { return this.invokeCallable(b, { pos: [sym('context')], named: {} }, new Map(), {}); }
+          catch (e) { return null; }
+        }
+      }
+      return w;
+    }
+
     // Re-evaluate the root widget expression (used for first render and every rebuild).
     evalRootSpec() {
       const spec = this.rootSpec;
@@ -258,15 +432,23 @@
         const args = this.evalArgs(spec.call.args, new Map(), {});
         let v = args.pos[0];
         if (v && v.__w === 'runApp') v = v.pos[0];
-        if (v && v.__w === 'MaterialApp') {
-          const mn = v.named || {}, mp = v.pos || [];
-          const home = mn.home != null ? mn.home : (mp[0] != null ? mp[0] : null);
-          if (home && home.__w) v = home;
-        }
+        if (v && v.__w === 'MaterialApp') v = this.appHomeWidget(v) || v;
         return v;
       }
       if (spec.kind === 'build') return this.evalBuild(spec.cls, spec.mem);
       if (spec.kind === 'expr') return this.ev(spec.node, new Map(), {});
+      if (spec.kind === 'multi') {
+        const kids = [];
+        for (const node of spec.nodes) {
+          try {
+            const v = this.ev(node, new Map(), {});
+            if (this.usable(v)) kids.push(v);
+          } catch (e) { /* skip this example */ }
+        }
+        if (!kids.length) return null;
+        if (kids.length === 1) return kids[0];
+        return { __w: 'Column', named: { children: kids } };
+      }
       return null;
     }
 
@@ -721,10 +903,22 @@
               else if (el.alt) arr.push(this.collectElem(el.alt, env, scope));
             } else if (el.kind === 'forin') {
               const it = this.ev(el.iterable, env, scope);
-              const list = Array.isArray(it) ? it : [];
-              for (const item of list) {
-                const ienv = new Map(env); ienv.set(el.name, item);
-                arr.push(this.collectElem(el.body, ienv, scope));
+              const list = Array.isArray(it) ? it : null;
+              if (list) {
+                for (const item of list) {
+                  const ienv = new Map(env); ienv.set(el.name, item);
+                  arr.push(this.collectElem(el.body, ienv, scope));
+                }
+              } else {
+                // Iterable lives in app state, not this snippet: show what the
+                // collection-for would build instead of silently rendering nothing.
+                const iterName = el.iterable && el.iterable.type === 'Ident' ? el.iterable.name : '…';
+                let label = `for (final ${el.name} in ${iterName})`;
+                if (el.body && el.body.kind === 'expr' && el.body.expr && el.body.expr.type === 'Call') {
+                  const cn = this.calleeName(el.body.expr.callee);
+                  if (cn) label += ` ${cn}(…)`;
+                }
+                arr.push({ __w: 'Placeholder', temple: 'Collection-for', text: `${label} — "${iterName}" is runtime data, so the generated children cannot be shown here.` });
               }
             } else if (el.kind === 'for') {
               const fenv = new Map(env);
@@ -1307,11 +1501,12 @@
         case 'showDialog': this.effects.push('showDialog → dialog opened'); return sym('Future');
         case 'Navigator.push': case 'Navigator.pushReplacement': case 'Navigator.pushAndRemoveUntil': {
           this.effects.push('Navigator.' + name.split('.')[1] + ' → ' + this.describeRoute(p[1], env, scope));
-          return sym('Future');
+          // keep the descriptor so a bare Navigator.*(...) statement still renders as a labelled note
+          return { __w: name, pos: p, named: n };
         }
         case 'Navigator.pop': case 'Navigator.maybePop': {
           this.effects.push('Navigator.pop → returned to the previous screen');
-          return null;
+          return { __w: name, pos: p, named: n };
         }
         case 'Navigator.pushNamed': case 'Navigator.pushReplacementNamed': case 'Navigator.popAndPushNamed': {
           const route = (this.toText(p[1]) || '/').replace(/^['"]|['"]$/g, '');
@@ -1495,9 +1690,16 @@
     // unwrap MaterialApp
     let appTitle = null;
     if (v && v.__w === 'MaterialApp') {
-      const n = v.named || {}, p = v.pos || [];
+      const n = v.named || {};
       appTitle = n.title || null;
-      v = n.home != null ? n.home : (p[0] != null ? p[0] : (n.child != null ? n.child : null));
+      const home = this.appHomeWidget(v);
+      if (home) v = home;
+      else {
+        const keys = n.routes && typeof n.routes === 'object' ? Object.keys(n.routes) : [];
+        v = { __w: 'Placeholder', temple: 'MaterialApp', text: keys.length
+          ? `Named routes: ${keys.join(', ')}. Preview a page widget to see that screen's layout.`
+          : 'No home, child or route builder found for this MaterialApp.' };
+      }
     }
     const rootIsScaffold = v && (v.__w === 'Scaffold' || (Array.isArray(v) && v.some(x => x && x.__w === 'Scaffold')));
     const rootIsAppBar = v && v.__w === 'AppBar';
@@ -1546,8 +1748,11 @@
     const kid = (k) => (k != null ? this.renderNode(k) : '');
 
     switch (name) {
-      case 'Placeholder':
-        return `<div class="wm-placeholder"><div class="ph-tag">${esc(w.temple || 'Not rendered in mock')}</div><div>${esc(w.text || '')}</div></div>`;
+      case 'Placeholder': {
+        const tag = w.temple || n.temple || 'Not rendered in mock';
+        const body = w.text || n.text || '';
+        return `<div class="wm-placeholder"><div class="ph-tag">${esc(tag)}</div><div>${esc(body)}</div></div>`;
+      }
 
       case 'Scaffold': {
         const appbar = n.appBar != null ? this.renderNode(n.appBar) : '';
@@ -1619,8 +1824,10 @@
       case 'Text': case 'Text.rich': {
         let data = p[0];
         let inner;
+        const rawText = name === 'Text.rich' || (data && data.__w === 'TextSpan') ? '' : this.toText(data);
         if (name === 'Text.rich' || (data && data.__w === 'TextSpan')) inner = this.renderSpan(data);
-        else inner = esc(this.toText(data));
+        else if (rawText === '') inner = '<span class="wm-text-empty">Text(\'\') — empty string at runtime</span>';
+        else inner = esc(rawText);
         const st = textStyleCss(n.style);
         const css = [];
         const ta = TEXT_ALIGN[symName(n.textAlign)];
@@ -1689,6 +1896,16 @@
         }
         if (n.transform != null) { /* skip transforms in mock */ }
         const child = n.child != null ? this.renderNode(n.child) : kids();
+        if (!child) {
+          // An empty Container still paints its decoration in Flutter; in the
+          // mock a childless div collapses to 0 height, so give it visible size.
+          const hasFixedH = hv != null && isFinite(hv) && hv > 0;
+          const hasFixedW = wv != null && isFinite(wv) && wv > 0;
+          if (!hasFixedH) css.push('min-height:64px');
+          if (!hasFixedW) css.push('width:100%');
+          const hasPaint = (deco && (deco.color != null || deco.border != null || deco.gradient != null || (deco.boxShadow != null))) || n.color != null;
+          if (!hasPaint) css.push('background:rgba(148,163,184,.14);box-shadow:inset 0 0 0 1px rgba(100,116,139,.4)');
+        }
         return `<div class="wm-container" style="${css.join(';')}">${child}</div>`;
       }
       case 'DecoratedBox': {
@@ -2000,7 +2217,13 @@
       case 'SnackBar': {
         return `<div class="wm-snackbar">${n.content != null ? this.renderNode(n.content) : esc(this.textOf(p[0]))}</div>`;
       }
-      case 'Theme': case 'MaterialApp': case 'Directionality': case 'MediaQuery': case 'DefaultTextStyle': {
+      case 'MaterialApp': {
+        const body = this.appHomeWidget(w);
+        if (body) return this.renderNode(body);
+        const routes = n.routes && typeof n.routes === 'object' ? Object.keys(n.routes) : [];
+        return `<div class="wm-placeholder"><div class="ph-tag">MaterialApp</div><div>${routes.length ? 'Named routes: ' + esc(routes.join(', ')) + '. Preview a page widget to see that screen\'s layout.' : 'No home, child or route builder found for this MaterialApp.'}</div></div>`;
+      }
+      case 'Theme': case 'Directionality': case 'MediaQuery': case 'DefaultTextStyle': {
         const c = n.child != null ? n.child : (n.home != null ? n.home : kids());
         return this.renderNode(c);
       }
@@ -2015,10 +2238,51 @@
         const c = n.child != null ? this.renderNode(n.child) : kids();
         return `<div class="wm-provider" data-widget="Provider">${c || '<div class="wm-placeholder"><div class="ph-tag">Provider</div><div>Provided values appear at runtime — open the Provider lab for a live widget tree.</div></div>'}</div>`;
       }
+      case 'OrientationBuilder': {
+        const fn = n.builder;
+        if (fn && fn.__lambda) {
+          try {
+            const v = this.callLambda(fn, [{ __sym: 'BuildContext' }, { __sym: 'Orientation.portrait' }]);
+            if (v) return this.renderNode(v);
+          } catch (e) { /* fall through */ }
+        }
+        return `<div class="wm-placeholder"><div class="ph-tag">OrientationBuilder</div><div>Builder could not be evaluated — portrait layout is shown when possible.</div></div>`;
+      }
+      case 'Navigator.pushNamed': case 'Navigator.pushReplacementNamed':
+      case 'Navigator.popAndPushNamed': case 'Navigator.push': case 'Navigator.pop': {
+        let target = '';
+        if (p[1] != null) {
+          if (typeof p[1] === 'string') target = p[1];
+          else if (p[1].__w) target = p[1].__w === 'MaterialPageRoute' ? 'new page' : p[1].__w;
+          else target = this.toText(p[1]);
+        }
+        const args = n.arguments != null ? ` · arguments: ${this.toText(n.arguments)}` : '';
+        return `<div class="wm-nav-card"><div class="ph-tag">Navigator</div><div>${esc(name.replace(/^Navigator\./, ''))}${target ? ' → ' + esc(target) : ''}${esc(args)}</div></div>`;
+      }
+      case 'PopupMenuButton': {
+        const fn = n.itemBuilder;
+        let items = [];
+        if (fn && fn.__lambda) {
+          try {
+            const v = this.callLambda(fn, [{ __sym: 'BuildContext' }]);
+            if (Array.isArray(v)) items = v;
+          } catch (e) { /* menu stays empty */ }
+        }
+        const rows = items.map((it, i) => {
+          const label = (it && (it.named || {}).child != null) ? this.renderNode(it.named.child)
+            : (it && (it.pos || [])[0] != null ? this.renderNode(it.pos[0]) : 'Item ' + (i + 1));
+          return `<div class="wm-popup-item">${label}</div>`;
+        }).join('');
+        return `<div class="wm-popup"><div class="wm-popup-btn" title="PopupMenuButton">⋮</div><div class="wm-popup-menu">${rows || '<div class="wm-popup-item">Menu items</div>'}</div><div class="wm-popup-note">menu shown open</div></div>`;
+      }
       case 'TextSpan': case 'WidgetSpan': return this.renderSpan(w);
 
       default: {
         // generic fallbacks: named.child → children → first positional widget → placeholder
+        if (/^[A-Z][A-Za-z0-9_]*$/.test(name) && /(Page|Screen|View|App|Home|Form|Card|Button|Switch|Tile|Dialog|Sheet|Panel|Drawer)$/i.test(name)) {
+          const note = `${name} is defined outside this snippet, so this shows its place in the navigation tree.`;
+          return `<div class="wm-page-stub"><div class="wm-page-stub-bar">${esc(name)}</div><div class="wm-page-stub-body">${esc(note)}</div></div>`;
+        }
         if (n.child != null && n.child.__w) {
           const more = describeArgs(w);
           return `<div class="wm-generic" data-widget="${esc(name)}" title="${esc(more)}">${this.renderNode(n.child)}</div>`;

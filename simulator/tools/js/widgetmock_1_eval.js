@@ -111,7 +111,70 @@
     }
     return best;
   }
+  const NON_WIDGET_CALLS = /^(Color|Colors|EdgeInsets|BorderRadius|TextStyle|BoxDecoration|BoxShadow|Border|IconData|Duration|DateTime|Future|List|Map|Set|Key|ValueKey|GlobalKey|FontWeight|MainAxisAlignment|CrossAxisAlignment|TextAlign|TextOverflow|Alignment|Axis|BoxFit|Offset|Size|Rect|Radius|LinearGradient|Paint|PaintStyle|Curve|Curves|MainAxisSize)$/;
   WM.extractWidgetExpr = extractWidgetExpr;
+
+  // Every top-level widget expression in a snippet of separate examples
+  // (e.g. three teaching snippets in one code block with no semicolons).
+  function extractWidgetExprs(src) {
+    const re = /\b([A-Z][A-Za-z0-9_.]*)\s*(?:<[^<>()]*>)?\s*\(/g;
+    const spans = [];
+    let m;
+    while ((m = re.exec(src))) {
+      const name = m[1];
+      if (NON_WIDGET_CALLS.test(name)) continue;
+      const start = m.index;
+      let i = m.index + m[0].length - 1;
+      let depth = 0; let inStr = null; let end = -1;
+      for (; i < src.length; i++) {
+        const c = src[i];
+        if (inStr) {
+          if (c === '\\') { i++; continue; }
+          if (c === inStr) inStr = null;
+          continue;
+        }
+        if (c === "'" || c === '"') { inStr = c; continue; }
+        if (c === '/' && src[i + 1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue; }
+        if (c === '(') depth++;
+        else if (c === ')') { depth--; if (depth === 0) { end = i + 1; break; } }
+      }
+      if (end < 0) continue;
+      spans.push({ start, end, name, text: src.slice(start, end) });
+    }
+    spans.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+    const top = [];
+    for (const sp of spans) {
+      if (top.some(t => sp.start >= t.start && sp.end <= t.end)) continue;
+      top.push(sp);
+    }
+    top.sort((a, b) => a.start - b.start);
+    return top;
+  }
+  WM.extractWidgetExprs = extractWidgetExprs;
+
+  // Text inside the first call to `callee(...)`, e.g. the widget passed to
+  // tester.pumpWidget(...) in a widget-test snippet.
+  function extractCallArg(src, callee) {
+    const re = new RegExp('\\b' + callee + '\\s*\\(', 'g');
+    const m = re.exec(src);
+    if (!m) return null;
+    let i = m.index + m[0].length - 1;
+    let depth = 0; let inStr = null; let start = i + 1; let end = -1;
+    for (; i < src.length; i++) {
+      const c = src[i];
+      if (inStr) {
+        if (c === '\\') { i++; continue; }
+        if (c === inStr) inStr = null;
+        continue;
+      }
+      if (c === "'" || c === '"') { inStr = c; continue; }
+      if (c === '/' && src[i + 1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue; }
+      if (c === '(') depth++;
+      else if (c === ')') { depth--; if (depth === 0) { end = i; break; } }
+    }
+    return end > start ? src.slice(start, end) : null;
+  }
+  WM.extractCallArg = extractCallArg;
 
   // ---------------------------------------------------------------------
   // Renderer class (evaluation lives here; HTML rendering in part 2)
@@ -138,6 +201,7 @@
       this.fieldSeq = 0;        // stable field index within one render pass
       this.building = false;    // true while a build() method is running
       this.source = '';
+      this.multiExpr = null;    // separate example widgets stacked in one preview
     }
     warn(msg) { if (!this.warnings.includes(msg)) this.warnings.push(msg); }
     error(msg) { if (!this.errors.includes(msg)) this.errors.push(msg); }
@@ -149,20 +213,47 @@
     run(code) {
       code = String(code || '');
       this.source = code;
+      this.multiExpr = null;
       let ast = null;
+      let parseErr = null;
       try { ast = this.parse(code); }
       catch (e0) {
+        parseErr = e0;
         // a bare expression or last statement without a trailing semicolon
         try { ast = this.parse(code.replace(/\s*$/, '') + ';'); }
-        catch (e1) { /* try the widget extractor below */ }
+        catch (e1) { parseErr = e1; /* try the widget extractor below */ }
       }
       if (!ast) {
-        const ex = extractWidgetExpr(code);
-        if (ex) {
-          try { const e = P.parseDartExpr(ex); ast = { type: 'Program', items: [{ type: 'ExprStmt', expr: e }] }; }
-          catch (e2) { /* ignore */ }
+        // Teaching blocks often hold several standalone widget examples with no
+        // semicolons between them. Parse each top-level widget so the preview
+        // can stack every example instead of showing only the longest one.
+        if (!/\b(class|mixin|enum|typedef|extends)\b/.test(code) && !/_{3,}/.test(code)) {
+          const parts = extractWidgetExprs(code);
+          if (parts.length > 1 && !parts.some(p => /^(MaterialApp|Scaffold|runApp)$/.test(p.name))) {
+            const nodes = [];
+            for (const p of parts) {
+              try { const node = P.parseDartExpr(p.text); if (node) nodes.push(node); } catch (e2) { /* skip this example */ }
+            }
+            if (nodes.length) {
+              ast = { type: 'Program', items: nodes.map(n => ({ type: 'ExprStmt', expr: n })) };
+              if (nodes.length > 1) this.multiExpr = nodes;
+            }
+          }
         }
-        if (!ast) return this.failure('This snippet could not be parsed as a complete widget: ' + (e && e.message ? e.message : e));
+        if (!ast) {
+          const ex = extractWidgetExpr(code);
+          if (ex) {
+            const attempts = [ex];
+            // `child: ...` / `body: ...` is deliberately unfinished teaching code.
+            // Keep the surrounding widget and show a placeholder where the dots are.
+            if (/\.\.\./.test(ex)) attempts.push(ex.replace(/\.\.\./g, "Placeholder(temple: 'Code omitted', text: 'The notes use ... here for code you write.')"));
+            for (const src of attempts) {
+              try { const e = P.parseDartExpr(src); ast = { type: 'Program', items: [{ type: 'ExprStmt', expr: e }] }; break; }
+              catch (e2) { /* try the next form */ }
+            }
+          }
+          if (!ast) return this.failure('This snippet could not be parsed as a complete widget: ' + (parseErr && parseErr.message ? parseErr.message : parseErr));
+        }
       }
       this.program = ast;
       for (const it of ast.items || []) {
@@ -212,6 +303,35 @@
           } catch (e) { this.warn(`build() of ${b.name} could not be fully evaluated: ${e.message}`); }
         }
       }
+      // 2a) widget tests: show the widget under test, not the test harness
+      if (!this.usable(value) && /\bpumpWidget\s*\(/.test(String(this.source || ''))) {
+        const inner = extractCallArg(String(this.source || ''), 'pumpWidget');
+        if (inner) {
+          try {
+            const node = P.parseDartExpr(inner.trim().replace(/^const\s+/, ''));
+            this.rootSpec = { kind: 'expr', node };
+            this.instanceCache = new Map();
+            const v = this.evalRootSpec();
+            if (this.usable(v)) value = v;
+          } catch (e) { /* keep trying other roots */ }
+        }
+      }
+      // 2b) several separate example widgets in one snippet: stack every usable one
+      if (!this.usable(value) && this.multiExpr && this.multiExpr.length > 1) {
+        const nodes = [];
+        for (const node of this.multiExpr) {
+          try {
+            this.passCounter = 0;
+            const v = this.ev(node, new Map(), {});
+            if (this.usable(v)) nodes.push(node);
+          } catch (e) { /* skip this example */ }
+        }
+        if (nodes.length) {
+          this.rootSpec = nodes.length > 1 ? { kind: 'multi', nodes } : { kind: 'expr', node: nodes[0] };
+          this.instanceCache = new Map();
+          try { value = this.evalRootSpec(); } catch (e) { value = null; }
+        }
+      }
       // 3) top-level widget expressions / variables
       if (!this.usable(value)) {
         const cands = [];
@@ -225,13 +345,23 @@
           }
         }
         cands.sort((a, b) => b.score - a.score);
+        const usableNodes = [];
         for (const c of cands) {
           this.rootSpec = { kind: 'expr', node: c.node };
           this.instanceCache = new Map();
           try {
             const v = this.evalRootSpec();
-            if (this.usable(v)) { value = v; break; }
+            if (this.usable(v)) usableNodes.push(c.node);
           } catch (e) { /* try next */ }
+        }
+        if (usableNodes.length) {
+          const nameOf = node => node && node.type === 'Call' ? this.calleeName(node.callee) : '';
+          const hasBigRoot = usableNodes.some(node => /^(MaterialApp|Scaffold|runApp)$/.test(nameOf(node)));
+          this.rootSpec = usableNodes.length > 1 && !hasBigRoot
+            ? { kind: 'multi', nodes: usableNodes }
+            : { kind: 'expr', node: usableNodes[0] };
+          this.instanceCache = new Map();
+          try { value = this.evalRootSpec(); } catch (e) { value = null; }
         }
       }
       // 4) raw extraction fallback
@@ -249,6 +379,50 @@
       return value;
     }
 
+    // Resolve the visible page of a MaterialApp: home, a positional child, or
+    // the route builder for initialRoute (default '/'). Many teaching snippets
+    // declare only `routes: { '/': (context) => ... }`, with no home.
+    appHomeWidget(v) {
+      if (!v || v.__w !== 'MaterialApp') return v;
+      const n = v.named || {}, p = v.pos || [];
+      if (n.home != null) return n.home;
+      if (p[0] != null) return p[0];
+      if (n.child != null) return n.child;
+      const routes = n.routes;
+      let routeName = n.initialRoute != null ? String(n.initialRoute).replace(/^['"]|['"]$/g, '') : '/';
+      if (routes && typeof routes === 'object') {
+        let fn = routes[routeName] || routes['/'];
+        if (!fn) for (const k of Object.keys(routes)) { fn = routes[k]; break; }
+        if (fn && (fn.__lambda || fn.__method)) {
+          try {
+            const w = this.unwrapPageRoute(this.invokeCallable(fn, { pos: [sym('context')], named: {} }, new Map(), {}));
+            if (w) return w;
+          } catch (e) { /* fall through to the next source */ }
+        } else if (fn && fn.__w) {
+          return this.unwrapPageRoute(fn);
+        }
+      }
+      const gen = n.onGenerateRoute;
+      if (gen && (gen.__lambda || gen.__method)) {
+        try {
+          const settings = { __w: 'RouteSettings', named: { name: routeName }, pos: [] };
+          const w = this.unwrapPageRoute(this.invokeCallable(gen, { pos: [settings], named: {} }, new Map(), {}));
+          if (w) return w;
+        } catch (e) { /* no route produced */ }
+      }
+      return null;
+    }
+    unwrapPageRoute(w) {
+      if (w && /^(MaterialPageRoute|CupertinoPageRoute|PageRouteBuilder)$/.test(w.__w || '')) {
+        const b = (w.named || {}).builder;
+        if (b && (b.__lambda || b.__method)) {
+          try { return this.invokeCallable(b, { pos: [sym('context')], named: {} }, new Map(), {}); }
+          catch (e) { return null; }
+        }
+      }
+      return w;
+    }
+
     // Re-evaluate the root widget expression (used for first render and every rebuild).
     evalRootSpec() {
       const spec = this.rootSpec;
@@ -258,15 +432,23 @@
         const args = this.evalArgs(spec.call.args, new Map(), {});
         let v = args.pos[0];
         if (v && v.__w === 'runApp') v = v.pos[0];
-        if (v && v.__w === 'MaterialApp') {
-          const mn = v.named || {}, mp = v.pos || [];
-          const home = mn.home != null ? mn.home : (mp[0] != null ? mp[0] : null);
-          if (home && home.__w) v = home;
-        }
+        if (v && v.__w === 'MaterialApp') v = this.appHomeWidget(v) || v;
         return v;
       }
       if (spec.kind === 'build') return this.evalBuild(spec.cls, spec.mem);
       if (spec.kind === 'expr') return this.ev(spec.node, new Map(), {});
+      if (spec.kind === 'multi') {
+        const kids = [];
+        for (const node of spec.nodes) {
+          try {
+            const v = this.ev(node, new Map(), {});
+            if (this.usable(v)) kids.push(v);
+          } catch (e) { /* skip this example */ }
+        }
+        if (!kids.length) return null;
+        if (kids.length === 1) return kids[0];
+        return { __w: 'Column', named: { children: kids } };
+      }
       return null;
     }
 
@@ -721,10 +903,22 @@
               else if (el.alt) arr.push(this.collectElem(el.alt, env, scope));
             } else if (el.kind === 'forin') {
               const it = this.ev(el.iterable, env, scope);
-              const list = Array.isArray(it) ? it : [];
-              for (const item of list) {
-                const ienv = new Map(env); ienv.set(el.name, item);
-                arr.push(this.collectElem(el.body, ienv, scope));
+              const list = Array.isArray(it) ? it : null;
+              if (list) {
+                for (const item of list) {
+                  const ienv = new Map(env); ienv.set(el.name, item);
+                  arr.push(this.collectElem(el.body, ienv, scope));
+                }
+              } else {
+                // Iterable lives in app state, not this snippet: show what the
+                // collection-for would build instead of silently rendering nothing.
+                const iterName = el.iterable && el.iterable.type === 'Ident' ? el.iterable.name : '…';
+                let label = `for (final ${el.name} in ${iterName})`;
+                if (el.body && el.body.kind === 'expr' && el.body.expr && el.body.expr.type === 'Call') {
+                  const cn = this.calleeName(el.body.expr.callee);
+                  if (cn) label += ` ${cn}(…)`;
+                }
+                arr.push({ __w: 'Placeholder', temple: 'Collection-for', text: `${label} — "${iterName}" is runtime data, so the generated children cannot be shown here.` });
               }
             } else if (el.kind === 'for') {
               const fenv = new Map(env);
@@ -1307,11 +1501,12 @@
         case 'showDialog': this.effects.push('showDialog → dialog opened'); return sym('Future');
         case 'Navigator.push': case 'Navigator.pushReplacement': case 'Navigator.pushAndRemoveUntil': {
           this.effects.push('Navigator.' + name.split('.')[1] + ' → ' + this.describeRoute(p[1], env, scope));
-          return sym('Future');
+          // keep the descriptor so a bare Navigator.*(...) statement still renders as a labelled note
+          return { __w: name, pos: p, named: n };
         }
         case 'Navigator.pop': case 'Navigator.maybePop': {
           this.effects.push('Navigator.pop → returned to the previous screen');
-          return null;
+          return { __w: name, pos: p, named: n };
         }
         case 'Navigator.pushNamed': case 'Navigator.pushReplacementNamed': case 'Navigator.popAndPushNamed': {
           const route = (this.toText(p[1]) || '/').replace(/^['"]|['"]$/g, '');

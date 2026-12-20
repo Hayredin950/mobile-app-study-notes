@@ -126,9 +126,16 @@
     // unwrap MaterialApp
     let appTitle = null;
     if (v && v.__w === 'MaterialApp') {
-      const n = v.named || {}, p = v.pos || [];
+      const n = v.named || {};
       appTitle = n.title || null;
-      v = n.home != null ? n.home : (p[0] != null ? p[0] : (n.child != null ? n.child : null));
+      const home = this.appHomeWidget(v);
+      if (home) v = home;
+      else {
+        const keys = n.routes && typeof n.routes === 'object' ? Object.keys(n.routes) : [];
+        v = { __w: 'Placeholder', temple: 'MaterialApp', text: keys.length
+          ? `Named routes: ${keys.join(', ')}. Preview a page widget to see that screen's layout.`
+          : 'No home, child or route builder found for this MaterialApp.' };
+      }
     }
     const rootIsScaffold = v && (v.__w === 'Scaffold' || (Array.isArray(v) && v.some(x => x && x.__w === 'Scaffold')));
     const rootIsAppBar = v && v.__w === 'AppBar';
@@ -177,8 +184,11 @@
     const kid = (k) => (k != null ? this.renderNode(k) : '');
 
     switch (name) {
-      case 'Placeholder':
-        return `<div class="wm-placeholder"><div class="ph-tag">${esc(w.temple || 'Not rendered in mock')}</div><div>${esc(w.text || '')}</div></div>`;
+      case 'Placeholder': {
+        const tag = w.temple || n.temple || 'Not rendered in mock';
+        const body = w.text || n.text || '';
+        return `<div class="wm-placeholder"><div class="ph-tag">${esc(tag)}</div><div>${esc(body)}</div></div>`;
+      }
 
       case 'Scaffold': {
         const appbar = n.appBar != null ? this.renderNode(n.appBar) : '';
@@ -250,8 +260,10 @@
       case 'Text': case 'Text.rich': {
         let data = p[0];
         let inner;
+        const rawText = name === 'Text.rich' || (data && data.__w === 'TextSpan') ? '' : this.toText(data);
         if (name === 'Text.rich' || (data && data.__w === 'TextSpan')) inner = this.renderSpan(data);
-        else inner = esc(this.toText(data));
+        else if (rawText === '') inner = '<span class="wm-text-empty">Text(\'\') — empty string at runtime</span>';
+        else inner = esc(rawText);
         const st = textStyleCss(n.style);
         const css = [];
         const ta = TEXT_ALIGN[symName(n.textAlign)];
@@ -320,6 +332,16 @@
         }
         if (n.transform != null) { /* skip transforms in mock */ }
         const child = n.child != null ? this.renderNode(n.child) : kids();
+        if (!child) {
+          // An empty Container still paints its decoration in Flutter; in the
+          // mock a childless div collapses to 0 height, so give it visible size.
+          const hasFixedH = hv != null && isFinite(hv) && hv > 0;
+          const hasFixedW = wv != null && isFinite(wv) && wv > 0;
+          if (!hasFixedH) css.push('min-height:64px');
+          if (!hasFixedW) css.push('width:100%');
+          const hasPaint = (deco && (deco.color != null || deco.border != null || deco.gradient != null || (deco.boxShadow != null))) || n.color != null;
+          if (!hasPaint) css.push('background:rgba(148,163,184,.14);box-shadow:inset 0 0 0 1px rgba(100,116,139,.4)');
+        }
         return `<div class="wm-container" style="${css.join(';')}">${child}</div>`;
       }
       case 'DecoratedBox': {
@@ -631,7 +653,13 @@
       case 'SnackBar': {
         return `<div class="wm-snackbar">${n.content != null ? this.renderNode(n.content) : esc(this.textOf(p[0]))}</div>`;
       }
-      case 'Theme': case 'MaterialApp': case 'Directionality': case 'MediaQuery': case 'DefaultTextStyle': {
+      case 'MaterialApp': {
+        const body = this.appHomeWidget(w);
+        if (body) return this.renderNode(body);
+        const routes = n.routes && typeof n.routes === 'object' ? Object.keys(n.routes) : [];
+        return `<div class="wm-placeholder"><div class="ph-tag">MaterialApp</div><div>${routes.length ? 'Named routes: ' + esc(routes.join(', ')) + '. Preview a page widget to see that screen\'s layout.' : 'No home, child or route builder found for this MaterialApp.'}</div></div>`;
+      }
+      case 'Theme': case 'Directionality': case 'MediaQuery': case 'DefaultTextStyle': {
         const c = n.child != null ? n.child : (n.home != null ? n.home : kids());
         return this.renderNode(c);
       }
@@ -646,10 +674,51 @@
         const c = n.child != null ? this.renderNode(n.child) : kids();
         return `<div class="wm-provider" data-widget="Provider">${c || '<div class="wm-placeholder"><div class="ph-tag">Provider</div><div>Provided values appear at runtime — open the Provider lab for a live widget tree.</div></div>'}</div>`;
       }
+      case 'OrientationBuilder': {
+        const fn = n.builder;
+        if (fn && fn.__lambda) {
+          try {
+            const v = this.callLambda(fn, [{ __sym: 'BuildContext' }, { __sym: 'Orientation.portrait' }]);
+            if (v) return this.renderNode(v);
+          } catch (e) { /* fall through */ }
+        }
+        return `<div class="wm-placeholder"><div class="ph-tag">OrientationBuilder</div><div>Builder could not be evaluated — portrait layout is shown when possible.</div></div>`;
+      }
+      case 'Navigator.pushNamed': case 'Navigator.pushReplacementNamed':
+      case 'Navigator.popAndPushNamed': case 'Navigator.push': case 'Navigator.pop': {
+        let target = '';
+        if (p[1] != null) {
+          if (typeof p[1] === 'string') target = p[1];
+          else if (p[1].__w) target = p[1].__w === 'MaterialPageRoute' ? 'new page' : p[1].__w;
+          else target = this.toText(p[1]);
+        }
+        const args = n.arguments != null ? ` · arguments: ${this.toText(n.arguments)}` : '';
+        return `<div class="wm-nav-card"><div class="ph-tag">Navigator</div><div>${esc(name.replace(/^Navigator\./, ''))}${target ? ' → ' + esc(target) : ''}${esc(args)}</div></div>`;
+      }
+      case 'PopupMenuButton': {
+        const fn = n.itemBuilder;
+        let items = [];
+        if (fn && fn.__lambda) {
+          try {
+            const v = this.callLambda(fn, [{ __sym: 'BuildContext' }]);
+            if (Array.isArray(v)) items = v;
+          } catch (e) { /* menu stays empty */ }
+        }
+        const rows = items.map((it, i) => {
+          const label = (it && (it.named || {}).child != null) ? this.renderNode(it.named.child)
+            : (it && (it.pos || [])[0] != null ? this.renderNode(it.pos[0]) : 'Item ' + (i + 1));
+          return `<div class="wm-popup-item">${label}</div>`;
+        }).join('');
+        return `<div class="wm-popup"><div class="wm-popup-btn" title="PopupMenuButton">⋮</div><div class="wm-popup-menu">${rows || '<div class="wm-popup-item">Menu items</div>'}</div><div class="wm-popup-note">menu shown open</div></div>`;
+      }
       case 'TextSpan': case 'WidgetSpan': return this.renderSpan(w);
 
       default: {
         // generic fallbacks: named.child → children → first positional widget → placeholder
+        if (/^[A-Z][A-Za-z0-9_]*$/.test(name) && /(Page|Screen|View|App|Home|Form|Card|Button|Switch|Tile|Dialog|Sheet|Panel|Drawer)$/i.test(name)) {
+          const note = `${name} is defined outside this snippet, so this shows its place in the navigation tree.`;
+          return `<div class="wm-page-stub"><div class="wm-page-stub-bar">${esc(name)}</div><div class="wm-page-stub-body">${esc(note)}</div></div>`;
+        }
         if (n.child != null && n.child.__w) {
           const more = describeArgs(w);
           return `<div class="wm-generic" data-widget="${esc(name)}" title="${esc(more)}">${this.renderNode(n.child)}</div>`;
