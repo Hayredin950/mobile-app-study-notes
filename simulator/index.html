@@ -15,17 +15,19 @@
 </head>
 <body class="hub-page">
 <a class="skip-link" href="#books">Skip to books</a>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="active" href="index.html">Hub</a>
       <a class="" href="index.html#books">Books</a>
       <a class="" href="demos.html">Simulations</a>
+      <a class="" href="labs.html">Labs</a>
       <a class="" href="library.html">Code library</a>
       <a class="" href="search.html">Search</a>
     </nav>
     <a class="top-search" href="search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <main>
@@ -44,6 +46,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="books/00.html">Start with the study plan</a>
           <a class="btn btn-ghost-light btn-lg" href="demos.html">✦ Explore 22 interactive simulations</a>
+          <a class="btn btn-ghost-light btn-lg" href="labs.html">🧩 10 course labs</a>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -70,6 +73,7 @@
       <div><strong>8</strong><span>books, fully online</span></div>
       <div><strong>417</strong><span>code examples catalogued</span></div>
       <div><strong>22</strong><span>guided simulations</span></div>
+      <div><strong>10</strong><span>class labs, interactive</span></div>
       <div><strong>3</strong><span>full mock exams</span></div>
       <div><strong>100%</strong><span>offline-friendly</span></div>
     </div>
@@ -263,6 +267,48 @@
 </a></div>
   </section>
 
+  <section class="section" id="labs">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">From the classroom</div>
+        <h2>Course labs — the class projects, interactive</h2>
+        <p>Common widgets, forms, gestures, navigation, the coffee app and the practice snippet: tap through the projects built in class, read the original Dart source, and download a clean runnable zip for each.</p>
+      </div>
+      <a class="btn" href="labs.html">See all 10 class labs →</a>
+    </div>
+    <div class="demo-grid">
+<a class="demo-card" href="labs.html#lab-taskmate" style="--accent:#0e7c86">
+  <div class="dc-icon">✅</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Course lab · SemI2026/commonw (lib/src/demo.dart)</div>
+    <h3>TaskMate — add, complete, filter, undo</h3>
+    <p>A single-file to-do app that demonstrates almost every common widget at once: stateful tasks, checkboxes, Dismissible swipe-to-delete with SnackBar UNDO, filter chips, a modal bottom sheet, NavigationBar, stats with LinearProgressIndicator, and dark mode via ThemeMode.</p>
+    <div class="dc-tags"><span>StatefulWidget</span><span>Dismissible</span><span>showModalBottomSheet</span></div>
+  </div>
+  <span class="dc-go">Open lab →</span>
+</a>
+<a class="demo-card" href="labs.html#lab-formw" style="--accent:#2f6db3">
+  <div class="dc-icon">📝</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Course lab · SemI2026/formw</div>
+    <h3>Form Widgets — validated order form</h3>
+    <p>The completed Form Demo: Item, Quantity and Email TextFormFields in a Form with per-field validators, AutovalidateMode.onUserInteraction, save() into an Order, and a SnackBar summarising the order.</p>
+    <div class="dc-tags"><span>Form</span><span>TextFormField</span><span>GlobalKey&lt;FormState&gt;</span></div>
+  </div>
+  <span class="dc-go">Open lab →</span>
+</a>
+<a class="demo-card" href="labs.html#lab-coffee" style="--accent:#6d4c41">
+  <div class="dc-icon">☕</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Course lab · coffee</div>
+    <h3>Coffee — preferences with custom widgets</h3>
+    <p>The Coffee Preferences app: a brown Material 3 theme, a reusable StyleBodyText widget, a StyledButton wrapper around FilledButton, and a StatefulWidget Coffeeprefs that cycles strength (1–5) and sugar (0–5) while drawing beans and sugar cubes.</p>
+    <div class="dc-tags"><span>StatefulWidget</span><span>FilledButton.styleFrom</span><span>custom widgets</span></div>
+  </div>
+  <span class="dc-go">Open lab →</span>
+</a></div>
+  </section>
+
   <section class="section" id="exam">
     <div class="exam-band">
       <div class="eb-copy">
@@ -303,6 +349,7 @@
     <a href="index.html">Hub</a>
     <a href="index.html#books">All books</a>
     <a href="demos.html">Simulations</a>
+    <a href="labs.html">Course labs</a>
     <a href="library.html">Code library</a>
     <a href="search.html">Search</a>
   </div>

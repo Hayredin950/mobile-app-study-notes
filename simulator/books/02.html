@@ -16,17 +16,19 @@
 <body class="book-page" data-book="02">
 <a class="skip-link" href="#book-body">Skip to content</a>
 <div class="read-progress"><span id="readBar"></span></div>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="" href="../index.html">Hub</a>
       <a class="active" href="../index.html#books">Books</a>
       <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
       <a class="" href="../library.html">Code library</a>
       <a class="" href="../search.html">Search</a>
     </nav>
     <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <div class="mobile-bar">
@@ -139,7 +141,7 @@ generated for you, and a <code>test/</code> folder. This chapter sets
 that folder up and explains every piece of it.</p>
 <h2 id="what-the-exam-asks-from-this-chapter">1. What the exam asks from
 this chapter</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -177,10 +179,10 @@ dependency rule</td>
 <td>§8</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="setting-up-a-project">2. Setting up a project</h2>
 <h3 id="the-three-tools-you-need">2.1 The three tools you need</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -211,7 +213,7 @@ separately</td>
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>You also need either a <strong>device/emulator</strong> (Android
 Studio’s Device Manager, Xcode’s simulator) or a target that runs on
 your computer, such as <strong>Chrome</strong> or
@@ -272,7 +274,7 @@ name.</p>
   <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b02-0044"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b02-0044" title="Project structure explorer">✨ Project structure explorer</a></div>
   
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -322,7 +324,7 @@ name.</p>
 <td>Never</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="why">
 <p>Why are there six platform folders if you only wrote Dart? Because
 the Flutter engine must be <em>embedded</em> into each platform; each
@@ -477,7 +479,7 @@ World, line by line</h2>
   
 </div>
 <h3 id="what-each-widget-is-for">4.1 What each widget is for</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -534,7 +536,7 @@ localisations</td>
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="note">
 <p><code>home:</code> is the widget shown first. Instead of
 <code>home:</code> you can use <code>routes:</code> or
@@ -624,7 +626,7 @@ stays, the form keeps what you typed.</li>
 the loop <em>change → save → look</em> feels instant.</p>
 <h3 id="hot-reload-vs-hot-restart-vs-full-restart">6.2 Hot Reload vs Hot
 Restart vs Full Restart</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -684,7 +686,7 @@ globals</td>
 <td>pubspec changes, native code, new plugins/assets</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="def">
 <p><strong>Hot reload</strong> injects updated Dart code into the
 running VM and re-runs <code>build()</code> for you while preserving the
@@ -711,7 +713,7 @@ function is used on the next tap);</li>
 </ul>
 <h3 id="changes-hot-reload-does-not-apply-need-restart">6.4 Changes Hot
 Reload does <strong>not</strong> apply (need restart)</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -775,7 +777,7 @@ enums</td>
 <td>Hot <strong>restart</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="trap">
 <p>You edit <code>initState</code> to change a
 <code>TextEditingController</code>’s initial text, press save, and
@@ -826,7 +828,7 @@ tree in the exam, but you may be asked to explain <em>why</em>
 <code>lib/src</code> exists or <em>what</em> feature-first means.</p>
 <h3 id="feature-first-vs-layer-first">7.1 Feature-first vs
 layer-first</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -868,7 +870,7 @@ layer-first</h3>
 <td>one team owns a feature</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Feature-first wins for real apps.</strong> Inside each
 feature you keep its own layers:</p>
 
@@ -950,7 +952,7 @@ and tooling (from the deck)</h3>
 <strong>state-management library</strong> — the deck highlights
 <strong>Riverpod</strong> (Book 5 covers the simpler
 <code>Provider</code> you will actually write in the exam):</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -982,7 +984,7 @@ extra flags</td>
 <td>static analysis warns you about provider misuse</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The deck’s automation rule: if you generate code (for example with
 <code>build_runner</code>), <strong>let a tool regenerate it</strong>
 instead of editing generated files — set up
@@ -991,7 +993,7 @@ instead of editing generated files — set up
 edit platform code” and “don’t hand-edit generated files” are the same
 principle: generated code is an output, not a source.</p>
 <h2 id="vs-code-superpowers">8. VS Code superpowers</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -1040,7 +1042,7 @@ submission</td>
 <td>runs your Part E tests</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="exam">
 <p>A practical exam could ask: <em>“Name two things you can do with the
 command palette in VS Code while developing Flutter.”</em> — hot reload
@@ -1050,7 +1052,7 @@ errors statically, before build time.</p>
 </div>
 <h2 id="errors-and-traps-from-this-chapter">9. Errors and traps from
 this chapter</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1120,7 +1122,7 @@ restart</td>
 <td>lowercase <code>snake_case</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="recap">10. Recap</h2>
 <div class="recap">
 <ul>

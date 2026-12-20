@@ -16,17 +16,19 @@
 <body class="book-page" data-book="05">
 <a class="skip-link" href="#book-body">Skip to content</a>
 <div class="read-progress"><span id="readBar"></span></div>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="" href="../index.html">Hub</a>
       <a class="active" href="../index.html#books">Books</a>
       <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
       <a class="" href="../library.html">Code library</a>
       <a class="" href="../search.html">Search</a>
     </nav>
     <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <div class="mobile-bar">
@@ -230,7 +232,7 @@ error-spotting for Part C, blanks for Part D, and write-two-tests for
 Part E.</p>
 <h2 id="what-the-exam-asks-from-this-book">1. What the exam asks from
 this book</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Paper item</th>
@@ -290,7 +292,7 @@ this book</h2>
 <td>§7</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="state-ephemeral-vs-app-state">2. State: ephemeral vs app
 state</h2>
 <h3 id="the-two-kinds">2.1 The two kinds</h3>
@@ -307,7 +309,7 @@ outside the widget tree (in a <code>ChangeNotifier</code> exposed by
 Provider, or Riverpod/Bloc) so that every screen reads the same source
 of truth.</p>
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -362,7 +364,7 @@ settings/theme, data from the server</td>
 <td>unit test the notifier + widget test the UI</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="keyidea">
 <p><strong>The decision rule:</strong> does any widget <em>outside</em>
 the one that changes it need the value, or must the value survive
@@ -543,7 +545,7 @@ handlers such as <code>onPressed</code> or <code>initState</code>.</p>
 built on <code>InheritedWidget</code>. You will write it in the exam;
 you may be asked why it is preferred.</p>
 <h3 id="what-provider-gives-you">3.1 What Provider gives you</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -575,7 +577,7 @@ test</td>
 <code>MaterialApp</code>/<code>Navigator</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="setup-four-lines">3.2 Setup — four lines</h3>
 
 <div class="code-card kind-flutter" id="b05-0180" data-block="b05-0180" data-kind="flutter" data-demo="provider-lab">
@@ -688,7 +690,7 @@ Selector<span class="t-op">&lt;</span>Cart, <span class="t-kt">int</span><span c
 </div>
 <h3 id="watch-vs-read-the-rules">3.4 <code>watch</code> vs
 <code>read</code> — the rules</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -731,7 +733,7 @@ method”</td>
 <td>none, but using it to display causes stale UI</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-flutter" id="b05-0265" data-block="b05-0265" data-kind="flutter" data-demo="provider-lab">
   <div class="cc-head">
@@ -891,7 +893,7 @@ mutate without notifying). Return
 </ul>
 <h3 id="provider-errors-and-why-they-happen">3.7 Provider errors — and
 why they happen</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -955,7 +957,7 @@ only on a pushed route</td>
 <td>move the provider above <code>MaterialApp</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="trap">
 <p>Wrapping the wrong thing is the most common student error:</p>
 
@@ -1180,7 +1182,7 @@ Text(<span class="t-st">&#x27;</span><span class="t-st">Hello, </span><span clas
 with <code>MaterialPageRoute</code> — the simplest and type-safe way:
 <code>MaterialPageRoute(builder: (_) =&gt; AboutPage(title: 'About'))</code>.</p>
 <h3 id="route-errors-part-c">4.6 Route errors (Part C)</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1232,7 +1234,7 @@ quickly</td>
 <code>setState</code>/<code>context</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="exam">
 <p>A typical Part C: the <code>routes</code> map has
 <code>'/about': (context) =&gt; const AboutPage()</code> and the button
@@ -1406,7 +1408,7 @@ elements (with their state: text typed, scroll position, animations,
 focus) stay at the same positions → state appears attached to the wrong
 item.</p>
 <h3 id="the-key-types">5.2 The key types</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1450,7 +1452,7 @@ widget between parents</td>
 <td>debugging</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="the-classic-part-c-missing-key-in-a-reorderable-list">5.3 The
 classic Part C: missing key in a reorderable list</h3>
 
@@ -1559,7 +1561,7 @@ used to reach another widget’s <code>State</code> from outside, as with
 </div>
 <h2 id="forms-and-validation">6. Forms and validation</h2>
 <h3 id="the-pieces">6.1 The pieces</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -1605,7 +1607,7 @@ if valid, an error message if not</td>
 <td>when validation runs automatically</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="a-complete-working-form">6.2 A complete, working form</h3>
 
 <div class="code-card kind-flutter" id="b05-0742" data-block="b05-0742" data-kind="flutter" data-demo="forms-lab">
@@ -1782,7 +1784,7 @@ empty for <code>isEmpty</code> unless you trim.</li>
 </div>
 <h3 id="validation-triggers-controllers-and-reset">6.4 Validation
 triggers, controllers and reset</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -1814,7 +1816,7 @@ type</td>
 <td>validates when the field loses focus</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-flutter" id="b05-0889" data-block="b05-0889" data-kind="flutter" data-demo="forms-lab">
   <div class="cc-head">
@@ -1901,7 +1903,7 @@ version checks <code>_valueAsInt == null || _valueAsInt == 0</code>.</p>
 <h2 id="testing-part-e-and-real-life">7. Testing — Part E and real
 life</h2>
 <h3 id="the-three-levels">7.1 The three levels</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -1936,7 +1938,7 @@ life</h2>
 <td>slow</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Part E asks for <strong>two test cases for a given function</strong>
 — “unit or widget test with <code>expect</code>”. For a pure function
 (like <code>add</code>, <code>validateEmail</code>,
@@ -1995,7 +1997,7 @@ live in <code>test/</code>.</li>
 <code>flutter test test/cart_test.dart</code> (one file).</li>
 </ul>
 <h3 id="matchers-you-should-know">7.3 Matchers you should know</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -2060,7 +2062,7 @@ live in <code>test/</code>.</li>
 <td>custom condition</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>For functions that throw, the expectation takes a
 <strong>closure</strong>:</p>
 
@@ -2114,7 +2116,7 @@ live in <code>test/</code>.</li>
   
 </div>
 <p><strong>Finders</strong> — how to locate a widget:</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -2156,7 +2158,7 @@ string</td>
 <td>custom condition</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Common matchers:</strong> <code>findsOneWidget</code>,
 <code>findsNothing</code>, <code>findsWidgets</code> (≥ 1),
 <code>findsNWidgets(n)</code>, <code>findsAtLeastNWidgets(n)</code>.</p>
@@ -2179,7 +2181,7 @@ string</td>
   
 </div>
 <p><strong>Pumping — the part that confuses beginners:</strong></p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -2211,7 +2213,7 @@ finished, <code>setState</code> from futures done)</td>
 time</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="trap">
 <p><code>testWidgets</code> runs inside a <strong>fake async
 zone</strong>: <code>Future.delayed(Duration(seconds: 1))</code> in your
@@ -2356,7 +2358,7 @@ yourself and pass a <code>ChangeNotifierProvider.value</code> or a
 </div>
 <h3 id="why-tests-fail-the-usual-suspects">7.5 Why tests fail — the
 usual suspects</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -2420,7 +2422,7 @@ test</td>
 <td>read the first assertion; it is the real bug, not the test</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="what-makes-a-good-test-answer-part-e">7.6 What makes a good test
 answer (Part E)</h3>
 <p>Write two tests that cover <strong>two different
@@ -2543,7 +2545,7 @@ tree).</li>
 case.</li>
 </ol>
 <h3 id="tools">8.3 Tools</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -2591,10 +2593,10 @@ constraints and size</td>
 <td>errors + prints from the device</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="the-runtime-exception-table">8.4 The runtime exception
 table</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -2681,7 +2683,7 @@ removed feature</td>
 <td>unique <code>heroTag</code> or <code>null</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="it-doesnt-update-the-state-debugging-tree">8.5 “It doesn’t
 update” — the state debugging tree</h3>
 
@@ -2944,7 +2946,7 @@ invalid strings — <code>DateTime.tryParse</code> returns
   <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b05-1395"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b05-1395" title="FutureBuilder: waiting → data → error">✨ FutureBuilder: waiting → data → error</a></div>
   
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -2975,7 +2977,7 @@ invalid strings — <code>DateTime.tryParse</code> returns
 <td>connection-level error</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="trap">
 <p>Calling an API <em>inside <code>build()</code></em> to create the
 future passed to <code>FutureBuilder</code>
@@ -2986,7 +2988,7 @@ and pass the stored future. This is a very common Part B/C question.</p>
 </div>
 <h3 id="local-persistence-chapter-7-the-10-second-version">9.5 Local
 persistence (Chapter 7) — the 10-second version</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -3020,7 +3022,7 @@ persistence (Chapter 7) — the 10-second version</h3>
 <td>SQL</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-fragment" id="b05-1457" data-block="b05-1457" data-kind="fragment" data-demo="">
   <div class="cc-head">

@@ -16,17 +16,19 @@
 <body class="book-page" data-book="01">
 <a class="skip-link" href="#book-body">Skip to content</a>
 <div class="read-progress"><span id="readBar"></span></div>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="" href="../index.html">Hub</a>
       <a class="active" href="../index.html#books">Books</a>
       <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
       <a class="" href="../library.html">Code library</a>
       <a class="" href="../search.html">Search</a>
     </nav>
     <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <div class="mobile-bar">
@@ -171,7 +173,7 @@ chapter explains every phrase in it, so that you can rebuild the
 definition yourself instead of memorising it.</p>
 <h2 id="what-the-exam-asks-from-this-chapter">1. What the exam asks from
 this chapter</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -214,7 +216,7 @@ from <code>StatefulWidget</code></td>
 <td>§7, §9</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="the-problem-flutter-was-invented-to-solve">2. The problem
 Flutter was invented to solve</h2>
 <p>Before Flutter, if you wanted an app on iPhone <strong>and</strong>
@@ -248,7 +250,7 @@ inconsistent.</li>
 toolkit</h3>
 <p>One codebase, compiled for each platform. This is the family Flutter
 belongs to. There are two sub-styles:</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -280,7 +282,7 @@ Skia/Impeller</td>
 automatically inherit platform look</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="keyidea">
 <p>Flutter’s radical decision is that it <strong>ignores the platform’s
 widgets completely</strong>. A Flutter button is not a
@@ -306,7 +308,7 @@ everywhere.</p>
 <strong>C</strong>onsistent everywhere.</p>
 </div>
 <h2 id="what-flutter-is-precisely">3. What Flutter is, precisely</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -353,7 +355,7 @@ everywhere.</p>
 <td>Google, Alibaba, BMW, eBay, and many startups</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The two halves of the name matter:</p>
 <ul>
 <li><strong>Flutter (the framework)</strong> — the Dart libraries you
@@ -476,7 +478,7 @@ Scaffold(
 Even the <code>Text</code> is a widget. Each one does exactly one
 job.</p>
 <h3 id="declarative-not-imperative">5.2 Declarative, not imperative</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -501,7 +503,7 @@ job.</p>
 <td>UI is always a function of state</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>In Flutter you never write <code>label.setText('5')</code>. You write
 <code>Text('$count')</code> inside <code>build()</code>, and when
 <code>count</code> changes you call <code>setState</code>, which
@@ -540,7 +542,7 @@ of one?</h3>
 layout and painting themselves, every rebuild would destroy and recreate
 everything — slow, and all state would be lost. So Flutter splits the
 job:</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -576,7 +578,7 @@ recreate</td>
 <td>measure, place, paint, hit-test</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A rebuild creates new <strong>widgets</strong> (cheap), but Flutter
 <strong>reuses the elements and render objects</strong> whenever the new
 widget has the same type and key. That is the whole performance
@@ -752,7 +754,7 @@ lies.</p>
 </div>
 <p>Now Flutter matches element-to-widget by key, moves the elements, and
 the state follows the right item.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -783,7 +785,7 @@ smell)</td>
 (<code>FormState</code>, <code>ScaffoldState</code>)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="trap">
 <p>A <code>GlobalKey</code> must be <strong>unique in the entire
 tree</strong>. Creating one inside <code>build()</code>
@@ -918,7 +920,7 @@ just <code>build</code>).<br> <strong>Unmount order:</strong>
 <code>build</code> runs many times.</p>
 </div>
 <h3 id="what-each-callback-is-for">8.4 What each callback is for</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -987,7 +989,7 @@ if a field changed</td>
 <td>rely on it in production</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="why-initstate-cannot-use-context-for-inherited-widgets">8.5 Why
 <code>initState</code> cannot use <code>context</code> for inherited
 widgets</h3>
@@ -1224,7 +1226,7 @@ initial + 10 taps).</p>
 </div>
 <h2 id="errors-and-traps-from-this-chapter">10. Errors and traps from
 this chapter</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1282,7 +1284,7 @@ calls <code>setState</code> on every notification</td>
 <td>move to <code>didChangeDependencies</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="recap">11. Recap</h2>
 <div class="recap">
 <ul>

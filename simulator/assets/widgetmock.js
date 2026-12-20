@@ -125,6 +125,19 @@
       this.classes = {};
       this.program = null;
       this.textStyle = {};
+      // --- interactivity state ---
+      this.interactions = [];   // callbacks registered while rendering (onPressed, onTap, onChanged…)
+      this.inputs = {};         // field index → onChanged callback
+      this.instanceCache = new Map(); // State objects kept alive across rebuilds
+      this.passCounter = 0;     // stable instantiation order within one build pass
+      this.rootSpec = null;     // how to re-evaluate the root widget on rebuild
+      this.prints = [];         // print() output produced by callbacks
+      this.effects = [];        // SnackBar / Navigator side effects produced by callbacks
+      this.fieldValues = {};    // text typed into fields (kept across rebuilds)
+      this.fieldErrors = {};    // validator messages shown under fields
+      this.fieldSeq = 0;        // stable field index within one render pass
+      this.building = false;    // true while a build() method is running
+      this.source = '';
     }
     warn(msg) { if (!this.warnings.includes(msg)) this.warnings.push(msg); }
     error(msg) { if (!this.errors.includes(msg)) this.errors.push(msg); }
@@ -135,6 +148,7 @@
 
     run(code) {
       code = String(code || '');
+      this.source = code;
       let ast = null;
       try { ast = this.parse(code); }
       catch (e0) {
@@ -154,15 +168,30 @@
       for (const it of ast.items || []) {
         if (it.kind === 'class' || it.kind === 'mixin' || it.kind === 'mixinclass') this.classes[it.name] = it;
       }
+      const value = this.resolveRoot();
+      if (!this.usable(value)) {
+        return this.failure('No complete top-level widget found in this snippet. It may be a single property or a partial fragment — read the note below the preview.');
+      }
+      this.interactions = []; this.inputs = {}; this.fieldSeq = 0;
+      const html = this.renderRoot(value);
+      return { ok: true, html, warnings: this.warnings, errors: this.errors, value, interactive: this.isInteractive() };
+    }
+    isInteractive() {
+      return this.interactions.length > 0 || Object.keys(this.inputs).some(k => this.inputs[k] && this.inputs[k].fn);
+    }
+
+    // Find the root widget and remember how to rebuild it (for interactive callbacks).
+    resolveRoot() {
+      const ast = this.program;
+      this.prints = []; this.effects = []; this.stateChanged = false;
       let value = null;
       // 1) runApp(...) anywhere in the program
       const runAppCall = this.findRunApp(ast);
       if (runAppCall) {
-        try {
-          const args = this.evalArgs(runAppCall.args, new Map(), {});
-          value = args.pos[0];
-          if (value && value.__w === 'runApp') value = value.pos[0];
-        } catch (e) { this.warn('runApp() could not be evaluated: ' + e.message); }
+        this.rootSpec = { kind: 'runApp', call: runAppCall };
+        this.instanceCache = new Map();
+        try { value = this.evalRootSpec(); }
+        catch (e) { value = null; this.warn('runApp() could not be evaluated: ' + e.message); }
       }
       // 2) build() methods of widget classes
       if (!this.usable(value)) {
@@ -175,8 +204,10 @@
         }
         builds.sort((a, b) => b.score - a.score);
         for (const b of builds) {
+          this.rootSpec = { kind: 'build', cls: b.cls, mem: b.mem };
+          this.instanceCache = new Map();
           try {
-            const v = this.evalBuild(b.cls, b.mem);
+            const v = this.evalRootSpec();
             if (this.usable(v)) { value = v; break; }
           } catch (e) { this.warn(`build() of ${b.name} could not be fully evaluated: ${e.message}`); }
         }
@@ -195,28 +226,299 @@
         }
         cands.sort((a, b) => b.score - a.score);
         for (const c of cands) {
+          this.rootSpec = { kind: 'expr', node: c.node };
+          this.instanceCache = new Map();
           try {
-            const v = this.ev(c.node, new Map(), {});
+            const v = this.evalRootSpec();
             if (this.usable(v)) { value = v; break; }
           } catch (e) { /* try next */ }
         }
       }
       // 4) raw extraction fallback
       if (!this.usable(value)) {
-        const ex = extractWidgetExpr(code);
+        const ex = extractWidgetExpr(String(this.source || ''));
         if (ex) {
           try {
             const e = P.parseDartExpr(ex);
-            const v = this.ev(e, new Map(), {});
+            this.rootSpec = { kind: 'expr', node: e };
+            const v = this.evalRootSpec();
             if (this.usable(v)) value = v;
           } catch (e) { /* ignore */ }
         }
       }
-      if (!this.usable(value)) {
-        return this.failure('No complete top-level widget found in this snippet. It may be a single property or a partial fragment — read the note below the preview.');
+      return value;
+    }
+
+    // Re-evaluate the root widget expression (used for first render and every rebuild).
+    evalRootSpec() {
+      const spec = this.rootSpec;
+      this.passCounter = 0;
+      if (!spec) return null;
+      if (spec.kind === 'runApp') {
+        const args = this.evalArgs(spec.call.args, new Map(), {});
+        let v = args.pos[0];
+        if (v && v.__w === 'runApp') v = v.pos[0];
+        if (v && v.__w === 'MaterialApp') {
+          const mn = v.named || {}, mp = v.pos || [];
+          const home = mn.home != null ? mn.home : (mp[0] != null ? mp[0] : null);
+          if (home && home.__w) v = home;
+        }
+        return v;
       }
-      const html = this.renderRoot(value);
-      return { ok: true, html, warnings: this.warnings, errors: this.errors, value };
+      if (spec.kind === 'build') return this.evalBuild(spec.cls, spec.mem);
+      if (spec.kind === 'expr') return this.ev(spec.node, new Map(), {});
+      return null;
+    }
+
+    // --- variable helpers: state fields live in scope.thisProps and survive closures ---
+    lookupVar(name, env, scope) {
+      if (env && env.has(name)) return env.get(name);
+      if (scope && scope.thisProps && scope.thisProps.has(name)) return scope.thisProps.get(name);
+      return undefined;
+    }
+    assignVar(name, val, env, scope) {
+      if (scope && scope.thisProps && scope.thisProps.has(name)) scope.thisProps.set(name, val);
+      if (env) env.set(name, val);
+      return val;
+    }
+    newLocalEnv(fnEnv, scope) {
+      const env = new Map();
+      if (fnEnv) for (const [k, v] of fnEnv) {
+        if (scope && scope.thisProps && scope.thisProps.has(k)) continue; // read live state instead of a stale copy
+        env.set(k, v);
+      }
+      return env;
+    }
+
+    // --- callbacks: lambdas and state methods ---
+    invokeCallable(fn, args, env, scope) {
+      if (!fn) return null;
+      const pos = (args && args.pos) || [], named = (args && args.named) || {};
+      if (fn.__lambda) return this.callLambda(fn, pos, named);
+      if (fn.__method) return this.invokeMethod(fn.__method, pos, named, fn.scope || scope || {});
+      return null;
+    }
+    bindParams(params, pos, named, env, scope) {
+      let i = 0;
+      for (const p of params || []) {
+        let val;
+        if (p.mode === 'named') {
+          val = named && Object.prototype.hasOwnProperty.call(named, p.name) ? named[p.name] : (p.default ? this.ev(p.default, env, scope) : sym(p.name));
+        } else {
+          val = i < pos.length ? pos[i++] : (p.default ? this.ev(p.default, env, scope) : null);
+        }
+        env.set(p.name, val);
+      }
+    }
+    invokeMethod(fn, pos, named, scope) {
+      const env = new Map();
+      scope = scope || {};
+      this.bindParams(fn.params || [], pos || [], named || {}, env, scope);
+      const body = fn.body;
+      if (!body) return null;
+      const wasBuilding = this.building;
+      if (fn.name === 'build') this.building = true;
+      try {
+        if (body.type === 'Block') {
+          const r = this.execBlock(body.stmts || [], env, scope);
+          return r && r.__ret ? r.value : null;
+        }
+        return this.ev(body, env, scope);
+      } finally {
+        this.building = wasBuilding;
+      }
+    }
+    callLambda(fn, argVals, namedArgs) {
+      const node = fn.__lambda;
+      const scope = fn.scope || {};
+      const env = this.newLocalEnv(fn.env, scope);
+      this.bindParams(node.params || [], argVals || [], namedArgs || {}, env, scope);
+      const body = node.body;
+      if (!body) return null;
+      if (body.type === 'Block') {
+        const r = this.execBlock(body.stmts || [], env, scope);
+        return r && r.__ret ? r.value : null;
+      }
+      return this.ev(body, env, scope);
+    }
+
+    // --- tiny statement interpreter (if / for / while / return / assignments) ---
+    execBlock(stmts, env, scope) {
+      for (const st of stmts || []) {
+        const r = this.execStmt(st, env, scope);
+        if (r && (r.__ret || r.__break || r.__continue)) return r;
+      }
+      return undefined;
+    }
+    execStmt(st, env, scope) {
+      if (!st) return undefined;
+      switch (st.type) {
+        case 'VarDecl':
+          for (const d of st.decls) {
+            let v = null;
+            if (d.init) { try { v = this.ev(d.init, env, scope); } catch (e) { v = sym(d.name); } }
+            env.set(d.name, v);
+          }
+          return undefined;
+        case 'ExprStmt': this.ev(st.expr, env, scope); return undefined;
+        case 'Return': return { __ret: true, value: st.expr ? this.ev(st.expr, env, scope) : null };
+        case 'Block': return this.execBlock(st.stmts || [], env, scope);
+        case 'If': {
+          const c = this.ev(st.cond, env, scope);
+          if (c === true) return this.execStmt(st.then, env, scope);
+          if (st.alt) return this.execStmt(st.alt, env, scope);
+          return undefined;
+        }
+        case 'For': {
+          if (st.init) this.execStmt(st.init, env, scope);
+          let guard = 0;
+          while (guard++ < 500) {
+            if (st.cond && this.ev(st.cond, env, scope) !== true) break;
+            const r = this.execStmt(st.body, env, scope);
+            if (r && r.__ret) return r;
+            if (r && r.__break) break;
+            for (const u of st.updates || []) this.ev(u, env, scope);
+          }
+          return undefined;
+        }
+        case 'ForIn': {
+          const it = this.ev(st.iterable, env, scope);
+          const list = Array.isArray(it) ? it : [];
+          for (const item of list) {
+            env.set(st.name, item);
+            const r = this.execStmt(st.body, env, scope);
+            if (r && r.__ret) return r;
+            if (r && r.__break) break;
+          }
+          return undefined;
+        }
+        case 'While': case 'DoWhile': {
+          let guard = 0;
+          const checkFirst = st.type === 'While';
+          do {
+            if (checkFirst && this.ev(st.cond, env, scope) !== true) break;
+            const r = this.execStmt(st.body, env, scope);
+            if (r && r.__ret) return r;
+            if (r && r.__break) break;
+            if (!checkFirst && this.ev(st.cond, env, scope) !== true) break;
+          } while (guard++ < 500);
+          return undefined;
+        }
+        case 'Switch': {
+          const disc = this.ev(st.disc, env, scope);
+          let matched = false;
+          for (const c of st.cases || []) {
+            if (!matched && !c.isDefault) {
+              let cv = null;
+              try { cv = this.ev(c.pat, env, scope); } catch (e) { cv = null; }
+              if (this.same(disc, cv)) matched = true;
+            }
+            if (!matched && c.isDefault) matched = true;
+            if (matched) {
+              const r = this.execBlock(c.stmts || [], env, scope);
+              if (r && (r.__ret || r.__break)) return r.__ret ? r : undefined;
+            }
+          }
+          return undefined;
+        }
+        case 'Try': {
+          const r = this.execBlock(st.block && st.block.stmts || [], env, scope);
+          if (r && r.__ret) return r;
+          if (st.fin) { const f = this.execBlock(st.fin.stmts || [], env, scope); if (f && f.__ret) return f; }
+          return undefined;
+        }
+        case 'Throw': {
+          let msg = 'error';
+          try { msg = this.toText(this.ev(st.expr, env, scope)); } catch (e) { /* ignore */ }
+          this.effects.push('Exception: ' + msg);
+          return { __ret: true, value: null };
+        }
+        case 'Break': return { __break: true };
+        case 'Continue': return { __continue: true };
+        case 'Seq': for (const e of st.exprs || []) this.ev(e, env, scope); return undefined;
+        default: return undefined;
+      }
+    }
+
+    // --- interaction registry ---
+    isNoopCallable(fn) {
+      if (!fn) return true;
+      const body = fn.__method ? fn.__method.body : (fn.__lambda ? fn.__lambda.body : null);
+      if (!body) return true;
+      if (body.type === 'Block') return !(body.stmts || []).length;
+      if (body.type === 'Null') return true;
+      return false;
+    }
+    addInteraction(fn, args, label) {
+      if (!fn || !(fn.__lambda || fn.__method) || this.isNoopCallable(fn)) return -1;
+      this.interactions.push({ fn, args: args || [], label: label || '' });
+      return this.interactions.length - 1;
+    }
+    addInput(idx, fn, meta) {
+      this.inputs[idx] = Object.assign({ fn: fn || null }, meta || {});
+      return idx;
+    }
+    invokeInteraction(idx) {
+      const it = this.interactions[idx];
+      if (!it) return null;
+      this.prints = []; this.effects = [];
+      try { this.invokeCallable(it.fn, { pos: it.args || [], named: {} }, new Map(), {}); }
+      catch (e) { this.effects.push('Callback error: ' + (e && e.message || e)); }
+      return this.rebuild();
+    }
+    invokeField(idx, value) {
+      this.fieldValues[idx] = value;
+      const inp = this.inputs[idx];
+      if (!inp || !inp.fn) return null; // plain field: value kept for the next rebuild
+      this.prints = []; this.effects = [];
+      try { this.invokeCallable(inp.fn, { pos: [value], named: {} }, new Map(), {}); }
+      catch (e) { this.effects.push('Callback error: ' + (e && e.message || e)); }
+      return this.rebuild();
+    }
+    // Run every registered validator; return true when all pass (FormState.validate).
+    validateFields() {
+      let ok = true;
+      for (const key of Object.keys(this.inputs)) {
+        const inp = this.inputs[key];
+        if (!inp || !inp.validator || !(inp.validator.__lambda || inp.validator.__method)) continue;
+        const value = this.fieldValues[key] !== undefined ? this.fieldValues[key] : (inp.initial != null ? inp.initial : '');
+        let err = null;
+        try { err = this.invokeCallable(inp.validator, { pos: [value], named: {} }, new Map(), {}); }
+        catch (e) { err = null; }
+        if (err != null && !(err && err.__sym === 'null')) {
+          const msg = this.toText(err) || 'Invalid value';
+          this.fieldErrors[key] = msg;
+          ok = false;
+        } else delete this.fieldErrors[key];
+      }
+      return ok;
+    }
+    saveFields() {
+      for (const key of Object.keys(this.inputs)) {
+        const inp = this.inputs[key];
+        if (!inp || !inp.onSaved || !(inp.onSaved.__lambda || inp.onSaved.__method)) continue;
+        const value = this.fieldValues[key] !== undefined ? this.fieldValues[key] : (inp.initial != null ? inp.initial : '');
+        try { this.invokeCallable(inp.onSaved, { pos: [value], named: {} }, new Map(), {}); }
+        catch (e) { this.effects.push('onSaved error: ' + (e && e.message || e)); }
+      }
+    }
+    resetFields() {
+      for (const key of Object.keys(this.inputs)) {
+        delete this.fieldValues[key];
+        delete this.fieldErrors[key];
+      }
+    }
+    rebuild() {
+      if (!this.rootSpec) return { ok: false, html: null, warnings: this.warnings, errors: this.errors, prints: this.prints.slice(), effects: this.effects.slice() };
+      let value = null;
+      try { value = this.evalRootSpec(); }
+      catch (e) { this.effects.push('Rebuild error: ' + (e && e.message || e)); }
+      if (!this.usable(value)) return { ok: false, html: null, warnings: this.warnings, errors: this.errors, prints: this.prints.slice(), effects: this.effects.slice() };
+      this.interactions = []; this.inputs = {}; this.fieldSeq = 0;
+      let html = '';
+      try { html = this.renderRoot(value); }
+      catch (e) { this.effects.push('Render error: ' + (e && e.message || e)); return { ok: false, html: null, warnings: this.warnings, errors: this.errors, prints: this.prints.slice(), effects: this.effects.slice() }; }
+      return { ok: true, html, warnings: this.warnings, errors: this.errors, value, interactive: this.isInteractive(), prints: this.prints.slice(), effects: this.effects.slice() };
     }
 
     failure(reason) {
@@ -282,82 +584,84 @@
       }
       return null;
     }
-    fieldDefaults(cls, env) {
+    fieldDefaults(cls, env, scope) {
+      scope = scope || {};
       for (const mem of cls.members || []) {
         if (mem.kind === 'field') {
           for (const f of mem.fields) {
             if (env.has(f.name)) continue;
             if (f.init) {
-              try { env.set(f.name, this.ev(f.init, env, {})); }
+              try { env.set(f.name, this.ev(f.init, env, scope)); }
               catch (e) { env.set(f.name, sym(f.name)); }
             } else env.set(f.name, sym(f.name));
           }
         }
       }
     }
+    // Render build() of a State class with a persistent instance (fields + initState + methods).
+    instantiateStateClass(stateCls, widgetProps, key, buildMem) {
+      let inst = this.instanceCache.get(key);
+      if (!inst) {
+        const env = new Map();
+        const scope = { widgetProps: widgetProps || {}, thisProps: env, methods: {} };
+        for (const m of stateCls.members || []) if (m.kind === 'method') scope.methods[m.name] = m;
+        this.fieldDefaults(stateCls, env, scope);
+        // constructor of the State class (rare) may take params
+        inst = { env, scope, inited: false };
+        this.instanceCache.set(key, inst);
+      } else {
+        inst.scope.widgetProps = widgetProps || {};
+      }
+      const scope = inst.scope;
+      const build = buildMem || (stateCls.members || []).find(m => m.kind === 'method' && m.name === 'build' && m.body);
+      if (!build) return { __w: 'Placeholder', text: `${stateCls.name}: no build() method` };
+      if (!inst.inited) {
+        inst.inited = true;
+        const init = scope.methods['initState'];
+        if (init) { try { this.invokeMethod(init, [], {}, scope); } catch (e) { this.warn('initState() error: ' + e.message); } }
+      }
+      return this.invokeMethod(build, [sym('context')], {}, scope);
+    }
     evalBuild(cls, mem) {
+      // build() of a class chosen directly as the root snippet
+      if (/(^|_)State$/.test(cls.name) || cls.superName === 'State') {
+        return this.instantiateStateClass(cls, {}, 'root:' + cls.name, mem);
+      }
       const env = new Map();
-      this.fieldDefaults(cls, env);
-      // constructor parameters -> this.field (from first ctor)
+      const scope = { widgetProps: {}, thisProps: env, methods: {} };
+      for (const m of cls.members || []) if (m.kind === 'method') scope.methods[m.name] = m;
+      this.fieldDefaults(cls, env, scope);
       const ctor = (cls.members || []).find(m => m.kind === 'ctor');
       if (ctor) for (const p of ctor.params || []) if (p.thisField && !env.has(p.name)) env.set(p.name, sym(p.name));
-      // State classes: provide `widget` and initialise fields
-      const widgetProps = {};
-      if (/State$/.test(cls.name)) {
-        const wname = cls.name.replace(/^_/, '').replace(/State$/, '');
-        const wcls = this.classes[wname] || this.classes['_' + wname];
-        if (wcls) {
-          const wenv = new Map();
-          this.fieldDefaults(wcls, wenv);
-          for (const [k, v] of wenv) widgetProps[k] = v;
-        }
-      }
-      const scope = { widgetProps, thisProps: env };
-      return this.evalFunctionBody(mem.body, mem.params || [], { pos: [sym('context')], named: {} }, env, scope);
+      return this.invokeMethod(mem, [sym('context')], {}, scope);
     }
     instantiateCustom(className, args, scope) {
       const cls = this.classes[className];
       if (!cls) return null;
-      // StatefulWidget -> evaluate its State class instead
-      const isStateful = cls.superName === 'StatefulWidget';
-      let target = cls, widgetProps = {};
-      if (isStateful) {
-        target = this.stateClassFor(className);
+      // StatefulWidget -> build its State class; the State instance is cached across rebuilds
+      if (cls.superName === 'StatefulWidget') {
+        const target = this.stateClassFor(className);
         if (!target) return { __w: 'Placeholder', text: `${className} → State class not found` };
-      }
-      const env = new Map();
-      this.fieldDefaults(target, env);
-      if (isStateful) {
-        // fields of the widget class become widget.props
         const wenv = new Map();
-        this.fieldDefaults(cls, wenv);
+        this.fieldDefaults(cls, wenv, scope || {});
         const ctor = (cls.members || []).find(m => m.kind === 'ctor');
         this.bindCtorFields(ctor, args, wenv, scope);
-        widgetProps = Object.fromEntries(wenv);
-        // state class own fields defaults were set; re-run for state fields with init referencing widget
-        for (const mem of target.members || []) {
-          if (mem.kind === 'field') for (const f of mem.fields) {
-            if (f.init) { try { env.set(f.name, this.ev(f.init, env, Object.assign({}, scope, { widgetProps }))); } catch (e) { /* keep null */ } }
-          }
-        }
-      } else {
-        const ctorMembers = (cls.members || []).filter(m => m.kind === 'ctor');
-        let ctor = ctorMembers.find(m => !m.name);
-        if (!ctor && ctorMembers.length) ctor = ctorMembers[0];
-        if (ctor) this.bindCtorFields(ctor, args, env, scope);
-        for (const mem of cls.members || []) {
-          if (mem.kind === 'field') for (const f of mem.fields) {
-            if (f.init && !env.has(f.name)) { try { env.set(f.name, this.ev(f.init, env, scope)); } catch (e) { /* ignore */ } }
-          }
-        }
+        const widgetProps = Object.fromEntries(wenv);
+        const key = 'state:' + className + '#' + (this.passCounter++);
+        return this.instantiateStateClass(target, widgetProps, key);
       }
-      const build = (target.members || []).find(m => m.kind === 'method' && m.name === 'build' && m.body);
+      // StatelessWidget / plain class with build(): evaluated fresh each pass
+      const env = new Map();
+      const build = (cls.members || []).find(m => m.kind === 'method' && m.name === 'build' && m.body);
       if (!build) return { __w: 'Placeholder', text: `${className}: no build() method` };
-      const sc = Object.assign({}, scope, { widgetProps, thisProps: env });
-      // instance methods (e.g. _increment) resolved lazily through scope lookup
-      sc.methods = {};
-      for (const m of target.members || []) if (m.kind === 'method') sc.methods[m.name] = m;
-      return this.evalFunctionBody(build.body, build.params || [], { pos: [sym('context')], named: {} }, env, sc);
+      const sc = { widgetProps: {}, thisProps: env, methods: {} };
+      for (const m of cls.members || []) if (m.kind === 'method') sc.methods[m.name] = m;
+      this.fieldDefaults(cls, env, sc);
+      const ctorMembers = (cls.members || []).filter(m => m.kind === 'ctor');
+      let ctor = ctorMembers.find(m => !m.name);
+      if (!ctor && ctorMembers.length) ctor = ctorMembers[0];
+      if (ctor) this.bindCtorFields(ctor, args, env, sc);
+      return this.invokeMethod(build, [sym('context')], {}, sc);
     }
     bindCtorFields(ctor, args, env, scope) {
       if (!ctor) return;
@@ -449,17 +753,47 @@
           if (scope.thisProps && scope.thisProps.has(n)) return scope.thisProps.get(n);
           if (env.has(n)) return env.get(n);
           if (n === 'widget' && scope.widgetProps) return { __widget: scope.widgetProps };
-          if (scope.methods && scope.methods[n]) return { __method: scope.methods[n], parentEnv: env, scope };
+          if (scope.methods && scope.methods[n]) return { __method: scope.methods[n], scope };
+          if (scope.locals && Object.prototype.hasOwnProperty.call(scope.locals, n)) return scope.locals[n];
           return sym(n);
         }
         case 'This': return sym('this');
         case 'Member': {
+          // `this.field` / `widget.field` read straight from the live scope
+          if (node.obj && ((node.obj.type === 'Ident' && node.obj.name === 'this') || node.obj.type === 'This')) {
+            if (node.name === 'widget' && scope.widgetProps) return { __widget: scope.widgetProps };
+            if (scope.thisProps && scope.thisProps.has(node.name)) return scope.thisProps.get(node.name);
+            if (scope.methods && scope.methods[node.name]) return { __method: scope.methods[node.name], scope };
+            return sym(node.name);
+          }
           const obj = this.ev(node.obj, env, scope);
           if (obj && obj.__widget) {
             const v = obj.__widget[node.name];
             return v === undefined ? sym(node.name) : v;
           }
           if (obj && obj.__method && node.name === 'call') return obj;
+          // plain object / widget descriptor used as a data record: Coffee.name, Order.quantity…
+          if (obj && obj.__w && obj.named && Object.prototype.hasOwnProperty.call(obj.named, node.name)) return obj.named[node.name];
+          if (obj && obj.__w === 'TextEditingController') {
+            if (node.name === 'text' || node.name === 'value') return this.controllerText(obj);
+            return sym(node.name);
+          }
+          if (obj && obj.__w === 'GlobalKey' && node.name === 'currentState') return { __formState: true };
+          if (obj && obj.__formState) return sym(node.name);
+          if (obj && Array.isArray(obj)) {
+            if (node.name === 'length') return obj.length;
+            if (node.name === 'isEmpty') return obj.length === 0;
+            if (node.name === 'isNotEmpty') return obj.length > 0;
+            if (node.name === 'first') return obj.length ? obj[0] : null;
+            if (node.name === 'last') return obj.length ? obj[obj.length - 1] : null;
+            if (node.name === 'reversed') return obj.slice().reverse();
+          }
+          if (typeof obj === 'string') {
+            if (node.name === 'length') return obj.length;
+            if (node.name === 'isEmpty') return obj.length === 0;
+            if (node.name === 'isNotEmpty') return obj.length > 0;
+          }
+          if (obj && obj.__color && node.name === 'value') return obj;
           if (obj && obj.__sym) {
             const base = obj.__sym.replace(/^this\./, '');
             if (base === 'widget' || base === 'this' || base === 'context' || base === 'snapshot' || base === 'Theme' || base === 'ThemeData') return sym(node.name);
@@ -483,6 +817,7 @@
             if (base === 'IconData') return { __icon: node.name };
             return sym(base + '.' + node.name);
           }
+          if (obj && obj.__instance) return obj.fields && obj.fields.has(node.name) ? obj.fields.get(node.name) : sym(node.name);
           if (obj && typeof obj === 'object' && !Array.isArray(obj) && !obj.__w) {
             if (node.name in obj) return obj[node.name];
           }
@@ -504,9 +839,27 @@
           return sym('item');
         }
         case 'Call': {
-          const name = this.calleeName(node.callee);
           const args = this.evalArgs(node.args, env, scope);
-          return this.evalCallByName(name, args, env, scope, node.callee);
+          const cal = node.callee;
+          if (cal && cal.type === 'Ident') {
+            // local function / state method / lambda variable: _increment(), onTap(), fn()
+            let v = this.lookupVar(cal.name, env, scope);
+            if (v === undefined && scope && scope.methods && scope.methods[cal.name]) v = { __method: scope.methods[cal.name], scope };
+            if (v && (v.__method || v.__lambda)) return this.invokeCallable(v, args, env, scope);
+            if (v && v.__classRef) return this.instantiateCustom(v.__classRef, args, scope);
+          }
+          if (cal && cal.type === 'Member') {
+            // calls on values: list.add(x), controller.clear(), str.trim(), callback.call()
+            let recv = null;
+            try { recv = this.ev(cal.obj, env, scope); } catch (e) { recv = null; }
+            if (recv && (recv.__method || recv.__lambda)) return this.invokeCallable(recv, args, env, scope);
+            if (recv != null && (Array.isArray(recv) || typeof recv === 'string' || typeof recv === 'number' || recv.__w === 'TextEditingController' || recv.__formState || recv.__color || recv.__instance)) {
+              const handled = this.callValueMethod(recv, cal.name, args, env, scope);
+              if (handled !== undefined) return handled;
+            }
+          }
+          const name = this.calleeName(cal);
+          return this.evalCallByName(name, args, env, scope, cal);
         }
         case 'Lambda': return { __lambda: node, env, scope };
         case 'Cond': {
@@ -514,14 +867,20 @@
           return this.ev(c === true ? node.then : node.alt, env, scope);
         }
         case 'Unary': {
+          if (node.op === '--' || node.op === '++') {
+            const old = Number(this.lookupVar(node.arg.name, env, scope) || 0);
+            const nv = old + (node.op === '++' ? 1 : -1);
+            if (node.arg.type === 'Ident') this.assignVar(node.arg.name, nv, env, scope);
+            else if (node.arg.type === 'Member') {
+              const tgt = node.arg;
+              if ((tgt.obj.type === 'Ident' && tgt.obj.name === 'this') || tgt.obj.type === 'This') this.assignVar(tgt.name, nv, env, scope);
+              else { const o = this.ev(tgt.obj, env, scope); if (o && typeof o === 'object') o[tgt.name] = nv; }
+            }
+            return nv;
+          }
           const v = this.ev(node.arg, env, scope);
           if (node.op === '-') return -Number(v || 0);
           if (node.op === '!') return !(v === true);
-          if (node.op === '--' || node.op === '++') {
-            const nv = Number(v || 0) + (node.op === '++' ? 1 : -1);
-            if (node.arg.type === 'Ident') env.set(node.arg.name, nv);
-            return nv;
-          }
           return v;
         }
         case 'Binary': {
@@ -548,28 +907,75 @@
         }
         case 'Assign': {
           const v = this.ev(node.value, env, scope);
-          if (node.target.type === 'Ident') {
-            if (node.op === '=') env.set(node.target.name, v);
-            else {
-              const old = env.has(node.target.name) ? env.get(node.target.name) : 0;
-              env.set(node.target.name, this.binSimple(node.op.slice(0, -1), old, v));
+          const t = node.target;
+          const apply = (old) => {
+            if (node.op === '=') return v;
+            const op = node.op.replace(/=$/, '');
+            if (op === '??') return (old === null || old === undefined || (old && old.__sym === 'null')) ? v : old;
+            return this.binSimple(op, old === undefined ? 0 : old, v);
+          };
+          if (t.type === 'Ident') {
+            const old = this.lookupVar(t.name, env, scope);
+            this.assignVar(t.name, apply(old), env, scope);
+            return v;
+          }
+          if (t.type === 'Member') {
+            if ((t.obj.type === 'Ident' && t.obj.name === 'this') || t.obj.type === 'This') {
+              this.assignVar(t.name, apply(this.lookupVar(t.name, env, scope)), env, scope);
+              return v;
+            }
+            const obj = this.ev(t.obj, env, scope);
+            if (obj && obj.__w === 'TextEditingController') {
+              const val = apply(this.controllerText(obj));
+              obj.__text = val;
+              if (obj.__fieldIdx != null) this.fieldValues[obj.__fieldIdx] = val;
+              return val;
+            }
+            if (obj && obj.__widget) { obj.__widget[t.name] = v; return v; }
+            if (obj && typeof obj === 'object') {
+              obj[t.name] = apply(obj[t.name]);
+              return obj[t.name];
             }
             return v;
           }
-          if (node.target.type === 'Member' && node.target.obj.type === 'Ident' && node.target.obj.name === 'this' && scope.thisProps) {
-            scope.thisProps.set(node.target.name, v); return v;
+          if (t.type === 'Index') {
+            const obj = this.ev(t.obj, env, scope);
+            const idx = this.ev(t.index, env, scope);
+            const old = obj && typeof obj === 'object' ? obj[idx] : undefined;
+            const val = apply(old);
+            if (obj && typeof obj === 'object') obj[idx] = val;
+            return val;
           }
           return v;
         }
         case 'Postfix': {
-          const old = this.ev(node.arg, env, scope);
-          const nv = Number(old || 0) + (node.op === '++' ? 1 : -1);
-          if (node.arg.type === 'Ident') env.set(node.arg.name, nv);
+          const t = node.arg;
+          if (t.type === 'Ident') {
+            const old = this.lookupVar(t.name, env, scope);
+            const n = Number(old || 0);
+            this.assignVar(t.name, n + (node.op === '++' ? 1 : -1), env, scope);
+            return old;
+          }
+          if (t.type === 'Member') {
+            if ((t.obj.type === 'Ident' && t.obj.name === 'this') || t.obj.type === 'This') {
+              const old = this.lookupVar(t.name, env, scope);
+              this.assignVar(t.name, Number(old || 0) + (node.op === '++' ? 1 : -1), env, scope);
+              return old;
+            }
+            const obj = this.ev(t.obj, env, scope);
+            if (obj && typeof obj === 'object') {
+              const old = obj[t.name];
+              obj[t.name] = Number(old || 0) + (node.op === '++' ? 1 : -1);
+              return old;
+            }
+          }
+          const old = this.ev(t, env, scope);
           return old;
         }
         case 'Is': return true;
         case 'As': return this.ev(node.expr, env, scope);
         case 'NonNull': return this.ev(node.expr, env, scope);
+        case 'Await': return this.ev(node.expr || node.arg, env, scope);
         default: return sym('');
       }
     }
@@ -668,6 +1074,171 @@
     }
 
     // ---------------- value constructors / helpers ----------------
+    controllerText(c) {
+      if (!c) return '';
+      if (c.__fieldIdx != null && this.fieldValues[c.__fieldIdx] !== undefined) return this.fieldValues[c.__fieldIdx];
+      if (c.__text !== undefined) return c.__text;
+      const t = c.named && c.named.text;
+      return t != null ? this.toText(t) : '';
+    }
+    nodeText(v) {
+      if (v == null) return '';
+      if (v.__w === 'Text') return this.toText((v.pos || [])[0]);
+      if (v.__w === 'TextSpan') return this.toText((v.pos || [])[0]);
+      if (Array.isArray(v)) return v.map(x => this.nodeText(x)).join('');
+      return this.toText(v);
+    }
+    routeExists(route) {
+      const r = String(route == null ? '' : route).replace(/^['"]|['"]$/g, '');
+      if (!r || r === '/') return true;
+      const esc = r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp("['\"]" + esc + "['\"]\\s*:").test(String(this.source || ''));
+    }
+    widgetNameOf(v) {
+      if (!v) return '';
+      if (Array.isArray(v)) { for (const x of v) { const n = this.widgetNameOf(x); if (n) return n; } return ''; }
+      if (v.__w === 'Scaffold' || v.__w === 'MaterialApp') {
+        const sub = v.__w === 'MaterialApp' ? ((v.named || {}).home || null) : null;
+        if (sub) { const sn = this.widgetNameOf(sub); if (sn) return v.__w + ' → ' + sn; }
+        const appBar = (v.named || {}).appBar;
+        if (appBar) {
+          const title = (appBar.named || {}).title;
+          const tt = title ? this.nodeText(title) : '';
+          return v.__w + (tt ? ` (“${tt}”)` : '');
+        }
+        return v.__w;
+      }
+      if (v.__w === 'Placeholder' && v.text) return v.text;
+      if (v.__w) return v.__w;
+      return '';
+    }
+    describeRoute(route, env, scope) {
+      if (!route) return 'new screen';
+      if (route.__w === 'MaterialPageRoute' || route.__w === 'CupertinoPageRoute' || route.__w === 'PageRouteBuilder') {
+        const b = (route.named || {}).builder;
+        if (b && (b.__lambda || b.__method)) {
+          try {
+            const v = this.invokeCallable(b, { pos: [{ __sym: 'BuildContext' }], named: {} }, env || new Map(), scope || {});
+            const nm = this.widgetNameOf(v);
+            if (nm) return route.__w + ' → ' + nm;
+          } catch (e) { /* ignore */ }
+        }
+        return route.__w + ' → new screen';
+      }
+      if (route.__w) return route.__w + ' → new screen';
+      return (this.toText(route) || 'new route');
+    }
+    callValueMethod(recv, method, args, env, scope) {
+      const p = args.pos, n = args.named;
+      // FormState from a GlobalKey<FormState>
+      if (recv.__formState) {
+        if (method === 'validate') return this.validateFields();
+        if (method === 'save') { this.saveFields(); return null; }
+        if (method === 'reset') { this.resetFields(); return null; }
+        return null;
+      }
+      if (recv.__w === 'TextEditingController') {
+        if (method === 'clear') {
+          recv.__text = '';
+          if (recv.__fieldIdx != null) this.fieldValues[recv.__fieldIdx] = '';
+          return null;
+        }
+        if (method === 'dispose') return null;
+        if (method === 'toString') return this.controllerText(recv);
+        return null;
+      }
+      if (Array.isArray(recv)) {
+        switch (method) {
+          case 'add': recv.push(p[0]); return null;
+          case 'addAll': for (const x of (Array.isArray(p[0]) ? p[0] : [p[0]])) recv.push(x); return null;
+          case 'insert': recv.splice(Number(p[0]) || 0, 0, p[1]); return null;
+          case 'remove': { const i = recv.findIndex(x => this.same(x, p[0])); if (i >= 0) recv.splice(i, 1); return null; }
+          case 'removeAt': return recv.splice(Number(p[0]) || 0, 1)[0];
+          case 'removeLast': return recv.pop();
+          case 'removeWhere': { if (p[0]) { const keep = recv.filter((x, i) => this.invokeCallable(p[0], { pos: [x, i], named: {} }, new Map(), {}) !== true); recv.length = 0; for (const k of keep) recv.push(k); } return null; }
+          case 'clear': recv.length = 0; return null;
+          case 'contains': return recv.some(x => this.same(x, p[0]));
+          case 'indexOf': return recv.findIndex(x => this.same(x, p[0]));
+          case 'sublist': return recv.slice(Number(p[0]) || 0, p[1] != null ? Number(p[1]) : recv.length);
+          case 'toList': return recv.slice();
+          case 'join': return recv.map(x => this.toText(x)).join(p[0] != null ? this.toText(p[0]) : ',');
+          case 'map': {
+            const out = [];
+            if (p[0]) for (let i = 0; i < recv.length; i++) out.push(this.invokeCallable(p[0], { pos: [recv[i], i], named: {} }, new Map(), {}));
+            return out;
+          }
+          case 'where': {
+            const out = [];
+            if (p[0]) for (let i = 0; i < recv.length; i++) { if (this.invokeCallable(p[0], { pos: [recv[i], i], named: {} }, new Map(), {}) === true) out.push(recv[i]); }
+            return out;
+          }
+          case 'forEach': { if (p[0]) for (let i = 0; i < recv.length; i++) this.invokeCallable(p[0], { pos: [recv[i], i], named: {} }, new Map(), {}); return null; }
+          case 'any': { if (p[0]) for (let i = 0; i < recv.length; i++) if (this.invokeCallable(p[0], { pos: [recv[i], i], named: {} }, new Map(), {}) === true) return true; return false; }
+          case 'every': { if (p[0]) for (let i = 0; i < recv.length; i++) if (this.invokeCallable(p[0], { pos: [recv[i], i], named: {} }, new Map(), {}) !== true) return false; return true; }
+          case 'reversed': return recv.slice().reverse();
+          case 'isEmpty': return recv.length === 0;
+          case 'isNotEmpty': return recv.length > 0;
+          case 'toString': return '[' + recv.map(x => this.toText(x)).join(', ') + ']';
+          default: return undefined;
+        }
+      }
+      if (typeof recv === 'string') {
+        const s = recv;
+        switch (method) {
+          case 'trim': return s.trim();
+          case 'trimLeft': return s.trimStart();
+          case 'trimRight': return s.trimEnd();
+          case 'toUpperCase': return s.toUpperCase();
+          case 'toLowerCase': return s.toLowerCase();
+          case 'toString': return s;
+          case 'contains': return s.includes(this.toText(p[0]));
+          case 'startsWith': return s.startsWith(this.toText(p[0]));
+          case 'endsWith': return s.endsWith(this.toText(p[0]));
+          case 'indexOf': return s.indexOf(this.toText(p[0]));
+          case 'substring': return s.substring(Number(p[0]) || 0, p[1] != null ? Number(p[1]) : s.length);
+          case 'split': return s.split(this.toText(p[0]));
+          case 'replaceAll': return s.split(this.toText(p[0])).join(this.toText(p[1]));
+          case 'padLeft': return s.padStart(Number(p[0]) || 0, p[1] != null ? this.toText(p[1]) : ' ');
+          case 'padRight': return s.padEnd(Number(p[0]) || 0, p[1] != null ? this.toText(p[1]) : ' ');
+          case 'isEmpty': return s.length === 0;
+          case 'isNotEmpty': return s.length > 0;
+          default: return undefined;
+        }
+      }
+      if (typeof recv === 'number') {
+        switch (method) {
+          case 'toString': return String(recv);
+          case 'toStringAsFixed': return recv.toFixed(Math.max(0, Math.min(20, Number(p[0]) || 0)));
+          case 'round': return Math.round(recv);
+          case 'floor': return Math.floor(recv);
+          case 'ceil': return Math.ceil(recv);
+          case 'abs': return Math.abs(recv);
+          case 'toInt': return Math.trunc(recv);
+          case 'toDouble': return recv;
+          case 'clamp': return Math.max(Number(p[0]), Math.min(Number(p[1]), recv));
+          default: return undefined;
+        }
+      }
+      if (recv.__color) {
+        if (method === 'withOpacity' || method === 'withAlpha') {
+          const a = method === 'withAlpha' ? Number(p[0]) / 255 : Number(p[0]);
+          const c = this.opacityColor(recv.__color, a);
+          return c ? { __color: c } : recv;
+        }
+        if (method === 'withValues') return recv;
+        return undefined;
+      }
+      if (recv.__instance) return undefined;
+      return undefined;
+    }
+    opacityColor(col, a) {
+      if (typeof col !== 'string') return null;
+      const m = /^#([0-9a-f]{6})$/i.exec(col);
+      if (!m) return null;
+      const v = parseInt(m[1], 16);
+      const al = Math.max(0, Math.min(1, isFinite(a) ? a : 1));
+      return `rgba(${(v >> 16) & 255},${(v >> 8) & 255},${v & 255},${Math.round(al * 1000) / 1000})`;
+    }
     evalCallByName(name, args, env, scope, callee) {
       const n = args.named, p = args.pos;
       switch (name) {
@@ -694,18 +1265,85 @@
         case 'JsonEncoder': case 'JsonDecoder': return sym(name);
         case 'Future.delayed': return { __future: true, value: p[1] };
         case 'Future.value': return { __future: true, value: p[0] };
+        case 'Future.error': return { __future: true, value: null, error: p[0] };
         case 'Theme.of': return sym('ThemeData');
         case 'MediaQuery.of': return { __media: true };
         case 'Provider.of': return sym('Provider');
-        case 'Navigator.of': case 'Navigator.push': case 'Navigator.pop': return sym('Navigator');
+        case 'Navigator.of': return sym('Navigator');
         case 'ScaffoldMessenger.of': return sym('ScaffoldMessenger');
-        case 'setState': if (p[0] && p[0].__lambda) return this.callLambda(p[0], []); return null;
-        case 'debugPrint': case 'print': return null;
+        case 'GlobalKey': return { __w: 'GlobalKey', named: n, pos: p };
+        case 'TextEditingController': {
+          const t = n.text != null ? this.toText(n.text) : '';
+          return { __w: 'TextEditingController', named: n, pos: p, __text: t };
+        }
+        case 'setState': {
+          if (this.building) this.warn('setState() was called during build() — in Flutter this throws a framework error. Pass the method itself (onPressed: _increment), not a call (onPressed: _increment()).');
+          if (p[0]) {
+            try { this.invokeCallable(p[0], { pos: [], named: {} }, env, scope); }
+            catch (e) { this.warn('setState callback error: ' + (e && e.message || e)); }
+          }
+          this.stateChanged = true;
+          return null;
+        }
+        case 'debugPrint': case 'print': {
+          const line = p.map(x => this.toText(x)).join(' ');
+          this.prints.push(line);
+          return null;
+        }
+        case 'showSnackBar': {
+          let text = '';
+          const sb = p[0];
+          if (sb && sb.__w === 'SnackBar') {
+            const c = (sb.named || {}).content;
+            text = c ? (this.nodeText(c) || this.toText(c)) : '';
+          } else text = this.toText(sb);
+          this.effects.push('SnackBar: ' + (text || '(shown)'));
+          return null;
+        }
+        case 'hideCurrentSnackBar': case 'removeCurrentSnackBar': case 'clearSnackBars': {
+          for (let i = this.effects.length - 1; i >= 0; i--) if (/^SnackBar:/.test(this.effects[i])) { this.effects.splice(i, 1); break; }
+          return null;
+        }
+        case 'showDialog': this.effects.push('showDialog → dialog opened'); return sym('Future');
+        case 'Navigator.push': case 'Navigator.pushReplacement': case 'Navigator.pushAndRemoveUntil': {
+          this.effects.push('Navigator.' + name.split('.')[1] + ' → ' + this.describeRoute(p[1], env, scope));
+          return sym('Future');
+        }
+        case 'Navigator.pop': case 'Navigator.maybePop': {
+          this.effects.push('Navigator.pop → returned to the previous screen');
+          return null;
+        }
+        case 'Navigator.pushNamed': case 'Navigator.pushReplacementNamed': case 'Navigator.popAndPushNamed': {
+          const route = (this.toText(p[1]) || '/').replace(/^['"]|['"]$/g, '');
+          const ok = this.routeExists(route);
+          this.effects.push('Navigator.' + name.split('.')[1] + "('" + route + "') → " + (ok ? 'opened route ' + route : "no route registered for '" + route + "' → runtime error"));
+          // keep the descriptor so a bare Navigator.*(...) statement still renders as a labelled note
+          return { __w: name, pos: p, named: n };
+        }
+        case 'Navigator.popUntil': this.effects.push('Navigator.popUntil → popped routes'); return { __w: name, pos: p, named: n };
+        case 'int.tryParse': case 'int.parse': {
+          const v = p[0];
+          if (v == null) return null;
+          const t = String(v).trim();
+          if (!/^[+-]?\d+$/.test(t)) return null;
+          return parseInt(t, 10);
+        }
+        case 'double.tryParse': case 'double.parse': case 'num.tryParse': case 'num.parse': {
+          const v = p[0];
+          if (v == null) return null;
+          const t = String(v).trim();
+          if (!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t)) return null;
+          return parseFloat(t);
+        }
         case 'List.generate': {
           const len = Number(p[0] || 0), fn = p[1];
           const out = [];
           for (let i = 0; i < Math.min(len, 50); i++) out.push(fn && fn.__lambda ? this.callLambda(fn, [i]) : i);
           return out;
+        }
+        case 'List.filled': {
+          const len = Math.min(Number(p[0] || 0), 50);
+          return Array.from({ length: Math.max(0, len) }, () => p[1]);
         }
         case 'Image.asset': return { __w: 'Image', named: { asset: p[0], imageName: p[0], name: p[0] }, pos: p };
         case 'Image.network': return { __w: 'Image', named: { network: p[0], imageName: p[0], name: p[0], width: n.width, height: n.height }, pos: p };
@@ -723,23 +1361,6 @@
       return { __w: name, pos: p, named: n };
     }
 
-    callLambda(fn, argVals) {
-      const node = fn.__lambda;
-      const env = new Map(fn.env || []);
-      let i = 0;
-      for (const p of node.params || []) {
-        if (p.mode === 'named') env.set(p.name, fn.scope && fn.scope.named);
-        else env.set(p.name, i < argVals.length ? argVals[i++] : null);
-      }
-      if (node.body && node.body.type === 'Block') {
-        for (const st of node.body.stmts || []) {
-          if (st.type === 'Return') return st.expr ? this.ev(st.expr, env, fn.scope) : null;
-          if (st.type === 'VarDecl') for (const d of st.decls) if (d.init) env.set(d.name, this.ev(d.init, env, fn.scope));
-        }
-        return null;
-      }
-      return this.ev(node.body, env, fn.scope);
-    }
   }
 
   WM.Renderer = Renderer;
@@ -762,6 +1383,7 @@
   function arr(v) { return Array.isArray(v) ? v : (v == null ? [] : [v]); }
   function symName(v) { return v && typeof v === 'object' && v.__sym ? String(v.__sym) : (typeof v === 'string' ? v : ''); }
   function isNullSym(v) { return v == null || (v && v.__sym === 'null'); }
+  function isCallable(v) { return !!(v && (v.__lambda || v.__method)); }
 
   function insetsCss(v) {
     if (!v || !v.__insets) return '';
@@ -867,6 +1489,7 @@
 
   // ---------- root ----------
   proto.renderRoot = function (value) {
+    this.fieldSeq = 0;
     let v = value;
     let inner;
     // unwrap MaterialApp
@@ -885,6 +1508,24 @@
     if (this.opts && this.opts.phone === false) return inner;
     return `<div class="phone-frame small"><div class="pf-notch"></div><div class="pf-status"><span>9:41</span><span>▮▮▮ 100%</span></div><div class="pf-screen">${inner}</div></div>`;
   };
+
+  // ---------- interactivity helpers (write data-wm-act hooks used by site JS) ----------
+  proto.actAttr = function (fn, args, label) {
+    if (!isCallable(fn)) return '';
+    const idx = this.addInteraction(fn, args || [], label || '');
+    return idx >= 0 ? ` data-wm-act="${idx}"` : '';
+  };
+  proto.actAttrs = function (o) {
+    o = o || {};
+    const parts = [];
+    const a = this.actAttr(o.primary, o.args, o.label);
+    if (a) parts.push(a.trim());
+    const b = this.actAttr(o.second, o.args2, (o.label || '') + ' (double tap)');
+    if (b) parts.push(b.trim().replace('data-wm-act=', 'data-wm-act2='));
+    const c = this.actAttr(o.third, o.args3, (o.label || '') + ' (long press)');
+    if (c) parts.push(c.trim().replace('data-wm-act=', 'data-wm-act3='));    return parts.length ? ' ' + parts.join(' ') : '';
+  };
+  proto.live = function (fn) { return isCallable(fn) && !this.isNoopCallable(fn) ? ' wm-live' : ''; };
 
   // ---------- node dispatch ----------
   proto.renderNode = function (w) {
@@ -925,7 +1566,10 @@
         const leading = n.leading != null ? this.renderNode(n.leading)
           : (n.automaticallyImplyLeading === false ? '' : `<span class="pf-back">←</span>`);
         const actions = arr(n.actions).map(a => {
-          if (a && a.__w === 'IconButton') return `<span class="pf-action">${this.iconHtml((a.named || {}).icon, null, 20)}</span>`;
+          if (a && a.__w === 'IconButton') {
+            const onP = (a.named || {}).onPressed;
+            return `<span class="pf-action${this.live(onP)}"${this.actAttr(onP, [], 'AppBar action')}>${this.iconHtml((a.named || {}).icon, null, 20)}</span>`;
+          }
           if (a && a.__w === 'Icon') return `<span class="pf-action">${this.iconHtml((a.named || {}).icon, null, 20)}</span>`;
           return `<span class="pf-action">${this.renderNode(a)}</span>`;
         }).join('');
@@ -935,19 +1579,25 @@
       case 'BottomNavigationBar': {
         const items = arr(n.items);
         const cur = n.currentIndex != null ? Number(n.currentIndex) : 0;
+        const onTap = n.onTap;
         return `<div class="pf-bottom">${items.map((it, i) => {
           const nm = (it && it.named) || {};
           const ch = this.renderIconChar(nm.icon) || '•';
-          return `<span class="${i === cur ? 'on' : ''}"><i>${esc(ch)}</i>${esc(this.toText(nm.label))}</span>`;
+          const lbl = esc(this.toText(nm.label));
+          const attr = this.actAttr(onTap, [i], 'Tab ' + (this.toText(nm.label) || i));
+          return `<button type="button" class="pf-nav-item${i === cur ? ' on' : ''}${this.live(onTap)}"${attr}><i>${esc(ch)}</i>${lbl}</button>`;
         }).join('')}</div>`;
       }
       case 'NavigationBar': {
         const items = arr(n.destinations).length ? arr(n.destinations) : arr(n.children);
         const cur = n.selectedIndex != null ? Number(n.selectedIndex) : 0;
+        const onSel = n.onDestinationSelected;
         return `<div class="pf-bottom">${items.map((it, i) => {
           const nm = (it && it.named) || {};
           const ch = this.renderIconChar(nm.icon) || '•';
-          return `<span class="${i === cur ? 'on' : ''}"><i>${esc(ch)}</i>${esc(this.toText(nm.label))}</span>`;
+          const lbl = esc(this.toText(nm.label));
+          const attr = this.actAttr(onSel, [i], 'Destination ' + (this.toText(nm.label) || i));
+          return `<button type="button" class="pf-nav-item${i === cur ? ' on' : ''}${this.live(onSel)}"${attr}><i>${esc(ch)}</i>${lbl}</button>`;
         }).join('')}</div>`;
       }
       case 'BottomNavigationBarItem': case 'NavigationDestination': {
@@ -961,7 +1611,8 @@
         if (icon && icon.__w === 'Icon') ch = this.renderIconChar(icon);
         else if (icon && icon.__w === 'Text') ch = this.toText(icon.pos && icon.pos[0]);
         else ch = this.renderIconChar(icon) || '＋';
-        return `<button class="pf-fab" type="button" title="${esc(n.tooltip || 'FloatingActionButton')}">${esc(ch)}</button>`;
+        const onP = n.onPressed;
+        return `<button class="pf-fab${this.live(onP)}" type="button" title="${esc(n.tooltip || 'FloatingActionButton')}"${this.actAttr(onP, [], n.tooltip || 'FloatingActionButton')}>${esc(ch)}</button>`;
       }
 
       case 'Text': case 'Text.rich': {
@@ -1167,7 +1818,8 @@
         const title = n.title != null ? this.renderNode(n.title) : '';
         const sub = n.subtitle != null ? `<div class="sub">${this.renderNode(n.subtitle)}</div>` : '';
         const trailing = n.trailing != null ? this.renderNode(n.trailing) : '';
-        return `<div class="wm-listitem">${lead}${lead ? '' : '<span class="lead">●</span>'}<div style="flex:1;min-width:0"><div class="tit">${title}</div>${sub}</div>${trailing}</div>`;
+        const onT = n.onTap;
+        return `<div class="wm-listitem${this.live(onT)}"${this.actAttr(onT, [], 'ListTile')}>${lead}${lead ? '' : '<span class="lead">●</span>'}<div style="flex:1;min-width:0"><div class="tit">${title}</div>${sub}</div>${trailing}</div>`;
       }
 
       case 'Card': {
@@ -1185,7 +1837,9 @@
         return `<div style="${css.join(';')}">${n.child != null ? this.renderNode(n.child) : kids()}</div>`;
       }
       case 'InkWell': case 'GestureDetector': case 'InkResponse': {
-        return `<div class="wm-gesture">${n.child != null ? this.renderNode(n.child) : kids()}</div>`;
+        const g = this.actAttrs({ primary: n.onTap, second: n.onDoubleTap, third: n.onLongPress, label: name });
+        const live = isCallable(n.onTap) || isCallable(n.onDoubleTap) || isCallable(n.onLongPress);
+        return `<div class="wm-gesture${live ? ' wm-live' : ''}"${g}>${n.child != null ? this.renderNode(n.child) : kids()}</div>`;
       }
 
       case 'ElevatedButton': case 'FilledButton': case 'TextButton': case 'OutlinedButton':
@@ -1201,12 +1855,15 @@
         else if (p[0] != null) label = this.renderNode(p[0]);
         let ic = '';
         if (n.icon != null) ic = this.iconHtml(n.icon && n.icon.named ? n.icon.named.icon : n.icon, null, 18);
-        const disabled = isNullSym(n.onPressed) && Object.prototype.hasOwnProperty.call(n, 'onPressed');
-        return `<button class="wm-btn ${kind}${disabled ? ' disabled' : ''}" type="button">${ic}${label}</button>`;
+        const onP = n.onPressed;
+        const disabled = isNullSym(onP) && Object.prototype.hasOwnProperty.call(n, 'onPressed');
+        return `<button class="wm-btn ${kind}${disabled ? ' disabled' : ''}${disabled ? '' : this.live(onP)}" type="button"${disabled ? '' : this.actAttr(onP, [], 'Button ' + name)}>${ic}${label}</button>`;
       }
       case 'IconButton': {
-        if (isNullSym(n.onPressed) && Object.prototype.hasOwnProperty.call(n, 'onPressed')) return `<span class="wm-iconbtn" style="opacity:.4">${this.iconHtml(n.icon, null, 22)}</span>`;
-        return `<button class="wm-iconbtn wm-gesture" type="button" style="border:none;background:transparent">${this.iconHtml(n.icon, null, 22)}</button>`;
+        const onP = n.onPressed;
+        const off = isNullSym(onP) && Object.prototype.hasOwnProperty.call(n, 'onPressed');
+        if (off) return `<span class="wm-iconbtn" style="opacity:.4">${this.iconHtml(n.icon, null, 22)}</span>`;
+        return `<button class="wm-iconbtn wm-gesture${this.live(onP)}" type="button" style="border:none;background:transparent" title="${esc(this.toText(n.tooltip || 'IconButton'))}"${this.actAttr(onP, [], n.tooltip || 'IconButton')}>${this.iconHtml(n.icon, null, 22)}</button>`;
       }
       case 'Icon': return this.iconHtml(n.icon != null ? n.icon : p[0], n.color, n.size);
       case 'Image': case 'Image.asset': case 'Image.network': case 'Image.file': {
@@ -1232,12 +1889,19 @@
         const dec = n.decoration || {};
         const label = dec.labelText != null ? this.toText(dec.labelText) : '';
         const hint = dec.hintText != null ? this.toText(dec.hintText) : '';
-        const err = dec.errorText != null && !isNullSym(dec.errorText) ? this.toText(dec.errorText) : '';
-        let val = '';
-        if (n.controller && n.controller.__sym) val = n.controller.__sym === 'null' ? '' : '';
-        if (n.initialValue != null) val = this.toText(n.initialValue);
+        const staticErr = dec.errorText != null && !isNullSym(dec.errorText) ? this.toText(dec.errorText) : '';
+        const idx = this.fieldSeq++;
+        const ctrl = n.controller && n.controller.__w === 'TextEditingController' ? n.controller : null;
+        if (ctrl) ctrl.__fieldIdx = idx;
+        const initial = n.initialValue != null ? this.toText(n.initialValue) : (ctrl ? this.controllerText(ctrl) : '');
+        const hasStored = Object.prototype.hasOwnProperty.call(this.fieldValues, idx);
+        let val = hasStored ? this.fieldValues[idx] : initial;
+        if (ctrl && !hasStored) val = this.controllerText(ctrl);
+        this.addInput(idx, n.onChanged, { initial: val, validator: n.validator, onSaved: n.onSaved, label: label || hint || ('Field ' + (idx + 1)), kind: name });
+        const err = this.fieldErrors[idx] || staticErr;
         const ob = n.obscureText === true;
-        return `<div class="wm-input">${label ? `<span class="lbl">${esc(label)}</span>` : ''}<input type="${ob ? 'password' : 'text'}" placeholder="${esc(hint || (ob ? '••••••••' : ''))}" value="${esc(ob ? (val ? '••••••' : '') : val)}" style="${err ? 'border-color:#d9534f;background:#fffafa' : ''}">${err ? `<span style="font-size:11.5px;color:#b42318">⚠ ${esc(err)}</span>` : ''}</div>`;
+        const live = isCallable(n.onChanged);
+        return `<div class="wm-input wm-field" data-wm-field="${idx}">${label ? `<span class="lbl">${esc(label)}</span>` : ''}<input type="${ob ? 'password' : 'text'}" placeholder="${esc(hint || (ob ? '••••••••' : ''))}" value="${esc(ob ? (val ? '••••••' : '') : val)}" data-wm-input="${idx}" data-wm-field="${idx}" autocomplete="off" spellcheck="false" style="${err ? 'border-color:#d9534f;background:#fffafa' : ''};${live ? 'cursor:text' : ''}">${err ? `<span class="wm-err" style="font-size:11.5px;color:#b42318">⚠ ${esc(err)}</span>` : ''}</div>`;
       }
       case 'Form': {
         const inner = n.child != null ? this.renderNode(n.child) : kids();
@@ -1246,14 +1910,20 @@
 
       case 'Checkbox': case 'Switch': case 'Radio': {
         const v = n.value === true;
-        if (name === 'Switch') return `<span class="wm-switch${v ? ' on' : ''}"><span class="sw"></span></span>`;
-        if (name === 'Checkbox') return `<input type="checkbox" ${v ? 'checked' : ''} style="width:18px;height:18px;accent-color:#2f6db3">`;
-        return `<input type="radio" ${v ? 'checked' : ''} style="accent-color:#2f6db3">`;
+        const onC = n.onChanged;
+        const live = isCallable(onC);
+        if (name === 'Switch') return `<button type="button" class="wm-switch${v ? ' on' : ''}${live ? ' wm-live' : ''}"${live ? this.actAttr(onC, [!v], 'Switch') : ''} style="border:none;background:transparent;padding:0;cursor:${live ? 'pointer' : 'default'}"><span class="sw"></span></button>`;
+        if (name === 'Checkbox') return `<input type="checkbox" ${v ? 'checked' : ''}${live ? this.actAttr(onC, [!v], 'Checkbox') : ''} style="width:18px;height:18px;accent-color:#2f6db3${live ? ';cursor:pointer' : ''}">`;
+        return `<input type="radio" ${v ? 'checked' : ''}${live ? this.actAttr(onC, [true], 'Radio') : ''} style="accent-color:#2f6db3${live ? ';cursor:pointer' : ''}">`;
       }
       case 'CheckboxListTile': case 'SwitchListTile': {
         const v = n.value === true;
-        const ctrl = name === 'SwitchListTile' ? `<span class="wm-switch${v ? ' on' : ''}"><span class="sw"></span></span>` : `<input type="checkbox" ${v ? 'checked' : ''} style="width:18px;height:18px;accent-color:#2f6db3">`;
-        return `<div class="wm-listitem"><div style="flex:1"><div class="tit">${this.renderNode(n.title)}</div>${n.subtitle != null ? `<div class="sub">${this.renderNode(n.subtitle)}</div>` : ''}</div>${ctrl}</div>`;
+        const onC = n.onChanged;
+        const live = isCallable(onC);
+        const ctrl = name === 'SwitchListTile'
+          ? `<span class="wm-switch${v ? ' on' : ''}" style="pointer-events:none"><span class="sw"></span></span>`
+          : `<input type="checkbox" ${v ? 'checked' : ''} tabindex="-1" style="width:18px;height:18px;accent-color:#2f6db3;pointer-events:none">`;
+        return `<div class="wm-listitem${live ? ' wm-live' : ''}"${live ? this.actAttr(onC, [!v], name) : ''}><div style="flex:1"><div class="tit">${this.renderNode(n.title)}</div>${n.subtitle != null ? `<div class="sub">${this.renderNode(n.subtitle)}</div>` : ''}</div>${ctrl}</div>`;
       }
       case 'Slider': {
         const v = Math.max(0, Math.min(1, Number(n.value) || 0));
@@ -1316,7 +1986,8 @@
         const fn = n.builder;
         if (fn && fn.__lambda) {
           let snap;
-          if (fut && fut.__future) snap = { __snapshot: true, connectionState: { __sym: 'ConnectionState.done' }, hasData: fut.value != null, data: fut.value, error: null, hasError: !!fut.error };
+          if (fut && fut.__future) snap = { __snapshot: true, connectionState: { __sym: 'ConnectionState.done' }, hasData: fut.value != null, data: fut.value, error: fut.error != null ? fut.error : null, hasError: fut.error != null };
+          else if (Array.isArray(fut) || typeof fut === 'string' || typeof fut === 'number') snap = { __snapshot: true, connectionState: { __sym: 'ConnectionState.done' }, hasData: true, data: fut, error: null, hasError: false };
           else snap = { __snapshot: true, connectionState: { __sym: 'ConnectionState.waiting' }, hasData: false, data: null, error: null, hasError: false };
           try {
             const v = this.callLambda(fn, [{ __sym: 'BuildContext' }, snap]);
@@ -1374,7 +2045,9 @@
   WM.render = function (code, opts) {
     const r = new WM.Renderer(opts);
     const res = r.run(code);
-    return Object.assign({}, res, { phone: res.html });
+    // `renderer` keeps the live instance cache (State objects), interaction/input
+    // registries and effect logs so the page can drive the preview interactively.
+    return Object.assign({}, res, { phone: res.html, renderer: r });
   };
   WM.renderSource = function (code, opts) {
     return WM.render(code, opts);

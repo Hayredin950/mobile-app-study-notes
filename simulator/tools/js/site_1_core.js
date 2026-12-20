@@ -382,7 +382,33 @@
     return r.top >= 70 && r.bottom <= (window.innerHeight || document.documentElement.clientHeight);
   }
 
+  // ---------------- mobile top-bar menu ----------------
+  function initTopbar() {
+    const bar = document.getElementById('topbar');
+    const toggle = bar ? bar.querySelector('.nav-toggle') : null;
+    const nav = bar ? bar.querySelector('#topnav') : null;
+    if (!bar || !toggle || !nav) return;
+    function setOpen(open) {
+      bar.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    toggle.addEventListener('click', e => {
+      e.stopPropagation();
+      setOpen(!bar.classList.contains('nav-open'));
+    });
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', e => {
+      if (bar.classList.contains('nav-open') && !bar.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && bar.classList.contains('nav-open')) { setOpen(false); toggle.focus(); }
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1020) setOpen(false); });
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
+    initTopbar();
     if (document.body.classList.contains('book-page')) initBookPage();
   });
 })();

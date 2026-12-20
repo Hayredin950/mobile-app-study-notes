@@ -14,6 +14,7 @@
   function arr(v) { return Array.isArray(v) ? v : (v == null ? [] : [v]); }
   function symName(v) { return v && typeof v === 'object' && v.__sym ? String(v.__sym) : (typeof v === 'string' ? v : ''); }
   function isNullSym(v) { return v == null || (v && v.__sym === 'null'); }
+  function isCallable(v) { return !!(v && (v.__lambda || v.__method)); }
 
   function insetsCss(v) {
     if (!v || !v.__insets) return '';
@@ -119,6 +120,7 @@
 
   // ---------- root ----------
   proto.renderRoot = function (value) {
+    this.fieldSeq = 0;
     let v = value;
     let inner;
     // unwrap MaterialApp
@@ -137,6 +139,24 @@
     if (this.opts && this.opts.phone === false) return inner;
     return `<div class="phone-frame small"><div class="pf-notch"></div><div class="pf-status"><span>9:41</span><span>▮▮▮ 100%</span></div><div class="pf-screen">${inner}</div></div>`;
   };
+
+  // ---------- interactivity helpers (write data-wm-act hooks used by site JS) ----------
+  proto.actAttr = function (fn, args, label) {
+    if (!isCallable(fn)) return '';
+    const idx = this.addInteraction(fn, args || [], label || '');
+    return idx >= 0 ? ` data-wm-act="${idx}"` : '';
+  };
+  proto.actAttrs = function (o) {
+    o = o || {};
+    const parts = [];
+    const a = this.actAttr(o.primary, o.args, o.label);
+    if (a) parts.push(a.trim());
+    const b = this.actAttr(o.second, o.args2, (o.label || '') + ' (double tap)');
+    if (b) parts.push(b.trim().replace('data-wm-act=', 'data-wm-act2='));
+    const c = this.actAttr(o.third, o.args3, (o.label || '') + ' (long press)');
+    if (c) parts.push(c.trim().replace('data-wm-act=', 'data-wm-act3='));    return parts.length ? ' ' + parts.join(' ') : '';
+  };
+  proto.live = function (fn) { return isCallable(fn) && !this.isNoopCallable(fn) ? ' wm-live' : ''; };
 
   // ---------- node dispatch ----------
   proto.renderNode = function (w) {
@@ -177,7 +197,10 @@
         const leading = n.leading != null ? this.renderNode(n.leading)
           : (n.automaticallyImplyLeading === false ? '' : `<span class="pf-back">←</span>`);
         const actions = arr(n.actions).map(a => {
-          if (a && a.__w === 'IconButton') return `<span class="pf-action">${this.iconHtml((a.named || {}).icon, null, 20)}</span>`;
+          if (a && a.__w === 'IconButton') {
+            const onP = (a.named || {}).onPressed;
+            return `<span class="pf-action${this.live(onP)}"${this.actAttr(onP, [], 'AppBar action')}>${this.iconHtml((a.named || {}).icon, null, 20)}</span>`;
+          }
           if (a && a.__w === 'Icon') return `<span class="pf-action">${this.iconHtml((a.named || {}).icon, null, 20)}</span>`;
           return `<span class="pf-action">${this.renderNode(a)}</span>`;
         }).join('');
@@ -187,19 +210,25 @@
       case 'BottomNavigationBar': {
         const items = arr(n.items);
         const cur = n.currentIndex != null ? Number(n.currentIndex) : 0;
+        const onTap = n.onTap;
         return `<div class="pf-bottom">${items.map((it, i) => {
           const nm = (it && it.named) || {};
           const ch = this.renderIconChar(nm.icon) || '•';
-          return `<span class="${i === cur ? 'on' : ''}"><i>${esc(ch)}</i>${esc(this.toText(nm.label))}</span>`;
+          const lbl = esc(this.toText(nm.label));
+          const attr = this.actAttr(onTap, [i], 'Tab ' + (this.toText(nm.label) || i));
+          return `<button type="button" class="pf-nav-item${i === cur ? ' on' : ''}${this.live(onTap)}"${attr}><i>${esc(ch)}</i>${lbl}</button>`;
         }).join('')}</div>`;
       }
       case 'NavigationBar': {
         const items = arr(n.destinations).length ? arr(n.destinations) : arr(n.children);
         const cur = n.selectedIndex != null ? Number(n.selectedIndex) : 0;
+        const onSel = n.onDestinationSelected;
         return `<div class="pf-bottom">${items.map((it, i) => {
           const nm = (it && it.named) || {};
           const ch = this.renderIconChar(nm.icon) || '•';
-          return `<span class="${i === cur ? 'on' : ''}"><i>${esc(ch)}</i>${esc(this.toText(nm.label))}</span>`;
+          const lbl = esc(this.toText(nm.label));
+          const attr = this.actAttr(onSel, [i], 'Destination ' + (this.toText(nm.label) || i));
+          return `<button type="button" class="pf-nav-item${i === cur ? ' on' : ''}${this.live(onSel)}"${attr}><i>${esc(ch)}</i>${lbl}</button>`;
         }).join('')}</div>`;
       }
       case 'BottomNavigationBarItem': case 'NavigationDestination': {
@@ -213,7 +242,8 @@
         if (icon && icon.__w === 'Icon') ch = this.renderIconChar(icon);
         else if (icon && icon.__w === 'Text') ch = this.toText(icon.pos && icon.pos[0]);
         else ch = this.renderIconChar(icon) || '＋';
-        return `<button class="pf-fab" type="button" title="${esc(n.tooltip || 'FloatingActionButton')}">${esc(ch)}</button>`;
+        const onP = n.onPressed;
+        return `<button class="pf-fab${this.live(onP)}" type="button" title="${esc(n.tooltip || 'FloatingActionButton')}"${this.actAttr(onP, [], n.tooltip || 'FloatingActionButton')}>${esc(ch)}</button>`;
       }
 
       case 'Text': case 'Text.rich': {
@@ -419,7 +449,8 @@
         const title = n.title != null ? this.renderNode(n.title) : '';
         const sub = n.subtitle != null ? `<div class="sub">${this.renderNode(n.subtitle)}</div>` : '';
         const trailing = n.trailing != null ? this.renderNode(n.trailing) : '';
-        return `<div class="wm-listitem">${lead}${lead ? '' : '<span class="lead">●</span>'}<div style="flex:1;min-width:0"><div class="tit">${title}</div>${sub}</div>${trailing}</div>`;
+        const onT = n.onTap;
+        return `<div class="wm-listitem${this.live(onT)}"${this.actAttr(onT, [], 'ListTile')}>${lead}${lead ? '' : '<span class="lead">●</span>'}<div style="flex:1;min-width:0"><div class="tit">${title}</div>${sub}</div>${trailing}</div>`;
       }
 
       case 'Card': {
@@ -437,7 +468,9 @@
         return `<div style="${css.join(';')}">${n.child != null ? this.renderNode(n.child) : kids()}</div>`;
       }
       case 'InkWell': case 'GestureDetector': case 'InkResponse': {
-        return `<div class="wm-gesture">${n.child != null ? this.renderNode(n.child) : kids()}</div>`;
+        const g = this.actAttrs({ primary: n.onTap, second: n.onDoubleTap, third: n.onLongPress, label: name });
+        const live = isCallable(n.onTap) || isCallable(n.onDoubleTap) || isCallable(n.onLongPress);
+        return `<div class="wm-gesture${live ? ' wm-live' : ''}"${g}>${n.child != null ? this.renderNode(n.child) : kids()}</div>`;
       }
 
       case 'ElevatedButton': case 'FilledButton': case 'TextButton': case 'OutlinedButton':
@@ -453,12 +486,15 @@
         else if (p[0] != null) label = this.renderNode(p[0]);
         let ic = '';
         if (n.icon != null) ic = this.iconHtml(n.icon && n.icon.named ? n.icon.named.icon : n.icon, null, 18);
-        const disabled = isNullSym(n.onPressed) && Object.prototype.hasOwnProperty.call(n, 'onPressed');
-        return `<button class="wm-btn ${kind}${disabled ? ' disabled' : ''}" type="button">${ic}${label}</button>`;
+        const onP = n.onPressed;
+        const disabled = isNullSym(onP) && Object.prototype.hasOwnProperty.call(n, 'onPressed');
+        return `<button class="wm-btn ${kind}${disabled ? ' disabled' : ''}${disabled ? '' : this.live(onP)}" type="button"${disabled ? '' : this.actAttr(onP, [], 'Button ' + name)}>${ic}${label}</button>`;
       }
       case 'IconButton': {
-        if (isNullSym(n.onPressed) && Object.prototype.hasOwnProperty.call(n, 'onPressed')) return `<span class="wm-iconbtn" style="opacity:.4">${this.iconHtml(n.icon, null, 22)}</span>`;
-        return `<button class="wm-iconbtn wm-gesture" type="button" style="border:none;background:transparent">${this.iconHtml(n.icon, null, 22)}</button>`;
+        const onP = n.onPressed;
+        const off = isNullSym(onP) && Object.prototype.hasOwnProperty.call(n, 'onPressed');
+        if (off) return `<span class="wm-iconbtn" style="opacity:.4">${this.iconHtml(n.icon, null, 22)}</span>`;
+        return `<button class="wm-iconbtn wm-gesture${this.live(onP)}" type="button" style="border:none;background:transparent" title="${esc(this.toText(n.tooltip || 'IconButton'))}"${this.actAttr(onP, [], n.tooltip || 'IconButton')}>${this.iconHtml(n.icon, null, 22)}</button>`;
       }
       case 'Icon': return this.iconHtml(n.icon != null ? n.icon : p[0], n.color, n.size);
       case 'Image': case 'Image.asset': case 'Image.network': case 'Image.file': {
@@ -484,12 +520,19 @@
         const dec = n.decoration || {};
         const label = dec.labelText != null ? this.toText(dec.labelText) : '';
         const hint = dec.hintText != null ? this.toText(dec.hintText) : '';
-        const err = dec.errorText != null && !isNullSym(dec.errorText) ? this.toText(dec.errorText) : '';
-        let val = '';
-        if (n.controller && n.controller.__sym) val = n.controller.__sym === 'null' ? '' : '';
-        if (n.initialValue != null) val = this.toText(n.initialValue);
+        const staticErr = dec.errorText != null && !isNullSym(dec.errorText) ? this.toText(dec.errorText) : '';
+        const idx = this.fieldSeq++;
+        const ctrl = n.controller && n.controller.__w === 'TextEditingController' ? n.controller : null;
+        if (ctrl) ctrl.__fieldIdx = idx;
+        const initial = n.initialValue != null ? this.toText(n.initialValue) : (ctrl ? this.controllerText(ctrl) : '');
+        const hasStored = Object.prototype.hasOwnProperty.call(this.fieldValues, idx);
+        let val = hasStored ? this.fieldValues[idx] : initial;
+        if (ctrl && !hasStored) val = this.controllerText(ctrl);
+        this.addInput(idx, n.onChanged, { initial: val, validator: n.validator, onSaved: n.onSaved, label: label || hint || ('Field ' + (idx + 1)), kind: name });
+        const err = this.fieldErrors[idx] || staticErr;
         const ob = n.obscureText === true;
-        return `<div class="wm-input">${label ? `<span class="lbl">${esc(label)}</span>` : ''}<input type="${ob ? 'password' : 'text'}" placeholder="${esc(hint || (ob ? '••••••••' : ''))}" value="${esc(ob ? (val ? '••••••' : '') : val)}" style="${err ? 'border-color:#d9534f;background:#fffafa' : ''}">${err ? `<span style="font-size:11.5px;color:#b42318">⚠ ${esc(err)}</span>` : ''}</div>`;
+        const live = isCallable(n.onChanged);
+        return `<div class="wm-input wm-field" data-wm-field="${idx}">${label ? `<span class="lbl">${esc(label)}</span>` : ''}<input type="${ob ? 'password' : 'text'}" placeholder="${esc(hint || (ob ? '••••••••' : ''))}" value="${esc(ob ? (val ? '••••••' : '') : val)}" data-wm-input="${idx}" data-wm-field="${idx}" autocomplete="off" spellcheck="false" style="${err ? 'border-color:#d9534f;background:#fffafa' : ''};${live ? 'cursor:text' : ''}">${err ? `<span class="wm-err" style="font-size:11.5px;color:#b42318">⚠ ${esc(err)}</span>` : ''}</div>`;
       }
       case 'Form': {
         const inner = n.child != null ? this.renderNode(n.child) : kids();
@@ -498,14 +541,20 @@
 
       case 'Checkbox': case 'Switch': case 'Radio': {
         const v = n.value === true;
-        if (name === 'Switch') return `<span class="wm-switch${v ? ' on' : ''}"><span class="sw"></span></span>`;
-        if (name === 'Checkbox') return `<input type="checkbox" ${v ? 'checked' : ''} style="width:18px;height:18px;accent-color:#2f6db3">`;
-        return `<input type="radio" ${v ? 'checked' : ''} style="accent-color:#2f6db3">`;
+        const onC = n.onChanged;
+        const live = isCallable(onC);
+        if (name === 'Switch') return `<button type="button" class="wm-switch${v ? ' on' : ''}${live ? ' wm-live' : ''}"${live ? this.actAttr(onC, [!v], 'Switch') : ''} style="border:none;background:transparent;padding:0;cursor:${live ? 'pointer' : 'default'}"><span class="sw"></span></button>`;
+        if (name === 'Checkbox') return `<input type="checkbox" ${v ? 'checked' : ''}${live ? this.actAttr(onC, [!v], 'Checkbox') : ''} style="width:18px;height:18px;accent-color:#2f6db3${live ? ';cursor:pointer' : ''}">`;
+        return `<input type="radio" ${v ? 'checked' : ''}${live ? this.actAttr(onC, [true], 'Radio') : ''} style="accent-color:#2f6db3${live ? ';cursor:pointer' : ''}">`;
       }
       case 'CheckboxListTile': case 'SwitchListTile': {
         const v = n.value === true;
-        const ctrl = name === 'SwitchListTile' ? `<span class="wm-switch${v ? ' on' : ''}"><span class="sw"></span></span>` : `<input type="checkbox" ${v ? 'checked' : ''} style="width:18px;height:18px;accent-color:#2f6db3">`;
-        return `<div class="wm-listitem"><div style="flex:1"><div class="tit">${this.renderNode(n.title)}</div>${n.subtitle != null ? `<div class="sub">${this.renderNode(n.subtitle)}</div>` : ''}</div>${ctrl}</div>`;
+        const onC = n.onChanged;
+        const live = isCallable(onC);
+        const ctrl = name === 'SwitchListTile'
+          ? `<span class="wm-switch${v ? ' on' : ''}" style="pointer-events:none"><span class="sw"></span></span>`
+          : `<input type="checkbox" ${v ? 'checked' : ''} tabindex="-1" style="width:18px;height:18px;accent-color:#2f6db3;pointer-events:none">`;
+        return `<div class="wm-listitem${live ? ' wm-live' : ''}"${live ? this.actAttr(onC, [!v], name) : ''}><div style="flex:1"><div class="tit">${this.renderNode(n.title)}</div>${n.subtitle != null ? `<div class="sub">${this.renderNode(n.subtitle)}</div>` : ''}</div>${ctrl}</div>`;
       }
       case 'Slider': {
         const v = Math.max(0, Math.min(1, Number(n.value) || 0));
@@ -568,7 +617,8 @@
         const fn = n.builder;
         if (fn && fn.__lambda) {
           let snap;
-          if (fut && fut.__future) snap = { __snapshot: true, connectionState: { __sym: 'ConnectionState.done' }, hasData: fut.value != null, data: fut.value, error: null, hasError: !!fut.error };
+          if (fut && fut.__future) snap = { __snapshot: true, connectionState: { __sym: 'ConnectionState.done' }, hasData: fut.value != null, data: fut.value, error: fut.error != null ? fut.error : null, hasError: fut.error != null };
+          else if (Array.isArray(fut) || typeof fut === 'string' || typeof fut === 'number') snap = { __snapshot: true, connectionState: { __sym: 'ConnectionState.done' }, hasData: true, data: fut, error: null, hasError: false };
           else snap = { __snapshot: true, connectionState: { __sym: 'ConnectionState.waiting' }, hasData: false, data: null, error: null, hasError: false };
           try {
             const v = this.callLambda(fn, [{ __sym: 'BuildContext' }, snap]);
@@ -626,7 +676,9 @@
   WM.render = function (code, opts) {
     const r = new WM.Renderer(opts);
     const res = r.run(code);
-    return Object.assign({}, res, { phone: res.html });
+    // `renderer` keeps the live instance cache (State objects), interaction/input
+    // registries and effect logs so the page can drive the preview interactively.
+    return Object.assign({}, res, { phone: res.html, renderer: r });
   };
   WM.renderSource = function (code, opts) {
     return WM.render(code, opts);

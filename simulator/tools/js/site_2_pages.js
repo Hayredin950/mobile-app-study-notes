@@ -46,11 +46,26 @@
     const moreBtn = document.getElementById('libMore');
     const bookChips = $$('#libBookChips .chip');
     const kindChips = $$('#libKindChips .chip');
+    const filterWrap = document.getElementById('libFilters');
+    const filterToggle = document.getElementById('libFilterToggle');
+    const filterCount = document.getElementById('libFilterCount');
     const state = { q: '', book: 'all', kind: 'all', shown: 24 };
 
     // initial active chips
     bookChips.forEach(c => c.classList.toggle('active', c.dataset.libBook === 'all'));
     kindChips.forEach(c => c.classList.toggle('active', c.dataset.libKind === 'all'));
+
+    function paintFilterCount() {
+      const n = (state.book !== 'all' ? 1 : 0) + (state.kind !== 'all' ? 1 : 0);
+      if (filterCount) filterCount.textContent = n ? ` · ${n} active` : '';
+      if (filterToggle) filterToggle.classList.toggle('has-active', n > 0);
+    }
+    if (filterToggle && filterWrap) {
+      filterToggle.addEventListener('click', () => {
+        const open = filterWrap.classList.toggle('open');
+        filterToggle.setAttribute('aria-expanded', String(open));
+      });
+    }
 
     function filtered() {
       const toks = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -106,14 +121,15 @@
     bookChips.forEach(c => c.addEventListener('click', () => {
       state.book = c.dataset.libBook;
       bookChips.forEach(x => x.classList.toggle('active', x === c));
-      state.shown = 24; render();
+      state.shown = 24; paintFilterCount(); render();
     }));
     kindChips.forEach(c => c.addEventListener('click', () => {
       state.kind = c.dataset.libKind;
       kindChips.forEach(x => x.classList.toggle('active', x === c));
-      state.shown = 24; render();
+      state.shown = 24; paintFilterCount(); render();
     }));
     moreBtn.addEventListener('click', () => { state.shown += 24; render(); });
+    paintFilterCount();
     results.addEventListener('click', async e => {
       const btn = e.target.closest('.btn-copy-lib');
       if (!btn) return;
@@ -136,6 +152,8 @@
     if (!form) return;
     const input = document.getElementById('searchInput');
     const filters = document.getElementById('searchFilters');
+    const filterToggle = document.getElementById('searchFilterToggle');
+    const filterCurrent = document.getElementById('searchFilterCurrent');
     const meta = document.getElementById('searchMeta');
     const resultsEl = document.getElementById('searchResults');
     const NOTES = window.STUDY_NOTES || [];
@@ -144,9 +162,17 @@
     let type = params.get('type') || 'all';
     input.value = q;
 
+    const TYPE_LABEL = { all: 'Everything', notes: 'Book text', code: 'Code examples', demos: 'Simulations' };
+    if (filterToggle && filters) {
+      filterToggle.addEventListener('click', () => {
+        const open = filters.classList.toggle('open');
+        filterToggle.setAttribute('aria-expanded', String(open));
+      });
+    }
     function setType(t) {
       type = t;
       $$('.chip', filters).forEach(c => c.classList.toggle('active', c.dataset.sf === type));
+      if (filterCurrent) filterCurrent.textContent = ' · ' + (TYPE_LABEL[type] || 'Everything');
       render();
     }
     $$('.chip', filters).forEach(c => c.addEventListener('click', () => setType(c.dataset.sf)));
@@ -162,11 +188,16 @@
       const raw = q.trim();
       if (!raw) {
         filters.hidden = true;
+        filters.classList.remove('open');
+        if (filterToggle) { filterToggle.hidden = true; filterToggle.setAttribute('aria-expanded', 'false'); }
+        if (filterCurrent) filterCurrent.textContent = '';
         meta.textContent = '';
         resultsEl.innerHTML = `<div class="empty-state"><h3>Search across every book, code example and simulation</h3><p>Type a topic, a widget name, an error message or a phrase from the notes. Try “ValueKey”, “RenderFlex”, “watch vs read”, “FutureBuilder” or “FormatException”.</p></div>`;
         return;
       }
       filters.hidden = false;
+      if (filterToggle) filterToggle.hidden = false;
+      if (filterCurrent) filterCurrent.textContent = ' · ' + (TYPE_LABEL[type] || 'Everything');
       const tokens = raw.toLowerCase().split(/\s+/).filter(Boolean);
       const phrase = raw.toLowerCase();
       const hits = [];
@@ -450,13 +481,14 @@
       <div class="editor-bar" style="border-radius:0 0 12px 12px"><button class="btn btn-run" id="flutterRenderBtn" type="button">▶ Re-render preview</button><span class="hint">Runs WidgetMock in the browser</span></div>
     </div>
     <div class="sim-pane-body" style="border-top:1px solid var(--line-soft)">
-      <div class="lab-callout"><b>What you are looking at:</b> WidgetMock parses the Flutter constructors in this snippet, evaluates their arguments, and lays them out in a phone-sized preview using the same layout rules Flutter describes. Widgets it cannot faithfully draw appear as labelled placeholders instead of being faked.</div>
+      <div class="lab-callout"><b>What you are looking at:</b> WidgetMock parses the Flutter constructors in this snippet, evaluates their arguments, and lays them out in a phone-sized preview. When the snippet has callbacks (onPressed, onTap, onChanged, setState…), the preview is <b>interactive</b>: click / tap the controls or type in fields and the mock runs those callbacks and re-renders. Widgets or logic it cannot faithfully evaluate appear as labelled placeholders instead of being faked.</div>
     </div>
   </section>
   <section class="sim-pane">
-    <div class="sim-pane-head"><span class="grow">Live widget preview</span><span class="tag">WidgetMock renderer</span></div>
+    <div class="sim-pane-head"><span class="grow">Live widget preview</span><span class="tag" id="flutterModeTag">WidgetMock</span></div>
     <div class="sim-pane-body" style="background:var(--paper)">
-      <div id="flutterPreview" style="display:flex;justify-content:center"></div>
+      <div id="flutterPreview" class="wm-preview-host" style="display:flex;justify-content:center"></div>
+      <div id="flutterLive" class="wm-live-strip" aria-live="polite" hidden></div>
       <div id="flutterWarn" style="margin-top:12px"></div>
     </div>
   </section>
@@ -468,24 +500,156 @@
 
       const preview = document.getElementById('flutterPreview');
       const warn = document.getElementById('flutterWarn');
-      function renderWidget(code) {
+      const live = document.getElementById('flutterLive');
+      const modeTag = document.getElementById('flutterModeTag');
+      let simState = null; // { renderer } for the currently mounted preview
+
+      function captureFocus() {
+        const a = document.activeElement;
+        if (a && a.matches && a.matches('input[data-wm-field]') && preview.contains(a)) {
+          return { field: a.getAttribute('data-wm-field'), start: a.selectionStart, end: a.selectionEnd };
+        }
+        return null;
+      }
+      function restoreFocus(f) {
+        if (!f || f.field == null) return;
+        const el = preview.querySelector(`input[data-wm-field="${f.field}"]`);
+        if (!el) return;
+        try {
+          el.focus({ preventScroll: true });
+          if (f.start != null && el.type !== 'checkbox') el.setSelectionRange(f.start, f.end);
+        } catch (e) { /* ignore */ }
+      }
+      function renderLive(r) {
+        const items = [];
+        if (r && r.prints) for (const p of r.prints) items.push({ kind: 'print', text: 'print → ' + p });
+        if (r && r.effects) for (const e of r.effects) items.push({ kind: 'effect', text: e });
+        if (!items.length) { live.hidden = true; live.innerHTML = ''; return; }
+        live.hidden = false;
+        live.innerHTML = `<span class="lbl">Live output</span>` + items.map(i => `<span class="wm-live-chip ${i.kind}">${esc(i.text)}</span>`).join('');
+      }
+      function renderNotes(r) {
+        const notes = [];
+        if (r && !r.ok) notes.push(`<div class="lab-callout warn"><b>Preview note:</b> ${esc(r.reason || 'This snippet is not a complete widget tree.')}</div>`);
+        if (r && r.errors && r.errors.length) notes.push(`<div class="lab-callout bad"><b>Runtime errors in the code:</b> ${esc(r.errors.slice(0, 4).join(' · '))}</div>`);
+        if (r && r.warnings && r.warnings.length) notes.push(`<div class="lab-callout warn"><b>Warnings:</b> ${esc(r.warnings.slice(0, 4).join(' · '))}</div>`);
+        if ((r && r.ok && /wm-placeholder/.test(r.html || ''))) notes.push('<div class="lab-callout"><b>Dashed boxes</b> are parts of the tree the mock cannot draw faithfully (for example a custom widget class or a layout that only makes sense at runtime). The note inside explains what it is.</div>');
+        if (r && r.ok) {
+          if (r.interactive) notes.push('<div class="lab-callout good"><b>Interactive preview:</b> tap / click the highlighted controls (FAB, buttons, tabs, switches, tiles) or type into a text field. Callbacks such as <code>setState()</code> run in a tiny in-browser interpreter, so the phone re-renders live. <code>print()</code>, SnackBars and Navigator calls show up in the <b>Live output</b> strip above.</div>');
+          else notes.push('<div class="lab-callout"><b>Static preview:</b> this snippet has no state-changing callbacks (or only empty <code>() {}</code> placeholders), so its controls do not react to taps — it is showing layout and styling only. Use <b>Edit &amp; preview</b> to add a callback, or open a guided demo below for the interactive version.</div>');
+        }
+        if (b.demo && demoMap[b.demo]) {
+          notes.push(`<div class="lab-callout violet"><b>Interactive guided lab:</b> <a href="${demoUrl(b.demo)}"><b>Run the ${esc(demoMap[b.demo].title)} lab →</b></a> — it walks through this exact concept with step controls and a live Flutter-style simulation.</div>`);
+          notes.push(`<div class="lab-callout"><b>More interactive practice:</b> <a href="${S.base}labs.html">browse the class project labs →</a></div>`);
+        } else {
+          notes.push(`<div class="lab-callout"><b>More interactive practice:</b> <a href="${S.base}demos.html">browse the ${DEMOS.length} guided demos →</a> · <a href="${S.base}labs.html">class project labs →</a></div>`);
+        }
+        warn.innerHTML = notes.join('');
+      }
+      function showResult(r, opts) {
+        opts = opts || {};
+        if (opts.fresh) simState = (r && r.ok && r.renderer) ? { renderer: r.renderer } : null;
+        if (!r) return r;
+        const focus = opts.focus !== undefined ? opts.focus : captureFocus();
+        const oldBody = preview.querySelector('.pf-body');
+        const oldScroll = oldBody ? oldBody.scrollTop : 0;
+        const oldLists = [...preview.querySelectorAll('.wm-listview')].map(el => el.scrollTop);
+        if (r.ok && /phone-frame/.test(r.html || '')) preview.innerHTML = r.html;
+        else preview.innerHTML = phone(`<div class="pf-body">${(r.html) || '<div class="wm-placeholder"><div class="ph-tag">Preview failed</div></div>'}</div>`);
+        const newBody = preview.querySelector('.pf-body');
+        if (newBody && oldScroll) newBody.scrollTop = oldScroll;
+        [...preview.querySelectorAll('.wm-listview')].forEach((el, i) => { if (oldLists[i]) el.scrollTop = oldLists[i]; });
+        // keyboard support for non-native clickable elements (GestureDetector, ListTile…)
+        preview.querySelectorAll('[data-wm-act], [data-wm-act2], [data-wm-act3]').forEach(el => {
+          if (!/^(BUTTON|INPUT|A)$/.test(el.tagName) && !el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); }
+        });
+        if (opts.focus === undefined) restoreFocus(focus);
+        // mode tag
+        modeTag.textContent = r.ok ? (r.interactive ? 'Interactive — tap the controls' : 'Static preview') : 'Preview unavailable';
+        modeTag.className = 'tag' + (r.ok && r.interactive ? ' tag-live' : '');
+        renderLive(r);
+        renderNotes(r);
+        return r;
+      }
+      function fireAttr(el, attr) {
+        if (!simState || !el) return;
+        const idx = el.getAttribute(attr);
+        if (idx == null) return;
+        const rr = simState.renderer;
+        const f = captureFocus();
+        let res = null;
+        try { res = rr.invokeInteraction(Number(idx)); }
+        catch (e) { res = { ok: false, effects: ['Callback error: ' + (e && e.message || e)], prints: [], warnings: rr.warnings || [], errors: rr.errors || [] }; }
+        if (!res) return;
+        if (res.ok && res.html) showResult(res, { focus: f });
+        else { renderLive(res); renderNotes(Object.assign({ ok: false, interactive: false, html: '' }, res, { warnings: rr.warnings || [], errors: rr.errors || [] })); }
+      }
+      function renderWidget(code, opts) {
+        opts = opts || {};
         if (!window.WidgetMock) {
           preview.innerHTML = `<div class="error-box">WidgetMock did not load.</div>`;
           return null;
         }
         let r;
         try { r = WidgetMock.render(code); }
-        catch (e) { r = { ok: false, html: '', reason: e && e.message || String(e), warnings: [], errors: [] }; }
-        if (r && r.ok && /phone-frame/.test(r.html || '')) preview.innerHTML = r.html;
-        else preview.innerHTML = phone(`<div class="pf-body">${(r && r.html) || '<div class="wm-placeholder"><div class="ph-tag">Preview failed</div></div>'}</div>`);
-        const notes = [];
-        if (r && !r.ok) notes.push(`<div class="lab-callout warn"><b>Preview note:</b> ${esc(r.reason || 'This snippet is not a complete widget tree.')}</div>`);
-        if (r && r.errors && r.errors.length) notes.push(`<div class="lab-callout bad"><b>Runtime errors in the code:</b> ${esc(r.errors.slice(0, 4).join(' · '))}</div>`);
-        if (r && r.warnings && r.warnings.length) notes.push(`<div class="lab-callout warn"><b>Warnings:</b> ${esc(r.warnings.slice(0, 4).join(' · '))}</div>`);
-        if ((r && /wm-placeholder/.test(r.html || '')) && r.ok) notes.push('<div class="lab-callout"><b>Dashed boxes</b> are parts of the tree the mock cannot draw faithfully (for example a custom widget class or a layout that only makes sense at runtime). The note inside explains what it is.</div>');
-        warn.innerHTML = notes.join('');
+        catch (e) { r = { ok: false, html: '', reason: e && e.message || String(e), warnings: [], errors: [], prints: [], effects: [] }; }
+        showResult(r, { fresh: true, focus: opts.focus !== undefined ? opts.focus : null });
         return r;
       }
+
+      // delegated interaction handling — attached once per page
+      let tapTimer = null, tapTarget = null, pressTimer = null, longFired = false;
+      preview.addEventListener('pointerdown', (e) => {
+        const el = e.target.closest && e.target.closest('[data-wm-act3]');
+        if (!el || !simState) return;
+        longFired = false;
+        clearTimeout(pressTimer);
+        pressTimer = setTimeout(() => { longFired = true; fireAttr(el, 'data-wm-act3'); }, 480);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => preview.addEventListener(ev, () => clearTimeout(pressTimer)));
+      preview.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('[data-wm-act3]')) e.preventDefault(); });
+      preview.addEventListener('click', (e) => {
+        if (!simState) return;
+        const el = e.target.closest && e.target.closest('[data-wm-act], [data-wm-act2]');
+        if (!el || !preview.contains(el)) return;
+        if (el.classList.contains('disabled')) return;
+        if (longFired) { longFired = false; e.preventDefault(); return; }
+        const hasDouble = el.hasAttribute('data-wm-act2');
+        if (hasDouble) {
+          if (tapTimer && tapTarget === el) {
+            clearTimeout(tapTimer); tapTimer = null; tapTarget = null;
+            if (el.getAttribute('data-wm-act2') != null) fireAttr(el, 'data-wm-act2');
+            return;
+          }
+          if (el.getAttribute('data-wm-act') != null) {
+            tapTarget = el;
+            tapTimer = setTimeout(() => { tapTimer = null; tapTarget = null; if (el.isConnected) fireAttr(el, 'data-wm-act'); }, 260);
+          }
+          return;
+        }
+        fireAttr(el, 'data-wm-act');
+      });
+      preview.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const el = e.target.closest && e.target.closest('[data-wm-act], [data-wm-act2]');
+        if (!el || /^(BUTTON|INPUT|A)$/.test(el.tagName)) return;
+        e.preventDefault();
+        if (el.getAttribute('data-wm-act') != null) fireAttr(el, 'data-wm-act');
+        else if (el.getAttribute('data-wm-act2') != null) fireAttr(el, 'data-wm-act2');
+      });
+      preview.addEventListener('input', (e) => {
+        const inp = e.target.closest && e.target.closest('input[data-wm-input]');
+        if (!inp || !simState) return;
+        const rr = simState.renderer;
+        const idx = Number(inp.getAttribute('data-wm-input'));
+        const f = { field: String(idx), start: inp.selectionStart, end: inp.selectionEnd };
+        let res = null;
+        try { res = rr.invokeField(idx, inp.value); }
+        catch (err) { res = { ok: false, effects: ['Input callback error: ' + (err && err.message || err)], prints: [], warnings: rr.warnings || [], errors: rr.errors || [] }; }
+        if (res && res.ok && res.html) showResult(res, { focus: f });
+        else if (res) { renderLive(res); }
+      });
+
       const r = renderWidget(b.code);
       const ex = explainBlock(b, null);
       document.getElementById('whyPane').innerHTML = htmlList(ex.why);

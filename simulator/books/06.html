@@ -16,17 +16,19 @@
 <body class="book-page" data-book="06">
 <a class="skip-link" href="#book-body">Skip to content</a>
 <div class="read-progress"><span id="readBar"></span></div>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="" href="../index.html">Hub</a>
       <a class="active" href="../index.html#books">Books</a>
       <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
       <a class="" href="../library.html">Code library</a>
       <a class="" href="../search.html">Search</a>
     </nav>
     <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <div class="mobile-bar">
@@ -198,7 +200,7 @@ ones you got wrong — spaced repetition beats re-reading.</li>
 <code>flutter run</code>/<code>flutter test</code> for widgets). You
 remember what your fingers have typed.</li>
 </ol>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 20%" />
@@ -273,7 +275,7 @@ remember what your fingers have typed.</li>
 <td>25/30</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="note">
 <p>The mark totals are a guide, not a scoreboard. A wrong answer you
 understand and log is worth more than a lucky guess you skip.</p>
@@ -312,7 +314,7 @@ user see?</li>
 </ol>
 <div class="answer">
 <p><strong>Diagnostic key</strong></p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -426,7 +428,7 @@ value.</td>
 <td>Drill 6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <h2 id="drill-1-flutter-foundations-chapter-1">2. Drill 1 — Flutter
 foundations (Chapter 1)</h2>
@@ -837,7 +839,7 @@ dependency.</p>
 <div class="answer">
 <p><strong>Drill 2 — answers</strong></p>
 <p><strong>Set A (12 × 1).</strong></p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -919,7 +921,7 @@ already compiled in the VM.</td>
 widget.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Set B (5 × 2).</strong> 1. The name must be a valid Dart
 package name: <strong>lowercase letters, digits and underscores
 only</strong> (snake_case), starting with a letter, no spaces/capitals.
@@ -1742,7 +1744,7 @@ waits 100 ms and returns <code>'Hello, $name'</code>; and a
 <div class="answer">
 <p><strong>Drill 3 — answers</strong></p>
 <p><strong>Set A — output table (50 × 1).</strong></p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -2062,7 +2064,7 @@ are never equal with <code>==</code>.</td>
 throwing.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Set B (12 × 2 — 1 for kind/cause, 1 for fix).</strong> 1.
 <strong>Compile-time.</strong> <code>name</code> is nullable,
 <code>.length</code> cannot be accessed unconditionally. Fix:
@@ -3865,7 +3867,7 @@ state and layout) are reused.</li>
 <h2 id="progress-log-and-error-notebook">9. Progress log and error
 notebook</h2>
 <h3 id="score-log">9.1 Score log</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Date</th>
@@ -3966,10 +3968,10 @@ notebook</h2>
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="error-notebook-copy-this-table-for-every-mistake">9.2 Error
 notebook (copy this table for every mistake)</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 20%" />
@@ -4037,7 +4039,7 @@ notebook (copy this table for every mistake)</h3>
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="checklist">
 <p>Before you move on to the mock exams, you should be able to do these
 <strong>without notes</strong>:</p>

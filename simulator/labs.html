@@ -1,0 +1,2628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Labs — Class Projects, Interactive · FlutterStudy</title>
+<meta name="description" content="The Mobile Application Development class projects — common widgets, forms, gestures, navigation, the coffee app and practice — as interactive browser simulations with source code and runnable zips.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12365e">
+
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="hub-page labs-page">
+<a class="skip-link" href="#labs">Skip to labs</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
+    <nav class="topnav" id="topnav" aria-label="Main">
+      <a class="" href="index.html">Hub</a>
+      <a class="" href="index.html#books">Books</a>
+      <a class="" href="demos.html">Simulations</a>
+      <a class="active" href="labs.html">Labs</a>
+      <a class="" href="library.html">Code library</a>
+      <a class="" href="search.html">Search</a>
+    </nav>
+    <a class="top-search" href="search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
+  </div>
+</header>
+<main>
+  <header class="page-hero">
+    <div class="eyebrow light">Course labs · class projects</div>
+    <h1>10 class projects, running right here</h1>
+    <p>Every project the class built — common widgets, forms, gestures, navigation, the coffee app and the practice snippet — as an interactive simulation you can tap, type in and break, with the original Dart source and a clean runnable <code>.zip</code>.</p>
+    <div class="page-hero-actions">
+      <a class="btn btn-light" href="demos.html">Guided simulations →</a>
+      <a class="btn btn-ghost-light" href="library.html">Code library</a>
+      <a class="btn btn-ghost-light" href="#labs">Browse labs ↓</a>
+    </div>
+  </header>
+  <section class="labs-toolbar" id="labs">
+    <div class="chip-row" id="labGroupChips" aria-label="Filter labs by topic"><button class="chip active" type="button" data-lab-group="all">All labs</button><button class="chip" type="button" data-lab-group="widgets">Common widgets</button><button class="chip" type="button" data-lab-group="forms">Forms</button><button class="chip" type="button" data-lab-group="gestures">Gestures</button><button class="chip" type="button" data-lab-group="nav">Navigation</button><button class="chip" type="button" data-lab-group="coffee">Coffee</button><button class="chip" type="button" data-lab-group="practice">Practice</button></div>
+    <div class="labs-count" id="labCount">Showing all 10 class labs</div>
+  </section>
+  <div class="labs-list" id="labsList">
+<article class="lab-card" id="lab-commonw" data-lab="commonw" data-group="widgets" style="--accent:#b97a00">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">🧱</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Common widgets · <code>SemI2026/commonw</code></div>
+      <h2>Common Widgets — completed app</h2>
+      <p class="lab-blurb">The finished CommonWidget screen: amber AppBar with action icons, a Wrap header, Container, Divider, Register/Cancel buttons, a PopupMenuButton that shows a SnackBar, an image asset, a notched FAB and a BottomAppBar.</p>
+      <div class="lab-tags"><span class="pill good">Complete</span><span>StatelessWidget</span><span>Wrap</span><span>PopupMenuButton</span><span>Scaffold</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/commonw.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-commonw-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="commonw"></div>
+      
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Tap the list button (▤) in the light-green box and pick <b>Food</b>, <b>Music</b> or <b>Flight</b> — the SnackBar shows the selected title.</li><li>Compare the header with the starter: <code>Wrap</code> lets <em>Mobile Application Development</em> sit on the next line instead of overflowing.</li><li>Register, Cancel, the FAB and the play icon all use <code>onPressed: () {}</code> — tap them: nothing happens, and the output strip explains why.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout good"><b>Fixed from the starter:</b> the first <code>Row</code> became a <code>Wrap</code>, so the two text runs wrap on narrow phones instead of throwing <code>RenderFlex overflowed</code>. The menu items are a typed <code>List&lt;ToDoMenuItem&gt;</code> with <code>const</code> and <code>required</code> fields, and the SnackBar uses <code>selectedItem.title</code> directly.</div><div class="lab-callout"><b>Image asset:</b> <code>Image.asset('assets/images/photo1.png', width: 1000, height: 1000)</code> is scaled down by the constraints of the padded Column, and <code>assets/images/</code> is listed under <code>flutter: assets:</code> in <code>pubspec.yaml</code>. Without that entry the app throws <code>Unable to load asset</code>.</div><div class="lab-callout"><b>Layout parts:</b> <code>Scaffold</code> gives the page its slots (AppBar, body, FAB, bottomNavigationBar). <code>BottomAppBar</code> with <code>CircularNotchedRectangle</code> leaves the notch for the FAB. The <code>PopupMenuButton</code> sits in a fixed-height, full-width light-green <code>Container</code>.</div><div class="lab-callout violet"><b>There is more in this project:</b> <code>lib/src/demo.dart</code> is the complete TaskMate to-do app — try it in the next lab card.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-commonw-source">
+    <summary><span class="src-arrow">▸</span> Source code — 4 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">pubspec.yaml</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">lib/main.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="2">lib/src/home.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="3">lib/src/demo.dart</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">commonw</span>
+<span class="t-kw">description</span>: &quot;A new Flutter project.&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span>
+  <span class="t-kw">assets</span>:
+    - <span class="t-st">assets/images/</span></code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">src/home.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kt">void</span> main() {
+  runApp(<span class="t-kw">const</span> MainApp());
+}
+<span class="t-kw">class</span> <span class="t-cls">MainApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> MainApp({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> <span class="t-kw">const</span> MaterialApp(
+      debugShowCheckedModeBanner: <span class="t-kc">false</span>,
+      home: Home(),
+      );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="2" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Home</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Home({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        leading: IconButton(icon: Icon(Icons.menu), onPressed: () {}),
+        title: Text(<span class="t-st">&quot;</span><span class="t-st">Common Widget</span><span class="t-st">&quot;</span>),
+        backgroundColor: Colors.amber,
+        actions: [
+          IconButton(onPressed: () {}, icon: Icon(Icons.more_vert)),
+          IconButton(onPressed: () {}, icon: Icon(Icons.bookmark_add_outlined)),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(<span class="t-num">20.0</span>),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      <span class="t-st">&#x27;</span><span class="t-st">Elective I:  </span><span class="t-st">&#x27;</span>,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: <span class="t-num">16</span>,
+                      ),
+                    ),
+                    Text(<span class="t-st">&#x27;</span><span class="t-st">Mobile Application Development</span><span class="t-st">&#x27;</span>),
+                  ],
+                ),
+                SizedBox(height: <span class="t-num">20</span>),
+                Container(
+                  height: <span class="t-num">40</span>,
+                  width: <span class="t-num">200</span>,
+                  decoration: BoxDecoration(color: Colors.grey),
+                  child: Text(<span class="t-st">&#x27;</span><span class="t-st">Within container</span><span class="t-st">&#x27;</span>),
+                ),
+                Divider(color: Colors.black, thickness: <span class="t-num">1.3</span>),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ElevatedButton(onPressed: () {}, child: Text(<span class="t-st">&#x27;</span><span class="t-st">Register</span><span class="t-st">&#x27;</span>)),
+                    ElevatedButton(onPressed: () {}, child: Text(<span class="t-st">&#x27;</span><span class="t-st">Cancel</span><span class="t-st">&#x27;</span>)),
+                  ],
+                ),
+                Divider(color: Colors.black, thickness: <span class="t-num">1.3</span>),
+                <span class="t-kw">const</span> PopupMenuB(),
+                Divider(color: Colors.black, thickness: <span class="t-num">1.3</span>),
+        	Image.asset(
+  <span class="t-st">&#x27;</span><span class="t-st">assets/images/photo1.png</span><span class="t-st">&#x27;</span>,
+  width: <span class="t-num">1000</span>,
+  height: <span class="t-num">1000</span>,
+),
+		
+              ],
+            ),
+          ),
+        ),
+      ),
+      <span class="t-c">//floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,</span>
+      floatingActionButton: FloatingActionButton(
+        shape: CircleBorder(),
+        onPressed: () {},
+        child: Icon(Icons.add_outlined),
+        backgroundColor: Colors.lightGreen.shade500,
+      ),
+      bottomNavigationBar: BottomAppBar(
+        shape: CircularNotchedRectangle(),
+        color: Colors.lightGreen.shade100,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            IconButton(onPressed: () {}, icon: Icon(Icons.play_arrow)),
+            Icon(Icons.pause),
+            SizedBox(width: <span class="t-num">25.0</span>),
+            Icon(Icons.stop),
+            Icon(Icons.record_voice_over),
+            Padding(padding: EdgeInsets.all(<span class="t-num">32.0</span>)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">ToDoMenuItem</span> {
+  <span class="t-kw">final</span> <span class="t-kt">String</span> title;
+  <span class="t-kw">final</span> IconData icon;
+
+  <span class="t-kw">const</span> ToDoMenuItem({<span class="t-kw">required</span> <span class="t-kw">this</span>.title, <span class="t-kw">required</span> <span class="t-kw">this</span>.icon});
+}
+
+<span class="t-kw">const</span> List<span class="t-op">&lt;</span>ToDoMenuItem<span class="t-op">&gt;</span> todo <span class="t-op">=</span> [
+  ToDoMenuItem(title: <span class="t-st">&#x27;</span><span class="t-st">Food</span><span class="t-st">&#x27;</span>, icon: Icons.fastfood),
+  ToDoMenuItem(title: <span class="t-st">&#x27;</span><span class="t-st">Music</span><span class="t-st">&#x27;</span>, icon: Icons.audiotrack),
+  ToDoMenuItem(title: <span class="t-st">&#x27;</span><span class="t-st">Flight</span><span class="t-st">&#x27;</span>, icon: Icons.flight),
+];
+
+<span class="t-kw">class</span> <span class="t-cls">PopupMenuB</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> PopupMenuB({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Container(
+      color: Colors.lightGreen.shade200,
+      height: <span class="t-num">150</span>,
+      width: <span class="t-kt">double</span>.infinity,
+      child: Center(
+        child: PopupMenuButton<span class="t-op">&lt;</span>ToDoMenuItem<span class="t-op">&gt;</span>(
+          icon: <span class="t-kw">const</span> Icon(Icons.view_list),
+          onSelected: (selectedItem) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(selectedItem.title)));
+          },
+
+          itemBuilder: (context) <span class="t-op">=</span><span class="t-op">&gt;</span> todo
+              .map(
+                (item) <span class="t-op">=</span><span class="t-op">&gt;</span> PopupMenuItem<span class="t-op">&lt;</span>ToDoMenuItem<span class="t-op">&gt;</span>(
+                  value: item,
+                  child: Row(
+                    children: [
+                      Icon(item.icon),
+                      <span class="t-kw">const</span> SizedBox(width: <span class="t-num">8</span>),
+                      Text(item.title),
+                    ],
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="3" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-c">// ---------------------------------------------------------------</span>
+<span class="t-c">// TaskMate - a simple demo to-do app</span>
+<span class="t-c">// Features: add, complete, swipe-to-delete with undo, filters,</span>
+<span class="t-c">// stats page, dark mode, bottom navigation.</span>
+<span class="t-c">// No packages and no images needed.</span>
+<span class="t-c">// ---------------------------------------------------------------</span>
+
+<span class="t-kt">void</span> main() <span class="t-op">=</span><span class="t-op">&gt;</span> runApp(<span class="t-kw">const</span> TaskApp());
+
+<span class="t-c">// 1) DATA: what a task looks like</span>
+<span class="t-kw">class</span> <span class="t-cls">Task</span> {
+  <span class="t-kt">String</span> title;
+  <span class="t-kt">String</span> category;
+  <span class="t-kt">bool</span> done;
+
+  Task({<span class="t-kw">required</span> <span class="t-kw">this</span>.title, <span class="t-kw">required</span> <span class="t-kw">this</span>.category, <span class="t-kw">this</span>.done <span class="t-op">=</span> <span class="t-kc">false</span>});
+}
+
+<span class="t-kw">const</span> List<span class="t-op">&lt;</span><span class="t-kt">String</span><span class="t-op">&gt;</span> kCategories <span class="t-op">=</span> [<span class="t-st">&#x27;</span><span class="t-st">Study</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Work</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Personal</span><span class="t-st">&#x27;</span>];
+
+<span class="t-c">// 2) APP ROOT: holds the theme (light/dark)</span>
+<span class="t-kw">class</span> <span class="t-cls">TaskApp</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> TaskApp({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>TaskApp<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _TaskAppState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_TaskAppState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>TaskApp<span class="t-op">&gt;</span> {
+  <span class="t-kt">bool</span> _isDark <span class="t-op">=</span> <span class="t-kc">false</span>;
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> MaterialApp(
+      debugShowCheckedModeBanner: <span class="t-kc">false</span>,
+      title: <span class="t-st">&#x27;</span><span class="t-st">TaskMate</span><span class="t-st">&#x27;</span>,
+      themeMode: _isDark <span class="t-op">?</span> ThemeMode.dark <span class="t-op">:</span> ThemeMode.light,
+      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: <span class="t-kc">true</span>),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        brightness: Brightness.dark,
+        useMaterial3: <span class="t-kc">true</span>,
+      ),
+      home: HomeShell(
+        isDark: _isDark,
+        onThemeChanged: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _isDark <span class="t-op">=</span> value),
+      ),
+    );
+  }
+}
+
+<span class="t-c">// 3) MAIN SCREEN: app bar + bottom navigation + 3 pages</span>
+<span class="t-kw">class</span> <span class="t-cls">HomeShell</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">final</span> <span class="t-kt">bool</span> isDark;
+  <span class="t-kw">final</span> ValueChanged<span class="t-op">&lt;</span><span class="t-kt">bool</span><span class="t-op">&gt;</span> onThemeChanged;
+
+  <span class="t-kw">const</span> HomeShell({
+    <span class="t-kw">super</span>.key,
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.isDark,
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.onThemeChanged,
+  });
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>HomeShell<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _HomeShellState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_HomeShellState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>HomeShell<span class="t-op">&gt;</span> {
+  <span class="t-kt">int</span> _tab <span class="t-op">=</span> <span class="t-num">0</span>; <span class="t-c">// 0 = Tasks, 1 = Stats, 2 = Settings</span>
+  <span class="t-kt">int</span> _filter <span class="t-op">=</span> <span class="t-num">0</span>; <span class="t-c">// 0 = All, 1 = Active, 2 = Done</span>
+
+  <span class="t-kw">final</span> List<span class="t-op">&lt;</span>Task<span class="t-op">&gt;</span> _tasks <span class="t-op">=</span> [
+    Task(title: <span class="t-st">&#x27;</span><span class="t-st">Finish Flutter lab</span><span class="t-st">&#x27;</span>, category: <span class="t-st">&#x27;</span><span class="t-st">Study</span><span class="t-st">&#x27;</span>),
+    Task(title: <span class="t-st">&#x27;</span><span class="t-st">Read chapter 4 notes</span><span class="t-st">&#x27;</span>, category: <span class="t-st">&#x27;</span><span class="t-st">Study</span><span class="t-st">&#x27;</span>, done: <span class="t-kc">true</span>),
+    Task(title: <span class="t-st">&#x27;</span><span class="t-st">Reply to emails</span><span class="t-st">&#x27;</span>, category: <span class="t-st">&#x27;</span><span class="t-st">Work</span><span class="t-st">&#x27;</span>),
+    Task(title: <span class="t-st">&#x27;</span><span class="t-st">Buy groceries</span><span class="t-st">&#x27;</span>, category: <span class="t-st">&#x27;</span><span class="t-st">Personal</span><span class="t-st">&#x27;</span>),
+  ];
+
+  <span class="t-c">// ---------- helpers ----------</span>
+  List<span class="t-op">&lt;</span>Task<span class="t-op">&gt;</span> <span class="t-kw">get</span> _visibleTasks {
+    <span class="t-kw">if</span> (_filter <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">1</span>) <span class="t-kw">return</span> _tasks.where((t) <span class="t-op">=</span><span class="t-op">&gt;</span> <span class="t-op">!</span>t.done).toList();
+    <span class="t-kw">if</span> (_filter <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">2</span>) <span class="t-kw">return</span> _tasks.where((t) <span class="t-op">=</span><span class="t-op">&gt;</span> t.done).toList();
+    <span class="t-kw">return</span> _tasks;
+  }
+
+  <span class="t-kt">void</span> _addTask(<span class="t-kt">String</span> title, <span class="t-kt">String</span> category) {
+    setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tasks.insert(<span class="t-num">0</span>, Task(title: title, category: category)));
+  }
+
+  <span class="t-kt">void</span> _clearCompleted() {
+    setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tasks.removeWhere((t) <span class="t-op">=</span><span class="t-op">&gt;</span> t.done));
+  }
+
+  <span class="t-kt">void</span> _showMessage(<span class="t-kt">String</span> text, {SnackBarAction<span class="t-op">?</span> action}) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text), action: action));
+  }
+
+  <span class="t-c">// ---------- add-task bottom sheet ----------</span>
+  <span class="t-kt">void</span> _showAddSheet() {
+    <span class="t-kw">final</span> controller <span class="t-op">=</span> TextEditingController();
+    <span class="t-kt">String</span> category <span class="t-op">=</span> kCategories.first;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: <span class="t-kc">true</span>, <span class="t-c">// lets the sheet move above the keyboard</span>
+      showDragHandle: <span class="t-kc">true</span>,
+      builder: (sheetContext) {
+        <span class="t-c">// StatefulBuilder lets the sheet redraw itself when a chip is chosen</span>
+        <span class="t-kw">return</span> StatefulBuilder(
+          builder: (context, setSheetState) {
+            <span class="t-kt">void</span> submit() {
+              <span class="t-kw">final</span> text <span class="t-op">=</span> controller.text.trim();
+              <span class="t-kw">if</span> (text.isEmpty) <span class="t-kw">return</span>; <span class="t-c">// ignore empty input</span>
+              _addTask(text, category);
+              Navigator.pop(sheetContext);
+            }
+
+            <span class="t-kw">return</span> Padding(
+              padding: EdgeInsets.fromLTRB(
+                <span class="t-num">20</span>,
+                <span class="t-num">0</span>,
+                <span class="t-num">20</span>,
+                MediaQuery.of(context).viewInsets.bottom <span class="t-op">+</span> <span class="t-num">20</span>,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    <span class="t-st">&#x27;</span><span class="t-st">New task</span><span class="t-st">&#x27;</span>,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+                  TextField(
+                    controller: controller,
+                    autofocus: <span class="t-kc">true</span>,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) <span class="t-op">=</span><span class="t-op">&gt;</span> submit(),
+                    decoration: <span class="t-kw">const</span> InputDecoration(
+                      labelText: <span class="t-st">&#x27;</span><span class="t-st">What needs to be done?</span><span class="t-st">&#x27;</span>,
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+                  Wrap(
+                    spacing: <span class="t-num">8</span>,
+                    children: kCategories.map((c) {
+                      <span class="t-kw">return</span> ChoiceChip(
+                        label: Text(c),
+                        selected: category <span class="t-op">=</span><span class="t-op">=</span> c,
+                        onSelected: (_) <span class="t-op">=</span><span class="t-op">&gt;</span> setSheetState(() <span class="t-op">=</span><span class="t-op">&gt;</span> category <span class="t-op">=</span> c),
+                      );
+                    }).toList(),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">20</span>),
+                  SizedBox(
+                    width: <span class="t-kt">double</span>.infinity,
+                    child: FilledButton(
+                      onPressed: submit,
+                      child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Add task</span><span class="t-st">&#x27;</span>),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  <span class="t-c">// ---------- PAGE 1: tasks ----------</span>
+  Widget _buildTasksPage() {
+    <span class="t-kw">final</span> tasks <span class="t-op">=</span> _visibleTasks;
+
+    <span class="t-kw">return</span> Column(
+      children: [
+        <span class="t-c">// Filter chips</span>
+        Padding(
+          padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">12</span>, <span class="t-num">16</span>, <span class="t-num">4</span>),
+          child: Row(
+            children: [
+              <span class="t-kw">for</span> (<span class="t-kw">final</span> entry <span class="t-kw">in</span> [<span class="t-st">&#x27;</span><span class="t-st">All</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Active</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Done</span><span class="t-st">&#x27;</span>].asMap().entries)
+                Padding(
+                  padding: <span class="t-kw">const</span> EdgeInsets.only(right: <span class="t-num">8</span>),
+                  child: ChoiceChip(
+                    label: Text(entry.value),
+                    selected: _filter <span class="t-op">=</span><span class="t-op">=</span> entry.key,
+                    onSelected: (_) <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _filter <span class="t-op">=</span> entry.key),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        <span class="t-c">// List or empty state</span>
+        Expanded(
+          child: tasks.isEmpty
+              <span class="t-op">?</span> _buildEmptyState()
+              <span class="t-op">:</span> ListView.builder(
+                  padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">12</span>, <span class="t-num">4</span>, <span class="t-num">12</span>, <span class="t-num">90</span>),
+                  itemCount: tasks.length,
+                  itemBuilder: (context, index) <span class="t-op">=</span><span class="t-op">&gt;</span> _buildTaskTile(tasks[index]),
+                ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildEmptyState() {
+    <span class="t-kw">final</span> color <span class="t-op">=</span> Theme.of(context).colorScheme.outline;
+    <span class="t-kw">return</span> Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.task_alt, size: <span class="t-num">72</span>, color: color),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+          Text(<span class="t-st">&#x27;</span><span class="t-st">Nothing here yet</span><span class="t-st">&#x27;</span>, style: TextStyle(fontSize: <span class="t-num">18</span>, color: color)),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">4</span>),
+          Text(<span class="t-st">&#x27;</span><span class="t-st">Tap + to add a task</span><span class="t-st">&#x27;</span>, style: TextStyle(color: color)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTaskTile(Task task) {
+    <span class="t-kw">final</span> scheme <span class="t-op">=</span> Theme.of(context).colorScheme;
+
+    <span class="t-kw">return</span> Dismissible(
+      key: ObjectKey(task), <span class="t-c">// unique identity for each tile</span>
+      direction: DismissDirection.endToStart, <span class="t-c">// swipe right-to-left</span>
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: <span class="t-kw">const</span> EdgeInsets.only(right: <span class="t-num">24</span>),
+        margin: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">4</span>),
+        decoration: BoxDecoration(
+          color: scheme.errorContainer,
+          borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+        ),
+        child: Icon(Icons.delete, color: scheme.onErrorContainer),
+      ),
+      onDismissed: (_) {
+        <span class="t-kw">final</span> position <span class="t-op">=</span> _tasks.indexOf(task);
+        setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tasks.remove(task));
+        _showMessage(
+          <span class="t-st">&#x27;</span><span class="t-st">&quot;</span><span class="t-st">${</span>task.title<span class="t-st">}</span><span class="t-st">&quot; deleted</span><span class="t-st">&#x27;</span>,
+          action: SnackBarAction(
+            label: <span class="t-st">&#x27;</span><span class="t-st">UNDO</span><span class="t-st">&#x27;</span>,
+            onPressed: () <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tasks.insert(position, task)),
+          ),
+        );
+      },
+      child: Card(
+        margin: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">4</span>),
+        child: ListTile(
+          leading: Checkbox(
+            value: task.done,
+            onChanged: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> task.done <span class="t-op">=</span> value <span class="t-op">?</span><span class="t-op">?</span> <span class="t-kc">false</span>),
+          ),
+          title: Text(
+            task.title,
+            style: TextStyle(
+              decoration: task.done <span class="t-op">?</span> TextDecoration.lineThrough <span class="t-op">:</span> <span class="t-kc">null</span>,
+              color: task.done <span class="t-op">?</span> scheme.outline <span class="t-op">:</span> <span class="t-kc">null</span>,
+            ),
+          ),
+          subtitle: Text(task.category),
+          onTap: () <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> task.done <span class="t-op">=</span> <span class="t-op">!</span>task.done),
+        ),
+      ),
+    );
+  }
+
+  <span class="t-c">// ---------- PAGE 2: stats ----------</span>
+  Widget _buildStatsPage() {
+    <span class="t-kw">final</span> total <span class="t-op">=</span> _tasks.length;
+    <span class="t-kw">final</span> done <span class="t-op">=</span> _tasks.where((t) <span class="t-op">=</span><span class="t-op">&gt;</span> t.done).length;
+    <span class="t-kw">final</span> progress <span class="t-op">=</span> total <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">0</span> <span class="t-op">?</span> <span class="t-num">0.0</span> <span class="t-op">:</span> done <span class="t-op">/</span> total;
+
+    <span class="t-kw">return</span> ListView(
+      padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+      children: [
+        Row(
+          children: [
+            _statCard(<span class="t-st">&#x27;</span><span class="t-st">Total</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">$</span>total<span class="t-st">&#x27;</span>, Icons.list_alt),
+            <span class="t-kw">const</span> SizedBox(width: <span class="t-num">12</span>),
+            _statCard(<span class="t-st">&#x27;</span><span class="t-st">Done</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">$</span>done<span class="t-st">&#x27;</span>, Icons.check_circle_outline),
+            <span class="t-kw">const</span> SizedBox(width: <span class="t-num">12</span>),
+            _statCard(<span class="t-st">&#x27;</span><span class="t-st">Left</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">${</span>total <span class="t-op">-</span> done<span class="t-st">}</span><span class="t-st">&#x27;</span>, Icons.pending_actions),
+          ],
+        ),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">24</span>),
+        Text(<span class="t-st">&#x27;</span><span class="t-st">Progress</span><span class="t-st">&#x27;</span>, style: Theme.of(context).textTheme.titleMedium),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(<span class="t-num">8</span>),
+          child: LinearProgressIndicator(value: progress, minHeight: <span class="t-num">12</span>),
+        ),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">6</span>),
+        Text(<span class="t-st">&#x27;</span><span class="t-st">${</span>(progress <span class="t-op">*</span> <span class="t-num">100</span>).round()<span class="t-st">}</span><span class="t-st">% completed</span><span class="t-st">&#x27;</span>),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">24</span>),
+        Text(<span class="t-st">&#x27;</span><span class="t-st">By category</span><span class="t-st">&#x27;</span>, style: Theme.of(context).textTheme.titleMedium),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+        <span class="t-kw">for</span> (<span class="t-kw">final</span> c <span class="t-kw">in</span> kCategories)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: <span class="t-kw">const</span> Icon(Icons.label_outline),
+            title: Text(c),
+            trailing: Text(
+              <span class="t-st">&#x27;</span><span class="t-st">${</span>_tasks.where((t) <span class="t-op">=</span><span class="t-op">&gt;</span> t.category <span class="t-op">=</span><span class="t-op">=</span> c).length<span class="t-st">}</span><span class="t-st">&#x27;</span>,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _statCard(<span class="t-kt">String</span> label, <span class="t-kt">String</span> value, IconData icon) {
+    <span class="t-kw">return</span> Expanded(
+      child: Card(
+        child: Padding(
+          padding: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">16</span>),
+          child: Column(
+            children: [
+              Icon(icon),
+              <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+              Text(
+                value,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              Text(label),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  <span class="t-c">// ---------- PAGE 3: settings ----------</span>
+  Widget _buildSettingsPage() {
+    <span class="t-kw">return</span> ListView(
+      children: [
+        SwitchListTile(
+          secondary: <span class="t-kw">const</span> Icon(Icons.dark_mode_outlined),
+          title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Dark mode</span><span class="t-st">&#x27;</span>),
+          value: widget.isDark,
+          onChanged: widget.onThemeChanged,
+        ),
+        ListTile(
+          leading: <span class="t-kw">const</span> Icon(Icons.cleaning_services_outlined),
+          title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Clear completed tasks</span><span class="t-st">&#x27;</span>),
+          onTap: () {
+            _clearCompleted();
+            _showMessage(<span class="t-st">&#x27;</span><span class="t-st">Completed tasks cleared</span><span class="t-st">&#x27;</span>);
+          },
+        ),
+        <span class="t-kw">const</span> Divider(),
+        <span class="t-kw">const</span> ListTile(
+          leading: Icon(Icons.info_outline),
+          title: Text(<span class="t-st">&#x27;</span><span class="t-st">TaskMate</span><span class="t-st">&#x27;</span>),
+          subtitle: Text(<span class="t-st">&#x27;</span><span class="t-st">Demo app, version 1.0</span><span class="t-st">&#x27;</span>),
+        ),
+      ],
+    );
+  }
+
+  <span class="t-c">// ---------- the screen ----------</span>
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">const</span> titles <span class="t-op">=</span> [<span class="t-st">&#x27;</span><span class="t-st">My Tasks</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Statistics</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Settings</span><span class="t-st">&#x27;</span>];
+    <span class="t-kw">final</span> pages <span class="t-op">=</span> [_buildTasksPage(), _buildStatsPage(), _buildSettingsPage()];
+
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        title: Text(titles[_tab]),
+        actions: [
+          <span class="t-kw">if</span> (_tab <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">0</span>)
+            PopupMenuButton<span class="t-op">&lt;</span><span class="t-kt">String</span><span class="t-op">&gt;</span>(
+              onSelected: (value) {
+                <span class="t-kw">if</span> (value <span class="t-op">=</span><span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">clear</span><span class="t-st">&#x27;</span>) {
+                  _clearCompleted();
+                  _showMessage(<span class="t-st">&#x27;</span><span class="t-st">Completed tasks cleared</span><span class="t-st">&#x27;</span>);
+                }
+              },
+              itemBuilder: (context) <span class="t-op">=</span><span class="t-op">&gt;</span> <span class="t-kw">const</span> [
+                PopupMenuItem(value: <span class="t-st">&#x27;</span><span class="t-st">clear</span><span class="t-st">&#x27;</span>, child: Text(<span class="t-st">&#x27;</span><span class="t-st">Clear completed</span><span class="t-st">&#x27;</span>)),
+              ],
+            ),
+        ],
+      ),
+      body: SafeArea(child: pages[_tab]),
+      floatingActionButton: _tab <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">0</span>
+          <span class="t-op">?</span> FloatingActionButton.extended(
+              onPressed: _showAddSheet,
+              icon: <span class="t-kw">const</span> Icon(Icons.add),
+              label: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Add task</span><span class="t-st">&#x27;</span>),
+            )
+          <span class="t-op">:</span> <span class="t-kc">null</span>,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (index) <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tab <span class="t-op">=</span> index),
+        destinations: <span class="t-kw">const</span> [
+          NavigationDestination(
+            icon: Icon(Icons.checklist_outlined),
+            selectedIcon: Icon(Icons.checklist),
+            label: <span class="t-st">&#x27;</span><span class="t-st">Tasks</span><span class="t-st">&#x27;</span>,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bar_chart_outlined),
+            selectedIcon: Icon(Icons.bar_chart),
+            label: <span class="t-st">&#x27;</span><span class="t-st">Stats</span><span class="t-st">&#x27;</span>,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            selectedIcon: Icon(Icons.settings),
+            label: <span class="t-st">&#x27;</span><span class="t-st">Settings</span><span class="t-st">&#x27;</span>,
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-taskmate" data-lab="taskmate" data-group="widgets" style="--accent:#0e7c86">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">✅</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Common widgets · <code>SemI2026/commonw (lib/src/demo.dart)</code></div>
+      <h2>TaskMate — add, complete, filter, undo</h2>
+      <p class="lab-blurb">A single-file to-do app that demonstrates almost every common widget at once: stateful tasks, checkboxes, Dismissible swipe-to-delete with SnackBar UNDO, filter chips, a modal bottom sheet, NavigationBar, stats with LinearProgressIndicator, and dark mode via ThemeMode.</p>
+      <div class="lab-tags"><span class="pill info">Demo app · taskmate.zip</span><span>StatefulWidget</span><span>Dismissible</span><span>showModalBottomSheet</span><span>NavigationBar</span><span>ThemeMode</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/taskmate.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-taskmate-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="taskmate"></div>
+      
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Tick a task (tap the row or the box) — the title gets a line-through and the Stats counts update.</li><li>Swipe a task left, or tap ✕, then press <b>UNDO</b> in the SnackBar — the task returns to its original position.</li><li>Tap <b>All / Active / Done</b> chips, then open <b>Stats</b> to see Total, Done, Left, the progress bar and counts by category.</li><li>Tap <b>＋ Add task</b>: leave it empty (ignored), type a title, pick a category chip, press <b>Add task</b> (or Enter).</li><li>Open <b>Settings</b> and switch on <b>Dark mode</b> — <code>TaskApp</code> rebuilds with <code>ThemeMode.dark</code> and every page changes theme.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout"><b>How the state flows:</b> <code>_TaskAppState._isDark</code> lives in the root; <code>HomeShell</code> receives <code>isDark</code> and <code>onThemeChanged</code>. Tabs, filter chips, tasks and the add sheet live in <code>_HomeShellState</code>. A <code>setState()</code> in one of those objects rebuilds only that part of the tree.</div><div class="lab-callout"><b>UNDO trick:</b> <code>onDismissed</code> remembers the removed task's index, removes it, then passes a <code>SnackBarAction(label: 'UNDO', onPressed: …)</code> that re-inserts it at the same index.</div><div class="lab-callout warn"><b>Keys matter:</b> <code>ListView.builder</code> renders each card through <code>Dismissible(key: ObjectKey(task), …)</code>. Without unique keys, dismissing one item lets Flutter reuse the wrong element/state for the next one.</div><div class="lab-callout"><b>Bottom sheet:</b> <code>showModalBottomSheet(isScrollControlled: true, showDragHandle: true)</code> + <code>StatefulBuilder</code> so the category chips inside the sheet can rebuild the sheet without rebuilding the whole page.</div><div class="lab-callout"><b>Dark mode:</b> <code>MaterialApp</code> gets both <code>theme</code> and <code>darkTheme</code> built from the same teal seed, and <code>themeMode: _isDark ? ThemeMode.dark : ThemeMode.light</code> picks one. The Settings switch calls <code>widget.onThemeChanged</code>, which is <code>setState</code> in the parent.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-taskmate-source">
+    <summary><span class="src-arrow">▸</span> Source code — 2 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">lib/main.dart (demo.dart)</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">pubspec.yaml</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-c">// ---------------------------------------------------------------</span>
+<span class="t-c">// TaskMate - a simple demo to-do app</span>
+<span class="t-c">// Features: add, complete, swipe-to-delete with undo, filters,</span>
+<span class="t-c">// stats page, dark mode, bottom navigation.</span>
+<span class="t-c">// No packages and no images needed.</span>
+<span class="t-c">// ---------------------------------------------------------------</span>
+
+<span class="t-kt">void</span> main() <span class="t-op">=</span><span class="t-op">&gt;</span> runApp(<span class="t-kw">const</span> TaskApp());
+
+<span class="t-c">// 1) DATA: what a task looks like</span>
+<span class="t-kw">class</span> <span class="t-cls">Task</span> {
+  <span class="t-kt">String</span> title;
+  <span class="t-kt">String</span> category;
+  <span class="t-kt">bool</span> done;
+
+  Task({<span class="t-kw">required</span> <span class="t-kw">this</span>.title, <span class="t-kw">required</span> <span class="t-kw">this</span>.category, <span class="t-kw">this</span>.done <span class="t-op">=</span> <span class="t-kc">false</span>});
+}
+
+<span class="t-kw">const</span> List<span class="t-op">&lt;</span><span class="t-kt">String</span><span class="t-op">&gt;</span> kCategories <span class="t-op">=</span> [<span class="t-st">&#x27;</span><span class="t-st">Study</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Work</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Personal</span><span class="t-st">&#x27;</span>];
+
+<span class="t-c">// 2) APP ROOT: holds the theme (light/dark)</span>
+<span class="t-kw">class</span> <span class="t-cls">TaskApp</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> TaskApp({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>TaskApp<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _TaskAppState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_TaskAppState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>TaskApp<span class="t-op">&gt;</span> {
+  <span class="t-kt">bool</span> _isDark <span class="t-op">=</span> <span class="t-kc">false</span>;
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> MaterialApp(
+      debugShowCheckedModeBanner: <span class="t-kc">false</span>,
+      title: <span class="t-st">&#x27;</span><span class="t-st">TaskMate</span><span class="t-st">&#x27;</span>,
+      themeMode: _isDark <span class="t-op">?</span> ThemeMode.dark <span class="t-op">:</span> ThemeMode.light,
+      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: <span class="t-kc">true</span>),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        brightness: Brightness.dark,
+        useMaterial3: <span class="t-kc">true</span>,
+      ),
+      home: HomeShell(
+        isDark: _isDark,
+        onThemeChanged: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _isDark <span class="t-op">=</span> value),
+      ),
+    );
+  }
+}
+
+<span class="t-c">// 3) MAIN SCREEN: app bar + bottom navigation + 3 pages</span>
+<span class="t-kw">class</span> <span class="t-cls">HomeShell</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">final</span> <span class="t-kt">bool</span> isDark;
+  <span class="t-kw">final</span> ValueChanged<span class="t-op">&lt;</span><span class="t-kt">bool</span><span class="t-op">&gt;</span> onThemeChanged;
+
+  <span class="t-kw">const</span> HomeShell({
+    <span class="t-kw">super</span>.key,
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.isDark,
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.onThemeChanged,
+  });
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>HomeShell<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _HomeShellState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_HomeShellState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>HomeShell<span class="t-op">&gt;</span> {
+  <span class="t-kt">int</span> _tab <span class="t-op">=</span> <span class="t-num">0</span>; <span class="t-c">// 0 = Tasks, 1 = Stats, 2 = Settings</span>
+  <span class="t-kt">int</span> _filter <span class="t-op">=</span> <span class="t-num">0</span>; <span class="t-c">// 0 = All, 1 = Active, 2 = Done</span>
+
+  <span class="t-kw">final</span> List<span class="t-op">&lt;</span>Task<span class="t-op">&gt;</span> _tasks <span class="t-op">=</span> [
+    Task(title: <span class="t-st">&#x27;</span><span class="t-st">Finish Flutter lab</span><span class="t-st">&#x27;</span>, category: <span class="t-st">&#x27;</span><span class="t-st">Study</span><span class="t-st">&#x27;</span>),
+    Task(title: <span class="t-st">&#x27;</span><span class="t-st">Read chapter 4 notes</span><span class="t-st">&#x27;</span>, category: <span class="t-st">&#x27;</span><span class="t-st">Study</span><span class="t-st">&#x27;</span>, done: <span class="t-kc">true</span>),
+    Task(title: <span class="t-st">&#x27;</span><span class="t-st">Reply to emails</span><span class="t-st">&#x27;</span>, category: <span class="t-st">&#x27;</span><span class="t-st">Work</span><span class="t-st">&#x27;</span>),
+    Task(title: <span class="t-st">&#x27;</span><span class="t-st">Buy groceries</span><span class="t-st">&#x27;</span>, category: <span class="t-st">&#x27;</span><span class="t-st">Personal</span><span class="t-st">&#x27;</span>),
+  ];
+
+  <span class="t-c">// ---------- helpers ----------</span>
+  List<span class="t-op">&lt;</span>Task<span class="t-op">&gt;</span> <span class="t-kw">get</span> _visibleTasks {
+    <span class="t-kw">if</span> (_filter <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">1</span>) <span class="t-kw">return</span> _tasks.where((t) <span class="t-op">=</span><span class="t-op">&gt;</span> <span class="t-op">!</span>t.done).toList();
+    <span class="t-kw">if</span> (_filter <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">2</span>) <span class="t-kw">return</span> _tasks.where((t) <span class="t-op">=</span><span class="t-op">&gt;</span> t.done).toList();
+    <span class="t-kw">return</span> _tasks;
+  }
+
+  <span class="t-kt">void</span> _addTask(<span class="t-kt">String</span> title, <span class="t-kt">String</span> category) {
+    setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tasks.insert(<span class="t-num">0</span>, Task(title: title, category: category)));
+  }
+
+  <span class="t-kt">void</span> _clearCompleted() {
+    setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tasks.removeWhere((t) <span class="t-op">=</span><span class="t-op">&gt;</span> t.done));
+  }
+
+  <span class="t-kt">void</span> _showMessage(<span class="t-kt">String</span> text, {SnackBarAction<span class="t-op">?</span> action}) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text), action: action));
+  }
+
+  <span class="t-c">// ---------- add-task bottom sheet ----------</span>
+  <span class="t-kt">void</span> _showAddSheet() {
+    <span class="t-kw">final</span> controller <span class="t-op">=</span> TextEditingController();
+    <span class="t-kt">String</span> category <span class="t-op">=</span> kCategories.first;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: <span class="t-kc">true</span>, <span class="t-c">// lets the sheet move above the keyboard</span>
+      showDragHandle: <span class="t-kc">true</span>,
+      builder: (sheetContext) {
+        <span class="t-c">// StatefulBuilder lets the sheet redraw itself when a chip is chosen</span>
+        <span class="t-kw">return</span> StatefulBuilder(
+          builder: (context, setSheetState) {
+            <span class="t-kt">void</span> submit() {
+              <span class="t-kw">final</span> text <span class="t-op">=</span> controller.text.trim();
+              <span class="t-kw">if</span> (text.isEmpty) <span class="t-kw">return</span>; <span class="t-c">// ignore empty input</span>
+              _addTask(text, category);
+              Navigator.pop(sheetContext);
+            }
+
+            <span class="t-kw">return</span> Padding(
+              padding: EdgeInsets.fromLTRB(
+                <span class="t-num">20</span>,
+                <span class="t-num">0</span>,
+                <span class="t-num">20</span>,
+                MediaQuery.of(context).viewInsets.bottom <span class="t-op">+</span> <span class="t-num">20</span>,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    <span class="t-st">&#x27;</span><span class="t-st">New task</span><span class="t-st">&#x27;</span>,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+                  TextField(
+                    controller: controller,
+                    autofocus: <span class="t-kc">true</span>,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) <span class="t-op">=</span><span class="t-op">&gt;</span> submit(),
+                    decoration: <span class="t-kw">const</span> InputDecoration(
+                      labelText: <span class="t-st">&#x27;</span><span class="t-st">What needs to be done?</span><span class="t-st">&#x27;</span>,
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+                  Wrap(
+                    spacing: <span class="t-num">8</span>,
+                    children: kCategories.map((c) {
+                      <span class="t-kw">return</span> ChoiceChip(
+                        label: Text(c),
+                        selected: category <span class="t-op">=</span><span class="t-op">=</span> c,
+                        onSelected: (_) <span class="t-op">=</span><span class="t-op">&gt;</span> setSheetState(() <span class="t-op">=</span><span class="t-op">&gt;</span> category <span class="t-op">=</span> c),
+                      );
+                    }).toList(),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">20</span>),
+                  SizedBox(
+                    width: <span class="t-kt">double</span>.infinity,
+                    child: FilledButton(
+                      onPressed: submit,
+                      child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Add task</span><span class="t-st">&#x27;</span>),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  <span class="t-c">// ---------- PAGE 1: tasks ----------</span>
+  Widget _buildTasksPage() {
+    <span class="t-kw">final</span> tasks <span class="t-op">=</span> _visibleTasks;
+
+    <span class="t-kw">return</span> Column(
+      children: [
+        <span class="t-c">// Filter chips</span>
+        Padding(
+          padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">12</span>, <span class="t-num">16</span>, <span class="t-num">4</span>),
+          child: Row(
+            children: [
+              <span class="t-kw">for</span> (<span class="t-kw">final</span> entry <span class="t-kw">in</span> [<span class="t-st">&#x27;</span><span class="t-st">All</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Active</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Done</span><span class="t-st">&#x27;</span>].asMap().entries)
+                Padding(
+                  padding: <span class="t-kw">const</span> EdgeInsets.only(right: <span class="t-num">8</span>),
+                  child: ChoiceChip(
+                    label: Text(entry.value),
+                    selected: _filter <span class="t-op">=</span><span class="t-op">=</span> entry.key,
+                    onSelected: (_) <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _filter <span class="t-op">=</span> entry.key),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        <span class="t-c">// List or empty state</span>
+        Expanded(
+          child: tasks.isEmpty
+              <span class="t-op">?</span> _buildEmptyState()
+              <span class="t-op">:</span> ListView.builder(
+                  padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">12</span>, <span class="t-num">4</span>, <span class="t-num">12</span>, <span class="t-num">90</span>),
+                  itemCount: tasks.length,
+                  itemBuilder: (context, index) <span class="t-op">=</span><span class="t-op">&gt;</span> _buildTaskTile(tasks[index]),
+                ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildEmptyState() {
+    <span class="t-kw">final</span> color <span class="t-op">=</span> Theme.of(context).colorScheme.outline;
+    <span class="t-kw">return</span> Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.task_alt, size: <span class="t-num">72</span>, color: color),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+          Text(<span class="t-st">&#x27;</span><span class="t-st">Nothing here yet</span><span class="t-st">&#x27;</span>, style: TextStyle(fontSize: <span class="t-num">18</span>, color: color)),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">4</span>),
+          Text(<span class="t-st">&#x27;</span><span class="t-st">Tap + to add a task</span><span class="t-st">&#x27;</span>, style: TextStyle(color: color)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTaskTile(Task task) {
+    <span class="t-kw">final</span> scheme <span class="t-op">=</span> Theme.of(context).colorScheme;
+
+    <span class="t-kw">return</span> Dismissible(
+      key: ObjectKey(task), <span class="t-c">// unique identity for each tile</span>
+      direction: DismissDirection.endToStart, <span class="t-c">// swipe right-to-left</span>
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: <span class="t-kw">const</span> EdgeInsets.only(right: <span class="t-num">24</span>),
+        margin: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">4</span>),
+        decoration: BoxDecoration(
+          color: scheme.errorContainer,
+          borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+        ),
+        child: Icon(Icons.delete, color: scheme.onErrorContainer),
+      ),
+      onDismissed: (_) {
+        <span class="t-kw">final</span> position <span class="t-op">=</span> _tasks.indexOf(task);
+        setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tasks.remove(task));
+        _showMessage(
+          <span class="t-st">&#x27;</span><span class="t-st">&quot;</span><span class="t-st">${</span>task.title<span class="t-st">}</span><span class="t-st">&quot; deleted</span><span class="t-st">&#x27;</span>,
+          action: SnackBarAction(
+            label: <span class="t-st">&#x27;</span><span class="t-st">UNDO</span><span class="t-st">&#x27;</span>,
+            onPressed: () <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tasks.insert(position, task)),
+          ),
+        );
+      },
+      child: Card(
+        margin: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">4</span>),
+        child: ListTile(
+          leading: Checkbox(
+            value: task.done,
+            onChanged: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> task.done <span class="t-op">=</span> value <span class="t-op">?</span><span class="t-op">?</span> <span class="t-kc">false</span>),
+          ),
+          title: Text(
+            task.title,
+            style: TextStyle(
+              decoration: task.done <span class="t-op">?</span> TextDecoration.lineThrough <span class="t-op">:</span> <span class="t-kc">null</span>,
+              color: task.done <span class="t-op">?</span> scheme.outline <span class="t-op">:</span> <span class="t-kc">null</span>,
+            ),
+          ),
+          subtitle: Text(task.category),
+          onTap: () <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> task.done <span class="t-op">=</span> <span class="t-op">!</span>task.done),
+        ),
+      ),
+    );
+  }
+
+  <span class="t-c">// ---------- PAGE 2: stats ----------</span>
+  Widget _buildStatsPage() {
+    <span class="t-kw">final</span> total <span class="t-op">=</span> _tasks.length;
+    <span class="t-kw">final</span> done <span class="t-op">=</span> _tasks.where((t) <span class="t-op">=</span><span class="t-op">&gt;</span> t.done).length;
+    <span class="t-kw">final</span> progress <span class="t-op">=</span> total <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">0</span> <span class="t-op">?</span> <span class="t-num">0.0</span> <span class="t-op">:</span> done <span class="t-op">/</span> total;
+
+    <span class="t-kw">return</span> ListView(
+      padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+      children: [
+        Row(
+          children: [
+            _statCard(<span class="t-st">&#x27;</span><span class="t-st">Total</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">$</span>total<span class="t-st">&#x27;</span>, Icons.list_alt),
+            <span class="t-kw">const</span> SizedBox(width: <span class="t-num">12</span>),
+            _statCard(<span class="t-st">&#x27;</span><span class="t-st">Done</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">$</span>done<span class="t-st">&#x27;</span>, Icons.check_circle_outline),
+            <span class="t-kw">const</span> SizedBox(width: <span class="t-num">12</span>),
+            _statCard(<span class="t-st">&#x27;</span><span class="t-st">Left</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">${</span>total <span class="t-op">-</span> done<span class="t-st">}</span><span class="t-st">&#x27;</span>, Icons.pending_actions),
+          ],
+        ),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">24</span>),
+        Text(<span class="t-st">&#x27;</span><span class="t-st">Progress</span><span class="t-st">&#x27;</span>, style: Theme.of(context).textTheme.titleMedium),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(<span class="t-num">8</span>),
+          child: LinearProgressIndicator(value: progress, minHeight: <span class="t-num">12</span>),
+        ),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">6</span>),
+        Text(<span class="t-st">&#x27;</span><span class="t-st">${</span>(progress <span class="t-op">*</span> <span class="t-num">100</span>).round()<span class="t-st">}</span><span class="t-st">% completed</span><span class="t-st">&#x27;</span>),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">24</span>),
+        Text(<span class="t-st">&#x27;</span><span class="t-st">By category</span><span class="t-st">&#x27;</span>, style: Theme.of(context).textTheme.titleMedium),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+        <span class="t-kw">for</span> (<span class="t-kw">final</span> c <span class="t-kw">in</span> kCategories)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: <span class="t-kw">const</span> Icon(Icons.label_outline),
+            title: Text(c),
+            trailing: Text(
+              <span class="t-st">&#x27;</span><span class="t-st">${</span>_tasks.where((t) <span class="t-op">=</span><span class="t-op">&gt;</span> t.category <span class="t-op">=</span><span class="t-op">=</span> c).length<span class="t-st">}</span><span class="t-st">&#x27;</span>,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _statCard(<span class="t-kt">String</span> label, <span class="t-kt">String</span> value, IconData icon) {
+    <span class="t-kw">return</span> Expanded(
+      child: Card(
+        child: Padding(
+          padding: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">16</span>),
+          child: Column(
+            children: [
+              Icon(icon),
+              <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+              Text(
+                value,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              Text(label),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  <span class="t-c">// ---------- PAGE 3: settings ----------</span>
+  Widget _buildSettingsPage() {
+    <span class="t-kw">return</span> ListView(
+      children: [
+        SwitchListTile(
+          secondary: <span class="t-kw">const</span> Icon(Icons.dark_mode_outlined),
+          title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Dark mode</span><span class="t-st">&#x27;</span>),
+          value: widget.isDark,
+          onChanged: widget.onThemeChanged,
+        ),
+        ListTile(
+          leading: <span class="t-kw">const</span> Icon(Icons.cleaning_services_outlined),
+          title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Clear completed tasks</span><span class="t-st">&#x27;</span>),
+          onTap: () {
+            _clearCompleted();
+            _showMessage(<span class="t-st">&#x27;</span><span class="t-st">Completed tasks cleared</span><span class="t-st">&#x27;</span>);
+          },
+        ),
+        <span class="t-kw">const</span> Divider(),
+        <span class="t-kw">const</span> ListTile(
+          leading: Icon(Icons.info_outline),
+          title: Text(<span class="t-st">&#x27;</span><span class="t-st">TaskMate</span><span class="t-st">&#x27;</span>),
+          subtitle: Text(<span class="t-st">&#x27;</span><span class="t-st">Demo app, version 1.0</span><span class="t-st">&#x27;</span>),
+        ),
+      ],
+    );
+  }
+
+  <span class="t-c">// ---------- the screen ----------</span>
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">const</span> titles <span class="t-op">=</span> [<span class="t-st">&#x27;</span><span class="t-st">My Tasks</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Statistics</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">Settings</span><span class="t-st">&#x27;</span>];
+    <span class="t-kw">final</span> pages <span class="t-op">=</span> [_buildTasksPage(), _buildStatsPage(), _buildSettingsPage()];
+
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        title: Text(titles[_tab]),
+        actions: [
+          <span class="t-kw">if</span> (_tab <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">0</span>)
+            PopupMenuButton<span class="t-op">&lt;</span><span class="t-kt">String</span><span class="t-op">&gt;</span>(
+              onSelected: (value) {
+                <span class="t-kw">if</span> (value <span class="t-op">=</span><span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">clear</span><span class="t-st">&#x27;</span>) {
+                  _clearCompleted();
+                  _showMessage(<span class="t-st">&#x27;</span><span class="t-st">Completed tasks cleared</span><span class="t-st">&#x27;</span>);
+                }
+              },
+              itemBuilder: (context) <span class="t-op">=</span><span class="t-op">&gt;</span> <span class="t-kw">const</span> [
+                PopupMenuItem(value: <span class="t-st">&#x27;</span><span class="t-st">clear</span><span class="t-st">&#x27;</span>, child: Text(<span class="t-st">&#x27;</span><span class="t-st">Clear completed</span><span class="t-st">&#x27;</span>)),
+              ],
+            ),
+        ],
+      ),
+      body: SafeArea(child: pages[_tab]),
+      floatingActionButton: _tab <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">0</span>
+          <span class="t-op">?</span> FloatingActionButton.extended(
+              onPressed: _showAddSheet,
+              icon: <span class="t-kw">const</span> Icon(Icons.add),
+              label: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Add task</span><span class="t-st">&#x27;</span>),
+            )
+          <span class="t-op">:</span> <span class="t-kc">null</span>,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (index) <span class="t-op">=</span><span class="t-op">&gt;</span> setState(() <span class="t-op">=</span><span class="t-op">&gt;</span> _tab <span class="t-op">=</span> index),
+        destinations: <span class="t-kw">const</span> [
+          NavigationDestination(
+            icon: Icon(Icons.checklist_outlined),
+            selectedIcon: Icon(Icons.checklist),
+            label: <span class="t-st">&#x27;</span><span class="t-st">Tasks</span><span class="t-st">&#x27;</span>,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bar_chart_outlined),
+            selectedIcon: Icon(Icons.bar_chart),
+            label: <span class="t-st">&#x27;</span><span class="t-st">Stats</span><span class="t-st">&#x27;</span>,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            selectedIcon: Icon(Icons.settings),
+            label: <span class="t-st">&#x27;</span><span class="t-st">Settings</span><span class="t-st">&#x27;</span>,
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">taskmate</span>
+<span class="t-kw">description</span>: &quot;TaskMate demo app (SemI2026/commonw/lib/src/demo.dart).&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">1.0.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span></code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-commonwidget-starter" data-lab="commonwidget-starter" data-group="widgets" style="--accent:#b97a00">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">🧩</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Common widgets · <code>resource/CommonWidget</code></div>
+      <h2>Common Widgets — starter (bugs to fix)</h2>
+      <p class="lab-blurb">The starter version shared as a zip: the same widget set, but with two real problems — a Row of unwrapped Texts that overflows on narrow phones, and an Image.asset('assets/images/CS.jpg') whose file was never shipped. The menu and SnackBar already work.</p>
+      <div class="lab-tags"><span class="pill warn">Starter</span><span>Row overflow</span><span>Missing asset</span><span>PopupMenuButton</span><span>ToDoMenuItem</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/commonwidget-starter.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-commonwidget-starter-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="commonwidget-starter"></div>
+      
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Look at the yellow-and-black stripe and the badge under the header: at this phone width the <code>Row</code> needs more pixels than it has. The overflow in pixels is measured live in the preview.</li><li>Tap the list button and pick a menu item — the SnackBar still shows the title (that part works).</li><li>The image area shows the runtime error you get because <code>assets/images/CS.jpg</code> is missing from the project.</li><li>Open the completed <em>commonw</em> card above and compare: <code>Wrap</code> replaced <code>Row</code>.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout bad"><b>Bug 1 — RenderFlex overflow:</b> <code>Row(children: [Text('Elective I:  '), Text('Mobile Application Development')])</code> cannot wrap. On a phone narrower than the combined text width, Flutter paints the striped overflow marker and reports <code>A RenderFlex overflowed by N pixels on the right</code>. Replace <code>Row</code> with <code>Wrap</code> (as the completed project does), or wrap the second Text in <code>Expanded</code>/<code>Flexible</code>.</div><div class="lab-callout bad"><b>Bug 2 — missing image asset:</b> <code>Image.asset('assets/images/CS.jpg', height: 100, width: 100)</code> fails at runtime with <code>Unable to load asset: "assets/images/CS.jpg"</code> because the shared zip only contained <code>lib/</code>. Add the file and keep <code>assets/images/</code> under <code>flutter: assets:</code> in <code>pubspec.yaml</code>.</div><div class="lab-callout"><b>Smaller clean-ups in the completed version:</b> <code>ToDoMenuItem</code> uses <code>const</code> + <code>required</code> fields instead of nullable <code>late final</code>, the popup is typed <code>PopupMenuButton&lt;ToDoMenuItem&gt;</code>, and the SnackBar uses <code>selectedItem.title</code> instead of <code>valueSelected.title!</code>.</div><div class="lab-callout"><b>Unused import:</b> <code>import 'dart:io';</code> at the top of the starter is not needed by this screen.</div><div class="lab-callout"><b>Preview honesty:</b> the preview is a re-implementation of the starter UI; the overflow badge is measured from this preview's rendered width, so the exact pixel count depends on the phone width. On a wider real phone the original Row may just fit; the Wrap in the completed app removes the risk.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-commonwidget-starter-source">
+    <summary><span class="src-arrow">▸</span> Source code — 3 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">pubspec.yaml</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">lib/main.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="2">lib/src/home.dart</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">commonwidget</span>
+<span class="t-kw">description</span>: &quot;Starter CommonWidget project (resource/CommonWidget).&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span>
+  <span class="t-kw">assets</span>:
+    - <span class="t-st">assets/images/</span></code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">src/home.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kt">void</span> main() {
+  runApp(<span class="t-kw">const</span> MainApp());
+}
+<span class="t-kw">class</span> <span class="t-cls">MainApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> MainApp({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> <span class="t-kw">const</span> MaterialApp(
+      debugShowCheckedModeBanner: <span class="t-kc">false</span>,
+      home: Home(),
+      );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="2" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">dart:io</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Home</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Home({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        leading: IconButton(icon: Icon(Icons.menu), onPressed: () {}),
+        title: Text(<span class="t-st">&quot;</span><span class="t-st">Common Widget</span><span class="t-st">&quot;</span>),
+        backgroundColor: Colors.amber,
+        actions: [
+          IconButton(onPressed: () {}, icon: Icon(Icons.more_vert)),
+          IconButton(onPressed: () {}, icon: Icon(Icons.bookmark_add_outlined)),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(<span class="t-num">20.0</span>),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      <span class="t-st">&#x27;</span><span class="t-st">Elective I:  </span><span class="t-st">&#x27;</span>,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: <span class="t-num">16</span>,
+                      ),
+                    ),
+                    Text(<span class="t-st">&#x27;</span><span class="t-st">Mobile Application Development</span><span class="t-st">&#x27;</span>),
+                  ],
+                ),
+                SizedBox(height: <span class="t-num">20</span>),
+                Container(
+                  height: <span class="t-num">40</span>,
+                  width: <span class="t-num">200</span>,
+                  decoration: BoxDecoration(color: Colors.grey),
+                  child: Text(<span class="t-st">&#x27;</span><span class="t-st">Within container</span><span class="t-st">&#x27;</span>),
+                ),
+                Divider(color: Colors.black, thickness: <span class="t-num">1.3</span>),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ElevatedButton(onPressed: () {}, child: Text(<span class="t-st">&#x27;</span><span class="t-st">Register</span><span class="t-st">&#x27;</span>)),
+                    ElevatedButton(onPressed: () {}, child: Text(<span class="t-st">&#x27;</span><span class="t-st">Cancel</span><span class="t-st">&#x27;</span>)),
+                  ],
+                ),
+                Divider(color: Colors.black, thickness: <span class="t-num">1.3</span>),
+                <span class="t-kw">const</span> PopUpMenuB(),
+                Divider(color: Colors.black, thickness: <span class="t-num">1.3</span>),
+                Image.asset(<span class="t-st">&#x27;</span><span class="t-st">assets/images/CS.jpg</span><span class="t-st">&#x27;</span>, height: <span class="t-num">100</span>, width: <span class="t-num">100</span>),
+                Divider(color: Colors.black, thickness: <span class="t-num">1.3</span>),
+              ],
+            ),
+          ),
+        ),
+      ),
+      <span class="t-c">//floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,</span>
+      floatingActionButton: FloatingActionButton(
+        shape: CircleBorder(),
+        onPressed: () {},
+        child: Icon(Icons.add_outlined),
+        backgroundColor: Colors.lightGreen.shade500,
+      ),
+      bottomNavigationBar: BottomAppBar(
+        shape: CircularNotchedRectangle(),
+        color: Colors.lightGreen.shade100,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            IconButton(onPressed: () {}, icon: Icon(Icons.play_arrow)),
+            Icon(Icons.pause),
+            SizedBox(width: <span class="t-num">25.0</span>),
+            Icon(Icons.stop),
+            Icon(Icons.record_voice_over),
+            Padding(padding: EdgeInsets.all(<span class="t-num">32.0</span>)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">ToDoMenuItem</span> {
+  <span class="t-kw">late</span> <span class="t-kw">final</span> <span class="t-kt">String</span><span class="t-op">?</span> title;
+  <span class="t-kw">late</span> <span class="t-kw">final</span> Icon<span class="t-op">?</span> icon;
+  ToDoMenuItem({<span class="t-kw">this</span>.title, <span class="t-kw">this</span>.icon});
+}
+
+List<span class="t-op">&lt;</span>ToDoMenuItem<span class="t-op">&gt;</span> todo <span class="t-op">=</span> [
+  ToDoMenuItem(title: <span class="t-st">&#x27;</span><span class="t-st">Food</span><span class="t-st">&#x27;</span>, icon: Icon(Icons.fastfood_rounded)),
+  ToDoMenuItem(title: <span class="t-st">&#x27;</span><span class="t-st">Music</span><span class="t-st">&#x27;</span>, icon: Icon(Icons.audiotrack)),
+  ToDoMenuItem(title: <span class="t-st">&#x27;</span><span class="t-st">Flight</span><span class="t-st">&#x27;</span>, icon: Icon(Icons.flight)),
+];
+
+<span class="t-kw">class</span> <span class="t-cls">PopUpMenuB</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> PopUpMenuB({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Container(
+      <span class="t-c">//color: Colors.lightGreen.shade200,</span>
+      height: <span class="t-num">150</span>,
+      width: <span class="t-kt">double</span>.infinity,
+      child: Center(
+        child: PopupMenuButton<span class="t-op">&lt;</span>ToDoMenuItem<span class="t-op">&gt;</span>(
+          icon: Icon(Icons.view_list),
+          onSelected: ((valueSelected) {
+            <span class="t-kt">String</span> d <span class="t-op">=</span> valueSelected.title<span class="t-op">!</span>;
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(<span class="t-st">&quot;</span><span class="t-st">$</span>d<span class="t-st">&quot;</span>)));
+          }),
+          itemBuilder: (BuildContext context) {
+            <span class="t-kw">return</span> todo.map((ToDoMenuItem t) {
+              <span class="t-kw">return</span> PopupMenuItem<span class="t-op">&lt;</span>ToDoMenuItem<span class="t-op">&gt;</span>(
+                value: t,
+                child: Row(
+                  children: [
+                    Icon(t.icon<span class="t-op">!</span>.icon),
+                    SizedBox(width: <span class="t-num">15</span>),
+                    Text(t.title<span class="t-op">!</span>),
+                  ],
+                ),
+              );
+            }).toList();
+          },
+        ),
+      ),
+    );
+  }
+}</code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-formw" data-lab="formw" data-group="forms" style="--accent:#2f6db3">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">📝</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Forms · <code>SemI2026/formw</code></div>
+      <h2>Form Widgets — validated order form</h2>
+      <p class="lab-blurb">The completed Form Demo: Item, Quantity and Email TextFormFields in a Form with per-field validators, AutovalidateMode.onUserInteraction, save() into an Order, and a SnackBar summarising the order.</p>
+      <div class="lab-tags"><span class="pill good">Complete</span><span>Form</span><span>TextFormField</span><span>GlobalKey&lt;FormState&gt;</span><span>validators</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/formw.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-formw-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="formw"></div>
+      <div class="lab-presets" data-presets="formw"><span class="lab-presets-lbl">Quick fill:</span><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;coffee&quot;, &quot;qty&quot;: &quot;2&quot;, &quot;email&quot;: &quot;hayredin@gmail.com&quot;}'>Valid order</button><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;coffee&quot;, &quot;qty&quot;: &quot;-3&quot;, &quot;email&quot;: &quot;hayredin@gmail.com&quot;}'>Quantity -3</button><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;coffee&quot;, &quot;qty&quot;: &quot;abc&quot;, &quot;email&quot;: &quot;hayredin@gmail.com&quot;}'>Quantity abc</button><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;coffee&quot;, &quot;qty&quot;: &quot;2&quot;, &quot;email&quot;: &quot;a@b&quot;}'>Bad email</button><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;&quot;, &quot;qty&quot;: &quot;&quot;, &quot;email&quot;: &quot;&quot;}'>Empty</button></div>
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Press <b>Submit</b> with everything empty: three errors appear and no SnackBar is shown.</li><li>Type <code>coffee</code>, <code>2</code>, <code>hayredin@gmail.com</code> and Submit — the SnackBar reads <code>Ordered 2 x coffee, receipt to hayredin@gmail.com</code>.</li><li>Try Quantity <code>abc</code>, <code>0</code>, <code>-3</code>; try Email <code>a@b</code> — each validator has its own message.</li><li>Edit a field after touching it: with <code>AutovalidateMode.onUserInteraction</code> the error updates as you type; before you touch a field (or press Submit) it stays quiet.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout"><b>Flow on Submit:</b> <code>_form.currentState!.validate()</code> runs every <code>validator</code>; only if all return <code>null</code> does <code>save()</code> call each <code>onSaved</code> (storing <code>order.item</code>, <code>order.quantity</code>, <code>order.email</code>), then the SnackBar is shown.</div><div class="lab-callout good"><b>Better than the starter:</b> Quantity uses <code>int.tryParse</code> and rejects <code>null</code> and values <code>&lt; 1</code> (the starter accepted <code>abc</code> and negative numbers); values are <code>trim()</code>-ed; an Email validator with a regex was added; validation runs <code>onUserInteraction</code> instead of <code>always</code>.</div><div class="lab-callout warn"><b>Typo in the source:</b> the email error text says <code>Enter a valid email (example: hayredin===@mail.com)</code> — the extra <code>===</code> is a mistake in the original project; the regex itself is fine. The message was reproduced as written.</div><div class="lab-callout"><b>Why save only when valid?</b> <code>int.parse(value!.trim())</code> in <code>onSaved</code> would throw a <code>FormatException</code> on <code>abc</code> if it ran before validation passed. <code>validate()</code> guarding <code>save()</code> keeps that safe.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-formw-source">
+    <summary><span class="src-arrow">▸</span> Source code — 3 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">pubspec.yaml</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">lib/main.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="2">lib/src/home.dart</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">formw</span>
+<span class="t-kw">description</span>: &quot;A new Flutter project.&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span></code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-c">//name : Hayredin mohammed</span>
+<span class="t-c">// id : UGR/2361/16</span>
+<span class="t-c">// Telegram: @HayreKhan</span>
+
+<span class="t-c">//name : Bemnet Tesfaye</span>
+<span class="t-c">// id : UGR/3266/16</span>
+<span class="t-c">// Telegram: @bemnet836</span>
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">src/home.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kt">void</span> main() {
+  runApp(<span class="t-kw">const</span> MainApp());
+}
+
+<span class="t-kw">class</span> <span class="t-cls">MainApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> MainApp({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> <span class="t-kw">const</span> MaterialApp(home: Home(), debugShowCheckedModeBanner: <span class="t-kc">false</span>);
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="2" hidden><pre class="file-pre"><code><span class="t-c">//name : Hayredin mohammed</span>
+<span class="t-c">// id : UGR/2361/16</span>
+<span class="t-c">// Telegram: @HayreKhan</span>
+
+<span class="t-c">//name : Bemnet Tesfaye</span>
+<span class="t-c">// id : UGR/3266/16</span>
+<span class="t-c">// Telegram: @bemnet836</span>
+
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Home</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> Home({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>Home<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _HomeState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_HomeState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>Home<span class="t-op">&gt;</span> {
+  <span class="t-kw">final</span> GlobalKey<span class="t-op">&lt;</span>FormState<span class="t-op">&gt;</span> _form <span class="t-op">=</span> GlobalKey<span class="t-op">&lt;</span>FormState<span class="t-op">&gt;</span>();
+  <span class="t-kw">final</span> Order order <span class="t-op">=</span> Order();
+
+  <span class="t-kt">String</span><span class="t-op">?</span> validateItemRequired(<span class="t-kt">String</span><span class="t-op">?</span> value) <span class="t-op">=</span><span class="t-op">&gt;</span>
+      (value <span class="t-op">=</span><span class="t-op">=</span> <span class="t-kc">null</span> <span class="t-op">|</span><span class="t-op">|</span> value.trim().isEmpty) <span class="t-op">?</span> <span class="t-st">&#x27;</span><span class="t-st">Item required</span><span class="t-st">&#x27;</span> <span class="t-op">:</span> <span class="t-kc">null</span>;
+
+  <span class="t-kt">String</span><span class="t-op">?</span> validateItemCount(<span class="t-kt">String</span><span class="t-op">?</span> value) {
+    <span class="t-kw">if</span> (value <span class="t-op">=</span><span class="t-op">=</span> <span class="t-kc">null</span> <span class="t-op">|</span><span class="t-op">|</span> value.trim().isEmpty) <span class="t-kw">return</span> <span class="t-st">&#x27;</span><span class="t-st">Quantity required</span><span class="t-st">&#x27;</span>;
+    <span class="t-kw">final</span> number <span class="t-op">=</span> <span class="t-kt">int</span>.tryParse(value);
+    <span class="t-kw">if</span> (number <span class="t-op">=</span><span class="t-op">=</span> <span class="t-kc">null</span>) <span class="t-kw">return</span> <span class="t-st">&#x27;</span><span class="t-st">Enter a whole number</span><span class="t-st">&#x27;</span>;
+    <span class="t-kw">if</span> (number <span class="t-op">&lt;</span> <span class="t-num">1</span>) <span class="t-kw">return</span> <span class="t-st">&#x27;</span><span class="t-st">Quantity must be greater than 0</span><span class="t-st">&#x27;</span>;
+    <span class="t-kw">return</span> <span class="t-kc">null</span>;
+  }
+
+  <span class="t-kt">String</span><span class="t-op">?</span> validateEmail(<span class="t-kt">String</span><span class="t-op">?</span> value) {
+    <span class="t-kw">if</span> (value <span class="t-op">=</span><span class="t-op">=</span> <span class="t-kc">null</span> <span class="t-op">|</span><span class="t-op">|</span> value.trim().isEmpty) <span class="t-kw">return</span> <span class="t-st">&#x27;</span><span class="t-st">Email required</span><span class="t-st">&#x27;</span>;
+    <span class="t-kw">final</span> emailPattern <span class="t-op">=</span> RegExp(<span class="t-st">r&#x27;^[^\s@]+@[^\s@]+\.[^\s@]{2,}$&#x27;</span>);
+    <span class="t-kw">if</span> (<span class="t-op">!</span>emailPattern.hasMatch(value.trim())) {
+      <span class="t-kw">return</span> <span class="t-st">&#x27;</span><span class="t-st">Enter a valid email (example: hayredin===@mail.com)</span><span class="t-st">&#x27;</span>;
+    }
+    <span class="t-kw">return</span> <span class="t-kc">null</span>;
+  }
+
+  <span class="t-kt">void</span> _submit() {
+    <span class="t-kw">if</span> (_form.currentState<span class="t-op">!</span>.validate()) {
+      _form.currentState<span class="t-op">!</span>.save();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            <span class="t-st">&#x27;</span><span class="t-st">Ordered </span><span class="t-st">${</span>order.quantity<span class="t-st">}</span><span class="t-st"> x </span><span class="t-st">${</span>order.item<span class="t-st">}</span><span class="t-st">, receipt to </span><span class="t-st">${</span>order.email<span class="t-st">}</span><span class="t-st">&#x27;</span>,
+          ),
+        ),
+      );
+    }
+  }
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Form Demo</span><span class="t-st">&#x27;</span>),
+        backgroundColor: Colors.amberAccent,
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">20.0</span>),
+            child: Form(
+              key: _form,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              child: Column(
+                children: [
+                  TextFormField(
+                    decoration: <span class="t-kw">const</span> InputDecoration(
+                      labelText: <span class="t-st">&#x27;</span><span class="t-st">Item</span><span class="t-st">&#x27;</span>,
+                      hintText: <span class="t-st">&#x27;</span><span class="t-st">coffee</span><span class="t-st">&#x27;</span>, <span class="t-c">// placeholder</span>
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      border: OutlineInputBorder(),
+                    ),
+                    validator: validateItemRequired,
+                    onSaved: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> order.item <span class="t-op">=</span> value<span class="t-op">!</span>.trim(),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+                  TextFormField(
+                    keyboardType: TextInputType.number,
+                    decoration: <span class="t-kw">const</span> InputDecoration(
+                      labelText: <span class="t-st">&#x27;</span><span class="t-st">Quantity</span><span class="t-st">&#x27;</span>,
+                      hintText: <span class="t-st">&#x27;</span><span class="t-st">2</span><span class="t-st">&#x27;</span>, <span class="t-c">// placeholder</span>
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      border: OutlineInputBorder(),
+                    ),
+                    validator: validateItemCount,
+                    onSaved: (value) <span class="t-op">=</span><span class="t-op">&gt;</span>
+                        order.quantity <span class="t-op">=</span> <span class="t-kt">int</span>.parse(value<span class="t-op">!</span>.trim()),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+                  TextFormField(
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: <span class="t-kw">const</span> InputDecoration(
+                      labelText: <span class="t-st">&#x27;</span><span class="t-st">Email</span><span class="t-st">&#x27;</span>,
+                      hintText: <span class="t-st">&#x27;</span><span class="t-st">hayredin@gmail.com</span><span class="t-st">&#x27;</span>, <span class="t-c">// placeholder</span>
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      prefixIcon: Icon(Icons.email_outlined),
+                      border: OutlineInputBorder(),
+                    ),
+                    validator: validateEmail,
+                    onSaved: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> order.email <span class="t-op">=</span> value<span class="t-op">!</span>.trim(),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+                  ElevatedButton(
+                    onPressed: _submit,
+                    child: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Submit</span><span class="t-st">&#x27;</span>),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">Order</span> {
+  <span class="t-kw">late</span> <span class="t-kt">String</span> item;
+  <span class="t-kw">late</span> <span class="t-kt">int</span> quantity;
+  <span class="t-kw">late</span> <span class="t-kt">String</span> email;
+}</code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-formwidget-starter" data-lab="formwidget-starter" data-group="forms" style="--accent:#2f6db3">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">⚠️</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Forms · <code>resource/FormWidget</code></div>
+      <h2>Form Widgets — starter (validation bugs)</h2>
+      <p class="lab-blurb">The starter version shared as a zip. Its two validators only check for empty or zero, so negative numbers and non-numeric text pass Quantity, AutovalidateMode.always shows errors before you type, and there is no Email field.</p>
+      <div class="lab-tags"><span class="pill warn">Starter</span><span>AutovalidateMode.always</span><span>int.tryParse</span><span>validation bugs</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/formwidget-starter.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-formwidget-starter-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="formwidget-starter"></div>
+      <div class="lab-presets" data-presets="formwidget-starter"><span class="lab-presets-lbl">Quick fill:</span><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;Coffee&quot;, &quot;qty&quot;: &quot;2&quot;}'>Valid order</button><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;Coffee&quot;, &quot;qty&quot;: &quot;-3&quot;}'>Quantity -3</button><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;Coffee&quot;, &quot;qty&quot;: &quot;abc&quot;}'>Quantity abc</button><button class="btn btn-sm" type="button" data-preset='{&quot;item&quot;: &quot;   &quot;, &quot;qty&quot;: &quot;2&quot;}'>Item = spaces</button></div>
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Notice both errors are already visible on first load — that is <code>AutovalidateMode.always</code>.</li><li>Type <code>Coffee</code> and Quantity <code>-3</code>, press Order — validation passes and the SnackBar prints <code>Quantity: -3</code>.</li><li>Now type <code>abc</code> in Quantity and press Order — the validator also lets it through, <code>int.tryParse</code> returns <code>null</code>, and the order prints <code>Quantity: null</code>.</li><li>Type <code>0</code> → <em>At least order one item</em>; type only spaces in Item — <code>value.isEmpty</code> is false, so whitespace passes as an item name.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout bad"><b>Bug 1 — negatives pass:</b> <code>int.tryParse('-3')</code> is <code>-3</code>, and the validator only rejects <code>== 0</code>. Fix: reject when <code>number == null || number &lt; 1</code>.</div><div class="lab-callout bad"><b>Bug 2 — text passes as null:</b> for <code>abc</code>, <code>_valueAsInt</code> is <code>null</code>; <code>null == 0</code> is <code>false</code>, so no error is returned. Then <code>onSaved</code> stores <code>int.tryParse('abc')</code> = <code>null</code> in <code>int? quantity</code>. Fix: return an error when <code>_valueAsInt == null</code>.</div><div class="lab-callout warn"><b>Bug 3 — errors before typing:</b> <code>autovalidateMode: AutovalidateMode.always</code> validates on the first build. Use <code>AutovalidateMode.onUserInteraction</code> (completed <em>formw</em>).</div><div class="lab-callout"><b>Bug 4 — no trim, no email:</b> <code>_validateItemRequired</code> only checks <code>value.isEmpty</code>, so <code>"   "</code> passes, and there is no email field. The completed form trims and adds Email with a regex.</div><div class="lab-callout"><b>How Form works:</b> <code>GlobalKey&lt;FormState&gt;</code> lets the button call <code>_form.currentState!.validate()</code> and <code>save()</code>. Each <code>TextFormField</code> registers itself with the nearest <code>Form</code>, which fans the call out to every field.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-formwidget-starter-source">
+    <summary><span class="src-arrow">▸</span> Source code — 3 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">pubspec.yaml</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">lib/main.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="2">lib/src/home.dart</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">formwidget</span>
+<span class="t-kw">description</span>: &quot;Starter FormWidget project (resource/FormWidget).&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span></code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-c">//name: </span>
+<span class="t-c">//id:</span>
+<span class="t-c">//Telegram: @ashenafik</span>
+
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">src/home.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kt">void</span> main() {
+  runApp(<span class="t-kw">const</span> MainApp());
+}
+<span class="t-kw">class</span> <span class="t-cls">MainApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> MainApp({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> <span class="t-kw">const</span> MaterialApp(
+      home: Home(),
+      debugShowCheckedModeBanner: <span class="t-kc">false</span>,
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="2" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">class</span> <span class="t-cls">Home</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> Home({<span class="t-kw">super</span>.key});
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>Home<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _HomeState();
+}
+<span class="t-kw">class</span> <span class="t-cls">_HomeState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>Home<span class="t-op">&gt;</span> {
+  <span class="t-kw">final</span> GlobalKey<span class="t-op">&lt;</span>FormState<span class="t-op">&gt;</span> _form <span class="t-op">=</span> GlobalKey<span class="t-op">&lt;</span>FormState<span class="t-op">&gt;</span>();
+  Order _order <span class="t-op">=</span> Order();
+  <span class="t-kt">String</span><span class="t-op">?</span> _validateItemRequired(<span class="t-kt">String</span> value) {
+    <span class="t-kw">return</span> value.isEmpty <span class="t-op">?</span> <span class="t-st">&#x27;</span><span class="t-st">Item required</span><span class="t-st">&#x27;</span> <span class="t-op">:</span> <span class="t-kc">null</span>;
+  }
+
+  <span class="t-kt">String</span><span class="t-op">?</span> _validateItemCount(<span class="t-kt">String</span> value) {
+    <span class="t-kt">int</span><span class="t-op">?</span> _valueAsInt <span class="t-op">=</span> value.isEmpty <span class="t-op">?</span> <span class="t-num">0</span> <span class="t-op">:</span> <span class="t-kt">int</span>.tryParse(value);
+    <span class="t-kw">return</span> _valueAsInt <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">0</span> <span class="t-op">?</span> <span class="t-st">&#x27;</span><span class="t-st">At least order one item</span><span class="t-st">&#x27;</span> <span class="t-op">:</span> <span class="t-kc">null</span>;
+  }
+
+  <span class="t-kt">void</span> _submitOrder() {
+    <span class="t-kw">if</span> (_form.currentState<span class="t-op">!</span>.validate()) {
+      _form.currentState<span class="t-op">!</span>.save();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content:
+        Text(<span class="t-st">&#x27;</span><span class="t-st">Your order: </span><span class="t-st">\n</span><span class="t-st">Item: </span><span class="t-st">${</span>_order.item<span class="t-st">}</span><span class="t-st">\n</span><span class="t-st">Quantity: </span><span class="t-st">${</span>_order.quantity<span class="t-st">}</span><span class="t-st">&#x27;</span>)));
+    }
+  }
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        title: Text(<span class="t-st">&#x27;</span><span class="t-st">Form Demo</span><span class="t-st">&#x27;</span>),
+        backgroundColor: Colors.amberAccent,
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(<span class="t-num">20.0</span>),
+          child: Column(children: [
+            Form(
+              key: _form,
+              autovalidateMode: AutovalidateMode.always,
+              child: Padding(padding: EdgeInsets.all(<span class="t-num">20.0</span>),
+              child: Column(
+                children: [
+                  TextFormField(
+                    decoration: InputDecoration(
+                      hintText: <span class="t-st">&#x27;</span><span class="t-st">Coffee</span><span class="t-st">&#x27;</span>, labelText: <span class="t-st">&#x27;</span><span class="t-st">Item</span><span class="t-st">&#x27;</span>,
+                    ),
+                    validator: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> _validateItemRequired(value<span class="t-op">!</span>),
+                    onSaved: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> _order.item <span class="t-op">=</span> value<span class="t-op">!</span>,
+                  ),
+                  TextFormField(
+                    decoration: InputDecoration(
+                      hintText: <span class="t-st">&#x27;</span><span class="t-st">2</span><span class="t-st">&#x27;</span>, labelText: <span class="t-st">&#x27;</span><span class="t-st">Quantity</span><span class="t-st">&#x27;</span>
+                    ),
+                    validator: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> _validateItemCount(value<span class="t-op">!</span>),
+                    onSaved: (value) <span class="t-op">=</span><span class="t-op">&gt;</span> _order.quantity <span class="t-op">=</span> <span class="t-kt">int</span>.tryParse(value<span class="t-op">!</span>),
+                  )
+                ],
+              ),),
+            ),
+            Divider(thickness: <span class="t-num">1.5</span>,),
+            ElevatedButton(
+              onPressed: () <span class="t-op">=</span><span class="t-op">&gt;</span> _submitOrder(),
+              child: Text(<span class="t-st">&#x27;</span><span class="t-st">Order</span><span class="t-st">&#x27;</span>))]),
+        ),
+      ),
+    );
+  }
+}
+
+<span class="t-kw">class</span> <span class="t-cls">Order</span> {
+  <span class="t-kw">late</span> <span class="t-kt">String</span> item;
+  <span class="t-kw">late</span> <span class="t-kt">int</span><span class="t-op">?</span> quantity;
+}</code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-gesturedemo" data-lab="gesturedemo" data-group="gestures" style="--accent:#0e7c86">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">👆</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Gestures · <code>SemI2026/gesturedemo</code></div>
+      <h2>Gestures — tap, double-tap, long-press, drag</h2>
+      <p class="lab-blurb">A 200×200 teal GestureDetector box wired to onTap, onDoubleTap, onLongPress, onHorizontalDragUpdate and onPanUpdate — each callback shows a SnackBar.</p>
+      <div class="lab-tags"><span class="pill good">Complete</span><span>GestureDetector</span><span>onTap</span><span>onDoubleTap</span><span>onLongPress</span><span>drag</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/gesturedemo.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-gesturedemo-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="gesturedemo"></div>
+      
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Tap the teal box → <code>Container tapped</code>.</li><li>Double-tap it (two quick taps) → <code>Container double tapped</code>.</li><li>Press and hold for about half a second → <code>Container long pressed</code>.</li><li>Drag mostly sideways → <code>Dragging to the right →</code> or <code>← Dragging to the left</code>.</li><li>Drag mostly up/down → <code>Panning: dx, dy</code> with the last pointer delta.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout"><b>The gesture arena:</b> <code>GestureDetector</code> creates a recognizer per callback. Tap, double-tap and long-press compete: a double-tap wins only if the second press arrives before the double-tap timeout; holding still for ~500 ms lets the long-press recognizer win.</div><div class="lab-callout warn"><b>Both drag handlers on one detector:</b> the source passes <code>onHorizontalDragUpdate</code> <em>and</em> <code>onPanUpdate</code>. They compete in the arena, so only one handles a given drag — this simulation reports a mostly-horizontal drag through the horizontal callback and a mostly-vertical drag through pan. For predictable widgets pick one (use <code>onPanUpdate</code> if you need both axes).</div><div class="lab-callout"><b>What is details?</b> <code>DragUpdateDetails.delta</code> is the movement since the previous event (<code>dx</code> horizontal, <code>dy</code> vertical, positive down). That is why the pan message is a small per-event delta rather than the total distance.</div><div class="lab-callout"><b>Hit-testing:</b> the child <code>Container</code> has a <code>color</code>, so it is opaque to hit tests. A transparent container would not receive touches unless you wrap it or set <code>behavior: HitTestBehavior.opaque</code> on the detector.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-gesturedemo-source">
+    <summary><span class="src-arrow">▸</span> Source code — 3 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">pubspec.yaml</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">lib/main.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="2">lib/src/home.dart</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">gesturedemo</span>
+<span class="t-kw">description</span>: &quot;A new Flutter project.&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span></code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">src/home.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kt">void</span> main() {
+  runApp(<span class="t-kw">const</span> MainApp());
+}
+
+<span class="t-kw">class</span> <span class="t-cls">MainApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> MainApp({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> <span class="t-kw">const</span> MaterialApp(home: Home());
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="2" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Home</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Home({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(title: Text(<span class="t-st">&#x27;</span><span class="t-st">Gesture Demo</span><span class="t-st">&#x27;</span>)),
+      body: Center(
+        child: GestureDetector(
+          child: Container(
+            width: <span class="t-num">200</span>,
+            height: <span class="t-num">200</span>,
+            color: Colors.teal,
+            child: <span class="t-kw">const</span> Center(
+              child: Text(<span class="t-st">&#x27;</span><span class="t-st">Touch me</span><span class="t-st">&#x27;</span>, style: TextStyle(color: Colors.white)),
+            ),
+          ),
+          onTap: () {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(<span class="t-kw">const</span> SnackBar(content: Text(<span class="t-st">&#x27;</span><span class="t-st">Container tapped</span><span class="t-st">&#x27;</span>)));
+          },
+          onDoubleTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              <span class="t-kw">const</span> SnackBar(content: Text(<span class="t-st">&#x27;</span><span class="t-st">Container double tapped</span><span class="t-st">&#x27;</span>)),
+            );
+          },
+          onLongPress: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              <span class="t-kw">const</span> SnackBar(content: Text(<span class="t-st">&#x27;</span><span class="t-st">Container long pressed</span><span class="t-st">&#x27;</span>)),
+            );
+          },
+          onHorizontalDragUpdate: (details) {
+            <span class="t-kt">String</span> message <span class="t-op">=</span> details.delta.dx <span class="t-op">&gt;</span> <span class="t-num">0</span>
+                <span class="t-op">?</span> <span class="t-st">&#x27;</span><span class="t-st">Dragging to the right →</span><span class="t-st">&#x27;</span>
+                <span class="t-op">:</span> <span class="t-st">&#x27;</span><span class="t-st">← Dragging to the left</span><span class="t-st">&#x27;</span>;
+
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(message)));
+          },
+          onPanUpdate: (details) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  <span class="t-st">&quot;</span><span class="t-st">Panning: </span><span class="t-st">${</span>details.delta.dx<span class="t-st">}</span><span class="t-st">, </span><span class="t-st">${</span>details.delta.dy<span class="t-st">}</span><span class="t-st">&quot;</span>,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}</code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-dragdemo" data-lab="dragdemo" data-group="gestures" style="--accent:#0e7c86">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">↔️</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Gestures · <code>SemI2026/gesturedemo (lib/src/drag_demo.dart)</code></div>
+      <h2>Horizontal drag — box in a track (drag_demo.dart)</h2>
+      <p class="lab-blurb">The second GestureDetector example in the gesturedemo project: a draggable teal box positioned with Stack + Positioned inside a grey LayoutBuilder track, clamped to the track bounds.</p>
+      <div class="lab-tags"><span class="pill info">Extra file in gesturedemo</span><span>LayoutBuilder</span><span>Stack</span><span>Positioned</span><span>onHorizontalDragUpdate</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/gesturedemo.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-dragdemo-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="dragdemo"></div>
+      
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Drag the teal ⇄ box left and right — the title switches between <code>← Dragging to the left</code> and <code>Dragging to the right →</code>, and <code>Position: N</code> updates.</li><li>Try to drag past either edge — it stops at <code>0</code> and at <code>c.maxWidth - box</code>.</li><li>Release → <code>Released. Drag again</code>.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout"><b>How the clamp works:</b> <code>_x = (_x + details.delta.dx).clamp(0.0, c.maxWidth - box).toDouble()</code>. <code>LayoutBuilder</code> hands the builder the actual constraints of the track, so <code>c.maxWidth</code> is the real width on any phone. <code>box</code> is <code>static const double box = 80</code>.</div><div class="lab-callout"><b>Why Positioned needs Stack:</b> <code>Positioned(left: _x, top: (c.maxHeight - box) / 2, child: …)</code> is only meaningful as a direct child of a <code>Stack</code>; the Stack overlays it on the track and centres it vertically.</div><div class="lab-callout"><b>The extra state:</b> <code>_direction</code> is updated inside the same <code>setState</code> as <code>_x</code>; <code>onHorizontalDragEnd</code> resets the message. The simulation keeps the same logic and scales the box and track to fit the preview phone.</div><div class="lab-callout"><b>Not wired into main.dart:</b> <code>lib/src/drag_demo.dart</code> is a separate example file — change <code>home:</code> in <code>main.dart</code> to <code>const DragDemo()</code> to run it.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-dragdemo-source">
+    <summary><span class="src-arrow">▸</span> Source code — 2 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">lib/src/drag_demo.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">pubspec.yaml</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">DragDemo</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> DragDemo({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>DragDemo<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _DragDemoState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_DragDemoState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>DragDemo<span class="t-op">&gt;</span> {
+  <span class="t-kw">static</span> <span class="t-kw">const</span> <span class="t-kt">double</span> box <span class="t-op">=</span> <span class="t-num">80</span>; <span class="t-c">// size of the draggable box</span>
+
+  <span class="t-kt">double</span> _x <span class="t-op">=</span> <span class="t-num">0</span>; <span class="t-c">// the box&#x27;s distance from the left edge</span>
+  <span class="t-kt">String</span> _direction <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">Drag the box left or right</span><span class="t-st">&#x27;</span>; <span class="t-c">// text shown on screen</span>
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Horizontal Drag</span><span class="t-st">&#x27;</span>)),
+      body: Padding(
+        padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            <span class="t-c">// The text that reports what the finger is doing</span>
+            Text(_direction, style: Theme.of(context).textTheme.titleLarge),
+            <span class="t-kw">const</span> SizedBox(height: <span class="t-num">4</span>),
+            Text(<span class="t-st">&#x27;</span><span class="t-st">Position: </span><span class="t-st">${</span>_x.round()<span class="t-st">}</span><span class="t-st">&#x27;</span>),
+            <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+
+            <span class="t-c">// The grey track the box moves in</span>
+            SizedBox(
+              height: <span class="t-num">140</span>,
+              child: LayoutBuilder(
+                builder: (context, c) {
+                  <span class="t-kw">return</span> Container(
+                    color: Colors.grey.shade200,
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          left: _x,
+                          top: (c.maxHeight <span class="t-op">-</span> box) <span class="t-op">/</span> <span class="t-num">2</span>,
+                          child: GestureDetector(
+                            onHorizontalDragUpdate: (details) {
+                              setState(() {
+                                <span class="t-c">// move the box</span>
+                                _x <span class="t-op">=</span> (_x <span class="t-op">+</span> details.delta.dx)
+                                    .clamp(<span class="t-num">0.0</span>, c.maxWidth <span class="t-op">-</span> box)
+                                    .toDouble();
+
+                                <span class="t-c">// report the direction</span>
+                                <span class="t-kw">if</span> (details.delta.dx <span class="t-op">&gt;</span> <span class="t-num">0</span>) {
+                                  _direction <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">Dragging to the right →</span><span class="t-st">&#x27;</span>;
+                                } <span class="t-kw">else</span> <span class="t-kw">if</span> (details.delta.dx <span class="t-op">&lt;</span> <span class="t-num">0</span>) {
+                                  _direction <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">← Dragging to the left</span><span class="t-st">&#x27;</span>;
+                                }
+                              });
+                            },
+                            onHorizontalDragEnd: (details) {
+                              setState(
+                                () <span class="t-op">=</span><span class="t-op">&gt;</span> _direction <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">Released. Drag again</span><span class="t-st">&#x27;</span>,
+                              );
+                            },
+                            child: Container(
+                              width: box,
+                              height: box,
+                              color: Colors.teal,
+                              child: <span class="t-kw">const</span> Icon(
+                                Icons.swap_horiz,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">gesturedemo</span>
+<span class="t-kw">description</span>: &quot;A new Flutter project.&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span></code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-navi" data-lab="navi" data-group="nav" style="--accent:#6a4c93">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">🧭</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Navigation · <code>SemI2026/navi</code></div>
+      <h2>Navigation — tabs, drawer and a missing route</h2>
+      <p class="lab-blurb">Mainscreen with a BottomNavigationBar (Home / Search / Profile), a Drawer that switches tabs and closes itself, and an inactive Home widget whose About button calls Navigator.pushNamed(context, '/about') — a route that main.dart leaves commented out.</p>
+      <div class="lab-tags"><span class="pill warn">Complete + latent bug</span><span>BottomNavigationBar</span><span>Drawer</span><span>Navigator.pushNamed</span><span>routes</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/navi.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-navi-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="navi"></div>
+      
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Tap Home / Search / Profile in the bottom bar — the page swaps icons and AppBar title while the bar keeps its light-blue background.</li><li>Tap ☰ to open the Drawer, then tap an item — the tab changes and <code>Navigator.pop(context)</code> closes the drawer. Tap the scrim to close it without changing tabs.</li><li>In the <em>Home → About</em> panel below the phone, press the button without fixing the route: you get the real <code>Could not find a generator for route RouteSettings("/about", null)</code> error.</li><li>Turn on <em>Register the '/about' route</em>, press push again, then press the About button — it calls <code>Navigator.pop(context)</code> and returns Home.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout bad"><b>Latent bug in <code>lib/main.dart</code>:</b> <code>// '/about': (context) =&gt; const Aboutpage(title: 'John Doe', id: 123),</code> is commented out, so <code>pushNamed(context, '/about')</code> throws. It is latent because <code>Mainscreen</code> uses <code>Homepage</code>, <code>Searchpage</code> and <code>Profilepage</code>; the <code>Home</code> widget from <code>home.dart</code> is never shown by the running app.</div><div class="lab-callout good"><b>Fix:</b> uncomment/create the route in the <code>routes</code> table (or use <code>onGenerateRoute</code>), then make <code>Home</code> reachable — for example as the first page in <code>pages</code> or via a button. The About panel lets you try both states.</div><div class="lab-callout"><b>Routes table:</b> <code>MaterialApp(initialRoute: '/', routes: { '/': (context) =&gt; const Mainscreen(), '/about': (context) =&gt; const Aboutpage(title: 'John Doe', id: 123) })</code>. Named routes are convenient for small apps; for arguments that vary, pass them through the route builder or <code>onGenerateRoute</code>.</div><div class="lab-callout"><b>Drawer + state:</b> the drawer items call <code>setState(() =&gt; _currentIndex = n)</code> and then <code>Navigator.pop(context)</code>. The drawer is a route itself, so pop closes the drawer, not the page. <code>BottomNavigationBar</code> with 3 fixed items shows all labels.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-navi-source">
+    <summary><span class="src-arrow">▸</span> Source code — 8 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">lib/main.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">lib/src/mainscreen.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="2">lib/src/homepage.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="3">lib/src/searchpage.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="4">lib/src/profilepage.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="5">lib/src/home.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="6">lib/src/aboutpage.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="7">pubspec.yaml</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">src/aboutpage.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">src/homepage.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">src/mainscreen.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kt">void</span> main() {
+  runApp(<span class="t-kw">const</span> MainApp());
+}
+
+<span class="t-kw">class</span> <span class="t-cls">MainApp</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> MainApp({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> MaterialApp(
+      debugShowCheckedModeBanner: <span class="t-kc">false</span>,
+      initialRoute: <span class="t-st">&#x27;</span><span class="t-st">/</span><span class="t-st">&#x27;</span>,
+      routes: {
+        <span class="t-st">&#x27;</span><span class="t-st">/</span><span class="t-st">&#x27;</span><span class="t-op">:</span> (context) <span class="t-op">=</span><span class="t-op">&gt;</span> <span class="t-kw">const</span> Mainscreen(),
+        <span class="t-c">// &#x27;/about&#x27;: (context) =&gt; const Aboutpage(title: &#x27;John Doe&#x27;, id: 123),</span>
+      },
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:navi/src/homepage.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:navi/src/searchpage.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:navi/src/profilepage.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Mainscreen</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> Mainscreen({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>Mainscreen<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _MainscreenState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_MainscreenState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>Mainscreen<span class="t-op">&gt;</span> {
+  <span class="t-kt">int</span> _currentIndex <span class="t-op">=</span> <span class="t-num">0</span>;
+  <span class="t-kw">final</span> List<span class="t-op">&lt;</span>Widget<span class="t-op">&gt;</span> pages <span class="t-op">=</span> [
+    <span class="t-kw">const</span> Homepage(),
+    <span class="t-kw">const</span> Searchpage(),
+    <span class="t-kw">const</span> Profilepage(),
+  ];
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      body: pages[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        backgroundColor: <span class="t-kw">const</span> Color.fromARGB(<span class="t-num">255</span>, <span class="t-num">209</span>, <span class="t-num">238</span>, <span class="t-num">245</span>),
+
+        onTap: (index) {
+          setState(() {
+            _currentIndex <span class="t-op">=</span> index;
+          });
+        },
+        items: <span class="t-kw">const</span> [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: <span class="t-st">&#x27;</span><span class="t-st">Home</span><span class="t-st">&#x27;</span>),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: <span class="t-st">&#x27;</span><span class="t-st">Search</span><span class="t-st">&#x27;</span>),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: <span class="t-st">&#x27;</span><span class="t-st">Profile</span><span class="t-st">&#x27;</span>),
+        ],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            <span class="t-kw">const</span> DrawerHeader(
+              decoration: BoxDecoration(
+                color: Color.fromARGB(<span class="t-num">255</span>, <span class="t-num">209</span>, <span class="t-num">238</span>, <span class="t-num">245</span>),
+              ),
+              child: Text(<span class="t-st">&#x27;</span><span class="t-st">Navigation Drawer</span><span class="t-st">&#x27;</span>),
+            ),
+            ListTile(
+              title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Home</span><span class="t-st">&#x27;</span>),
+              onTap: () {
+                setState(() {
+                  _currentIndex <span class="t-op">=</span> <span class="t-num">0</span>;
+                });
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Search</span><span class="t-st">&#x27;</span>),
+              onTap: () {
+                setState(() {
+                  _currentIndex <span class="t-op">=</span> <span class="t-num">1</span>;
+                });
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Profile</span><span class="t-st">&#x27;</span>),
+              onTap: () {
+                setState(() {
+                  _currentIndex <span class="t-op">=</span> <span class="t-num">2</span>;
+                });
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="2" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Homepage</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Homepage({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Homepage</span><span class="t-st">&#x27;</span>),
+        backgroundColor: <span class="t-kw">const</span> Color.fromARGB(<span class="t-num">255</span>, <span class="t-num">209</span>, <span class="t-num">238</span>, <span class="t-num">245</span>),
+      ),
+      body: Center(
+        child: Center(
+          child: Icon(
+            Icons.home,
+            size: <span class="t-num">200</span>,
+            color: <span class="t-kw">const</span> Color.fromARGB(<span class="t-num">255</span>, <span class="t-num">243</span>, <span class="t-num">33</span>, <span class="t-num">121</span>),
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="3" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Searchpage</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Searchpage({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Search Page</span><span class="t-st">&#x27;</span>),
+        backgroundColor: <span class="t-kw">const</span> Color.fromARGB(<span class="t-num">255</span>, <span class="t-num">209</span>, <span class="t-num">238</span>, <span class="t-num">245</span>),
+      ),
+      body: Center(
+        child: Icon(
+          Icons.search,
+          size: <span class="t-num">200</span>,
+          color: <span class="t-kw">const</span> Color.fromARGB(<span class="t-num">255</span>, <span class="t-num">243</span>, <span class="t-num">33</span>, <span class="t-num">236</span>),
+        ),
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="4" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Profilepage</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Profilepage({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        title: <span class="t-kw">const</span> Text(<span class="t-st">&#x27;</span><span class="t-st">Profile Page</span><span class="t-st">&#x27;</span>),
+        backgroundColor: <span class="t-kw">const</span> Color.fromARGB(<span class="t-num">255</span>, <span class="t-num">209</span>, <span class="t-num">238</span>, <span class="t-num">245</span>),
+      ),
+      body: Center(
+        child: Icon(
+          Icons.person,
+          size: <span class="t-num">200</span>,
+          color: <span class="t-kw">const</span> Color.fromARGB(<span class="t-num">255</span>, <span class="t-num">33</span>, <span class="t-num">243</span>, <span class="t-num">121</span>),
+        ),
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="5" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">aboutpage.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Home</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Home({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.pushNamed(context, <span class="t-st">&#x27;</span><span class="t-st">/about</span><span class="t-st">&#x27;</span>);
+          },
+          child: Text(<span class="t-st">&#x27;</span><span class="t-st">About Page</span><span class="t-st">&#x27;</span>),
+        ),
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="6" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Aboutpage</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">final</span> <span class="t-kt">String</span><span class="t-op">?</span> title;
+  <span class="t-kw">final</span> <span class="t-kt">num</span><span class="t-op">?</span> id;
+  <span class="t-kw">const</span> Aboutpage({<span class="t-kw">super</span>.key, <span class="t-kw">required</span> <span class="t-kw">this</span>.title, <span class="t-kw">required</span> <span class="t-kw">this</span>.id});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(title: Text(<span class="t-st">&#x27;</span><span class="t-st">About Page</span><span class="t-st">&#x27;</span>)),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: Text(<span class="t-st">&quot;</span><span class="t-st">I am </span><span class="t-st">$</span>title<span class="t-st"> and my id is </span><span class="t-st">$</span>id<span class="t-st">&quot;</span>),
+        ),
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="7" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">navi</span>
+<span class="t-kw">description</span>: &quot;A new Flutter project.&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span></code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-coffee" data-lab="coffee" data-group="coffee" style="--accent:#6d4c41">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">☕</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Coffee · <code>coffee</code></div>
+      <h2>Coffee — preferences with custom widgets</h2>
+      <p class="lab-blurb">The Coffee Preferences app: a brown Material 3 theme, a reusable StyleBodyText widget, a StyledButton wrapper around FilledButton, and a StatefulWidget Coffeeprefs that cycles strength (1–5) and sugar (0–5) while drawing beans and sugar cubes.</p>
+      <div class="lab-tags"><span class="pill good">Complete</span><span>StatefulWidget</span><span>FilledButton.styleFrom</span><span>custom widgets</span><span>Image.asset</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/coffee.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-coffee-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="coffee"></div>
+      
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Press <b>+</b> on the Strength row — beans are added one at a time: 1 → 2 → 3 → 4 → 5 → back to 1.</li><li>Press <b>+</b> on the suger row — sugar cubes go 0 → 1 → … → 5 → back to 0.</li><li>Notice both rows build their icons with a <code>for</code> loop inside the <code>children</code> list: <code>for (int i = 0; i &lt; strength; i++) Image.asset(...)</code>.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout"><b>Custom widgets:</b> <code>StyleBodyText</code> wraps a styled <code>Text</code> so the brown, bold, 20 px look is defined once. <code>StyledButton</code> wraps <code>FilledButton</code> and applies <code>FilledButton.styleFrom(backgroundColor: Colors.brown[600], foregroundColor: Colors.brown[100])</code>. Both are stateless and take their data through constructors.</div><div class="lab-callout warn"><b>Typo in the source:</b> the second label is <code>StyleBodyText("suger")</code> — it should be <em>sugar</em>. The simulation keeps the typo so you recognise it.</div><div class="lab-callout"><b>Wrapping counters:</b> <code>strength = strength &lt; 5 ? strength + 1 : 1;</code> and <code>sugar = sugar &lt; 5 ? sugar + 1 : 0;</code> run inside <code>setState</code>. That ternary is the whole reset logic — note sugar starts at 0 while strength starts at 1.</div><div class="lab-callout"><b>Constructor quirk:</b> the widgets declare <code>const new({super.key, ...})</code> — a constructor literally named <code>new</code> is legal Dart (the unnamed constructor can have any name), but it is unusual; the conventional form is <code>const StyledButton({super.key, ...})</code>.</div><div class="lab-callout"><b>Asset weight:</b> the original <code>assets/img/coffee_bg.jpg</code> is 7500×3214 and 5.3 MB. It is declared in <code>pubspec.yaml</code> and drawn by <code>Image.asset(..., fit: BoxFit.fitWidth, alignment: Alignment.bottomCenter)</code> inside <code>Expanded</code>. The web preview and zip use a resized copy; in a real app downscale it to save bundle size and decode time.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-coffee-source">
+    <summary><span class="src-arrow">▸</span> Source code — 6 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">pubspec.yaml</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">lib/main.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="2">lib/src/home.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="3">lib/src/coffeeprefs.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="4">lib/src/styled_button.dart</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="5">lib/src/style_body_text.dart</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">coffee</span>
+<span class="t-kw">description</span>: &quot;A new Flutter project.&quot;
+<span class="t-kw">publish_to</span>: &quot;none&quot;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span>
+
+  <span class="t-kw">assets</span>:
+    - <span class="t-st">assets/img/coffee_bean.png</span>
+    - <span class="t-st">assets/img/sugar_cube.png</span>
+    - <span class="t-st">assets/img/coffee_bg.jpg</span></code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:coffee/src/coffeeprefs.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:coffee/src/home.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kt">void</span> main() {
+  runApp(MaterialApp(home: Home()));
+}
+
+<span class="t-c">// class SandBox extends StatelessWidget {</span>
+<span class="t-c">//   const new({super.key});</span>
+
+<span class="t-c">//   @override</span>
+<span class="t-c">//   Widget build(BuildContext context) {</span>
+<span class="t-c">//     return Scaffold(</span>
+<span class="t-c">//       appBar: AppBar(</span>
+<span class="t-c">//         title: Text(&#x27;My Coffee ☕&#x27;),</span>
+<span class="t-c">//         centerTitle: true,</span>
+<span class="t-c">//         backgroundColor: Colors.brown[600],</span>
+<span class="t-c">//         foregroundColor: Colors.white,</span>
+<span class="t-c">//       ),</span>
+<span class="t-c">//       body: Column(</span>
+<span class="t-c">//         crossAxisAlignment: CrossAxisAlignment.stretch,</span>
+<span class="t-c">//         mainAxisAlignment: MainAxisAlignment.start,</span>
+<span class="t-c">//         children: [</span>
+<span class="t-c">//           Container(</span>
+<span class="t-c">//             color: Colors.brown[600],</span>
+<span class="t-c">//             padding: EdgeInsets.all(15),</span>
+<span class="t-c">//             child: Coffeeprefs(),</span>
+<span class="t-c">//           ),</span>
+
+<span class="t-c">//           Container(</span>
+<span class="t-c">//             color: Colors.brown[600],</span>
+<span class="t-c">//             padding: EdgeInsets.all(15),</span>
+<span class="t-c">//             child: Coffeeprefs(),</span>
+<span class="t-c">//           ),</span>
+<span class="t-c">//         ],</span>
+<span class="t-c">//       ),</span>
+<span class="t-c">//     );</span>
+<span class="t-c">//   }</span>
+<span class="t-c">// }</span></code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="2" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&quot;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&quot;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:coffee/src/coffeeprefs.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:coffee/src/style_body_text.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Home</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Home({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        title: Text(<span class="t-st">&#x27;</span><span class="t-st">My Coffee ☕</span><span class="t-st">&#x27;</span>),
+        centerTitle: <span class="t-kc">true</span>,
+        backgroundColor: Colors.brown[<span class="t-num">600</span>],
+        foregroundColor: Colors.white,
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Container(
+            color: Colors.brown[<span class="t-num">200</span>],
+            padding: EdgeInsets.all(<span class="t-num">15</span>),
+            child: StyleBodyText(<span class="t-st">&quot;</span><span class="t-st">Coffee Preferences</span><span class="t-st">&quot;</span>),
+          ),
+
+          Container(
+            color: Colors.brown[<span class="t-num">100</span>],
+            padding: EdgeInsets.all(<span class="t-num">15</span>),
+            child: Coffeeprefs(),
+          ),
+          Expanded(
+            child: Image.asset(
+              <span class="t-st">&#x27;</span><span class="t-st">assets/img/coffee_bg.jpg</span><span class="t-st">&#x27;</span>,
+              fit: BoxFit.fitWidth,
+              alignment: Alignment.bottomCenter,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="3" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:coffee/src/style_body_text.dart</span><span class="t-st">&#x27;</span>;
+<span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:coffee/src/styled_button.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">Coffeeprefs</span> <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> <span class="t-kw">new</span>({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  State<span class="t-op">&lt;</span>Coffeeprefs<span class="t-op">&gt;</span> createState() <span class="t-op">=</span><span class="t-op">&gt;</span> _CoffeeprefsState();
+}
+
+<span class="t-kw">class</span> <span class="t-cls">_CoffeeprefsState</span> <span class="t-kw">extends</span> State<span class="t-op">&lt;</span>Coffeeprefs<span class="t-op">&gt;</span> {
+  <span class="t-kt">int</span> strength <span class="t-op">=</span> <span class="t-num">1</span>;
+  <span class="t-kt">int</span> sugar <span class="t-op">=</span> <span class="t-num">0</span>;
+
+  <span class="t-kt">void</span> increaseStrength() {
+    setState(() {
+      strength <span class="t-op">=</span> strength <span class="t-op">&lt;</span> <span class="t-num">5</span> <span class="t-op">?</span> strength <span class="t-op">+</span> <span class="t-num">1</span> <span class="t-op">:</span> <span class="t-num">1</span>;
+    });
+  }
+
+  <span class="t-kt">void</span> increaseSugar() {
+    setState(() {
+      sugar <span class="t-op">=</span> sugar <span class="t-op">&lt;</span> <span class="t-num">5</span> <span class="t-op">?</span> sugar <span class="t-op">+</span> <span class="t-num">1</span> <span class="t-op">:</span> <span class="t-num">0</span>;
+    });
+  }
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Column(
+      children: [
+        Row(
+          children: [
+            StyleBodyText(<span class="t-st">&quot;</span><span class="t-st">Strength</span><span class="t-st">&quot;</span>),
+            <span class="t-kw">for</span> (<span class="t-kt">int</span> i <span class="t-op">=</span> <span class="t-num">0</span>; i <span class="t-op">&lt;</span> strength; i<span class="t-op">+</span><span class="t-op">+</span>)
+              Image.asset(
+                <span class="t-st">&quot;</span><span class="t-st">assets/img/coffee_bean.png</span><span class="t-st">&quot;</span>,
+                width: <span class="t-num">25</span>,
+                color: Colors.brown[<span class="t-num">100</span>],
+                colorBlendMode: BlendMode.multiply,
+              ),
+            Expanded(child: SizedBox()),
+            StyledButton(child: Text(<span class="t-st">&quot;</span><span class="t-st">+</span><span class="t-st">&quot;</span>), onPressed: increaseStrength),
+          ],
+        ),
+        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>), <span class="t-c">// gap between the rows</span>
+
+        Row(
+          children: [
+            StyleBodyText(<span class="t-st">&quot;</span><span class="t-st">suger</span><span class="t-st">&quot;</span>),
+            <span class="t-kw">for</span> (<span class="t-kt">int</span> i <span class="t-op">=</span> <span class="t-num">0</span>; i <span class="t-op">&lt;</span> sugar; i<span class="t-op">+</span><span class="t-op">+</span>)
+              Image.asset(
+                <span class="t-st">&quot;</span><span class="t-st">assets/img/sugar_cube.png</span><span class="t-st">&quot;</span>,
+                width: <span class="t-num">25</span>,
+                color: Colors.brown[<span class="t-num">100</span>],
+                colorBlendMode: BlendMode.multiply,
+              ),
+
+            Expanded(child: SizedBox()),
+            StyledButton(onPressed: increaseSugar, child: Text(<span class="t-st">&quot;</span><span class="t-st">+</span><span class="t-st">&quot;</span>)),
+          ],
+        ),
+      ],
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="4" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">StyledButton</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> <span class="t-kw">new</span>({<span class="t-kw">super</span>.key, <span class="t-kw">required</span> <span class="t-kw">this</span>.child, <span class="t-kw">required</span> <span class="t-kw">this</span>.onPressed});
+
+  <span class="t-kw">final</span> Widget child;
+  <span class="t-kw">final</span> VoidCallback onPressed;
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> FilledButton(
+      onPressed: onPressed,
+      child: child,
+      style: FilledButton.styleFrom(
+        foregroundColor: Colors.brown[<span class="t-num">100</span>],
+        backgroundColor: Colors.brown[<span class="t-num">600</span>],
+      ),
+    );
+  }
+}</code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="5" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kw">class</span> <span class="t-cls">StyleBodyText</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> StyleBodyText(<span class="t-kw">this</span>.text, {<span class="t-kw">super</span>.key});
+  <span class="t-kw">final</span> <span class="t-kt">String</span> text;
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">return</span> Text(
+      text,
+      style: TextStyle(
+        fontSize: <span class="t-num">20</span>,
+        fontWeight: FontWeight.bold,
+        color: Colors.brown[<span class="t-num">800</span>],
+      ),
+    );
+  }
+}</code></pre></div></div>
+    </div>
+  </details>
+</article>
+<article class="lab-card" id="lab-practice" data-lab="practice" data-group="practice" style="--accent:#2e7d4f">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">🎨</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">Practice · <code>test/practice</code></div>
+      <h2>Practice — theme colours, not hard-coded numbers</h2>
+      <p class="lab-blurb">A tiny profile row built entirely from Theme.of(context): a 48 px circle in colorScheme.secondaryContainer with 'HT', a name using textTheme.titleMedium, and a Text.rich line mixing weights ('Lecturer · Room 214').</p>
+      <div class="lab-tags"><span class="pill info">Practice snippet</span><span>ThemeData(colorSchemeSeed)</span><span>colorScheme</span><span>Text.rich</span><span>TextSpan</span></div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/practice.zip" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-practice-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="practice"></div>
+      
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul><li>Change <code>colorSchemeSeed</code> below the phone: the avatar background and 'HT' colour change together, because both come from the same generated <code>ColorScheme</code>.</li><li>Read the code: <code>color: colors.onSecondaryContainer</code> keeps the letters readable on whatever container colour the theme picks — a hard-coded <code>Colors.white</code> or <code>0xFFFFFFFF</code> would not adapt.</li><li>The name uses <code>maxLines: 1, overflow: TextOverflow.ellipsis</code>; the second line is <code>Text.rich</code> with a bold 'Lecturer' span and a plain ' · Room 214' span.</li></ul></div>
+      <div class="lab-notes"><div class="lab-callout"><b>One seed, a whole scheme:</b> <code>ThemeData(colorSchemeSeed: Colors.teal)</code> asks Material 3 to generate light and dark colour roles (primary, secondaryContainer, onSecondaryContainer, surface …) from one colour. <code>Theme.of(context)</code> then exposes them to every widget.</div><div class="lab-callout"><b>Why <code>mainAxisSize: MainAxisSize.min</code>?</b> The outer <code>Row</code> and inner <code>Column</code> take only the width/height their children need, so the pair stays centred as a compact profile chip instead of stretching across the screen.</div><div class="lab-callout"><b><code>const</code> where possible:</b> <code>const Demo({super.key})</code> and <code>const TextSpan</code> let Flutter skip rebuilding immutable subtrees — small here, but the same habit matters in long lists.</div><div class="lab-callout warn"><b>Preview note:</b> the palette above uses representative Material 3 tonal values for each seed, so the exact hex shades may differ slightly from Flutter's generated scheme; the colour relationships (container / on-container / surface / on-surface) are the same.</div></div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-practice-source">
+    <summary><span class="src-arrow">▸</span> Source code — 2 files <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files"><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="0">pubspec.yaml</button><button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="1">lib/main.dart</button></div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels"><div class="file-panel" role="tabpanel" data-file-panel="0" hidden><pre class="file-pre"><code><span class="t-kw">name</span>: <span class="t-st">practice</span>
+<span class="t-kw">description</span>: &quot;A new Flutter project.&quot;
+<span class="t-kw">publish_to</span>: &#x27;none&#x27;
+<span class="t-kw">version</span>: <span class="t-st">0.1.0+1</span>
+
+<span class="t-kw">environment</span>:
+  <span class="t-kw">sdk</span>: <span class="t-st">^3.13.5</span>
+
+<span class="t-kw">dependencies</span>:
+  <span class="t-kw">flutter</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+
+<span class="t-kw">dev_dependencies</span>:
+  <span class="t-kw">flutter_test</span>:
+    <span class="t-kw">sdk</span>: <span class="t-st">flutter</span>
+  <span class="t-kw">flutter_lints</span>: <span class="t-st">^6.0.0</span>
+
+<span class="t-kw">flutter</span>:
+  <span class="t-kw">uses-material-design</span>: <span class="t-st">true</span></code></pre></div><div class="file-panel" role="tabpanel" data-file-panel="1" hidden><pre class="file-pre"><code><span class="t-kw">import</span> <span class="t-st">&#x27;</span><span class="t-st">package:flutter/material.dart</span><span class="t-st">&#x27;</span>;
+
+<span class="t-kt">void</span> main() <span class="t-op">=</span><span class="t-op">&gt;</span> runApp(
+      MaterialApp(
+        theme: ThemeData(colorSchemeSeed: Colors.teal),   <span class="t-c">// one seed colour</span>
+        home: <span class="t-kw">const</span> Scaffold(body: Demo()),
+      ),
+    );
+
+<span class="t-kw">class</span> <span class="t-cls">Demo</span> <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">const</span> Demo({<span class="t-kw">super</span>.key});
+
+  <span class="t-at">@override</span>
+  Widget build(BuildContext context) {
+    <span class="t-kw">final</span> theme <span class="t-op">=</span> Theme.of(context);
+    <span class="t-kw">final</span> colors <span class="t-op">=</span> theme.colorScheme;
+    <span class="t-kw">return</span> Center(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: <span class="t-num">48</span>,
+            height: <span class="t-num">48</span>,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: colors.secondaryContainer,
+              shape: BoxShape.circle,
+            ),
+            child: Text(
+              <span class="t-st">&#x27;</span><span class="t-st">HT</span><span class="t-st">&#x27;</span>,
+              style: theme.textTheme.titleMedium<span class="t-op">?</span>.copyWith(
+                color: colors.onSecondaryContainer,   <span class="t-c">// theme color, not a number</span>
+              ),
+            ),
+          ),
+          <span class="t-kw">const</span> SizedBox(width: <span class="t-num">12</span>),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                <span class="t-st">&#x27;</span><span class="t-st">Hanna Tesfaye</span><span class="t-st">&#x27;</span>,
+                style: theme.textTheme.titleMedium,
+                maxLines: <span class="t-num">1</span>,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text.rich(
+                <span class="t-kw">const</span> TextSpan(
+                  children: [
+                    TextSpan(
+                      text: <span class="t-st">&#x27;</span><span class="t-st">Lecturer</span><span class="t-st">&#x27;</span>,
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    TextSpan(text: <span class="t-st">&#x27;</span><span class="t-st"> · Room 214</span><span class="t-st">&#x27;</span>),
+                  ],
+                ),
+                style: theme.textTheme.bodyMedium,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre></div></div>
+    </div>
+  </details>
+</article>
+  </div>
+  <section class="section labs-about" id="how">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">How these work</div>
+        <h2>Real class projects, re-built for the browser</h2>
+        <p>These labs are not compiled Flutter web builds. Each phone preview is a small JavaScript re-implementation of the project's widgets and state, written to behave like the Dart source so you can poke at it without installing Flutter.</p>
+      </div>
+    </div>
+    <div class="labs-about-grid">
+      <div class="lab-callout"><b>1 · The source is the real thing.</b> Every lab card includes the original files from <code>SemI2026/</code>, <code>resource/</code>, <code>coffee/</code> and <code>test/practice</code> — open <em>View source</em> to read them, and the downloaded <code>.zip</code> contains the same files plus a <code>pubspec.yaml</code> so it runs locally.</div>
+      <div class="lab-callout good"><b>2 · The preview is a faithful simulation.</b> Layout, text and the interactions the source implements are reproduced (menus, validation, tabs, drawers, gestures, counters). Bugs in the starter projects are kept and labelled so you can see what goes wrong and what the completed version fixes.</div>
+      <div class="lab-callout violet"><b>3 · Run a project locally.</b> Unzip it, run <code>flutter create .</code> once inside the folder to add the platform folders, then <code>flutter pub get</code> and <code>flutter run</code>. The two resource zips originally shipped only <code>lib/</code>; a starter <code>pubspec.yaml</code> and README were added for you.</div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer site-footer-wide">
+  <div>
+    <strong>FlutterStudy</strong> — interactive companion to the Mobile Application Development notes.
+    <span class="muted">The eight PDFs in <code>output/</code> remain the print version.</span>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Hub</a>
+    <a href="index.html#books">All books</a>
+    <a href="demos.html">Simulations</a>
+    <a href="labs.html">Course labs</a>
+    <a href="library.html">Code library</a>
+    <a href="search.html">Search</a>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/labs.js"></script>
+</body>
+</html>

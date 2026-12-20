@@ -14,17 +14,19 @@
 </head>
 <body class="hub-page search-page">
 <a class="skip-link" href="#searchResults">Skip to results</a>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="" href="index.html">Hub</a>
       <a class="" href="index.html#books">Books</a>
       <a class="" href="demos.html">Simulations</a>
+      <a class="" href="labs.html">Labs</a>
       <a class="" href="library.html">Code library</a>
       <a class="active" href="search.html">Search</a>
     </nav>
     <a class="top-search" href="search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <main>
@@ -39,6 +41,7 @@
     <p class="search-hint">Searches all eight books, every code example, and simulation descriptions. Use <kbd>/</kbd> to focus the box.</p>
   </header>
   <section class="search-body">
+    <button class="filters-toggle search-filters-toggle" id="searchFilterToggle" type="button" aria-expanded="false" aria-controls="searchFilters" hidden><span class="ft-ico" aria-hidden="true">⚙</span><span class="ft-label">Filter results</span><span class="ft-current" id="searchFilterCurrent"></span><span class="ft-arrow" aria-hidden="true">▾</span></button>
     <div class="search-filters" id="searchFilters" hidden>
       <button class="chip active" type="button" data-sf="all">Everything</button>
       <button class="chip" type="button" data-sf="notes">Book text</button>
@@ -58,6 +61,7 @@
     <a href="index.html">Hub</a>
     <a href="index.html#books">All books</a>
     <a href="demos.html">Simulations</a>
+    <a href="labs.html">Course labs</a>
     <a href="library.html">Code library</a>
     <a href="search.html">Search</a>
   </div>

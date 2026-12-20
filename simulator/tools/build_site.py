@@ -414,6 +414,10 @@ def build():
 
         toc, body_html = pandoc_convert(body_ph)
 
+        # wrap every table so wide tables scroll inside their box on phones
+        body_html = re.sub(r"<table\b", '<div class="table-wrap"><table', body_html)
+        body_html = body_html.replace("</table>", "</table></div>")
+
         # substitute cards
         card_map = {b["id"]: card_html(b, prefix="../") for b in blocks}
 
@@ -542,6 +546,7 @@ def build():
     write_library_page(catalog_books, all_blocks)
     write_search_page(catalog_books)
     write_sim_page(catalog_books, all_blocks)
+    write_labs_page()
 
 
 def simple_md(text: str) -> str:
@@ -583,17 +588,19 @@ def favicon_tags(prefix="assets/"):
 def topbar(prefix="", active="hub"):
     def cls(name):
         return " active" if name == active else ""
-    return f'''<header class="topbar">
+    return f'''<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="{prefix}index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="{cls("hub").strip()}" href="{prefix}index.html">Hub</a>
       <a class="{cls("books").strip()}" href="{prefix}index.html#books">Books</a>
       <a class="{cls("demos").strip()}" href="{prefix}demos.html">Simulations</a>
+      <a class="{cls("labs").strip()}" href="{prefix}labs.html">Labs</a>
       <a class="{cls("library").strip()}" href="{prefix}library.html">Code library</a>
       <a class="{cls("search").strip()}" href="{prefix}search.html">Search</a>
     </nav>
     <a class="top-search" href="{prefix}search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>'''
 
@@ -608,6 +615,7 @@ def footer(prefix=""):
     <a href="{prefix}index.html">Hub</a>
     <a href="{prefix}index.html#books">All books</a>
     <a href="{prefix}demos.html">Simulations</a>
+    <a href="{prefix}labs.html">Course labs</a>
     <a href="{prefix}library.html">Code library</a>
     <a href="{prefix}search.html">Search</a>
   </div>
@@ -656,6 +664,21 @@ def write_hub(books, blocks):
         for b in books
     )
 
+    featured_labs = [lab for lab in COURSE_LABS if lab["id"] in ("taskmate", "formw", "coffee")]
+    lab_cards = []
+    for lab in featured_labs:
+        lab_cards.append(f'''
+<a class="demo-card" href="labs.html#lab-{lab['id']}" style="--accent:{lab.get('accent') or '#2f6db3'}">
+  <div class="dc-icon">{lab['icon']}</div>
+  <div class="dc-body">
+    <div class="dc-kicker">Course lab · {html.escape(lab['source'])}</div>
+    <h3>{html.escape(lab['title'])}</h3>
+    <p>{lab['blurb']}</p>
+    <div class="dc-tags">{''.join(f'<span>{html.escape(t)}</span>' for t in lab['tags'][:3])}</div>
+  </div>
+  <span class="dc-go">Open lab →</span>
+</a>''')
+
     page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -685,6 +708,7 @@ def write_hub(books, blocks):
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="books/00.html">Start with the study plan</a>
           <a class="btn btn-ghost-light btn-lg" href="demos.html">✦ Explore {len(DEMOS)} interactive simulations</a>
+          <a class="btn btn-ghost-light btn-lg" href="labs.html">🧩 {len(COURSE_LABS)} course labs</a>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -711,6 +735,7 @@ def write_hub(books, blocks):
       <div><strong>8</strong><span>books, fully online</span></div>
       <div><strong>{total_blocks}</strong><span>code examples catalogued</span></div>
       <div><strong>{len(DEMOS)}</strong><span>guided simulations</span></div>
+      <div><strong>{len(COURSE_LABS)}</strong><span>class labs, interactive</span></div>
       <div><strong>3</strong><span>full mock exams</span></div>
       <div><strong>100%</strong><span>offline-friendly</span></div>
     </div>
@@ -738,6 +763,18 @@ def write_hub(books, blocks):
       <a class="btn" href="demos.html">See all {len(DEMOS)} simulations →</a>
     </div>
     <div class="demo-grid">{''.join(demo_cards[:6])}</div>
+  </section>
+
+  <section class="section" id="labs">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">From the classroom</div>
+        <h2>Course labs — the class projects, interactive</h2>
+        <p>Common widgets, forms, gestures, navigation, the coffee app and the practice snippet: tap through the projects built in class, read the original Dart source, and download a clean runnable zip for each.</p>
+      </div>
+      <a class="btn" href="labs.html">See all {len(COURSE_LABS)} class labs →</a>
+    </div>
+    <div class="demo-grid">{''.join(lab_cards)}</div>
   </section>
 
   <section class="section" id="exam">
@@ -881,8 +918,11 @@ def write_library_page(books, blocks):
   </header>
   <section class="lib-toolbar">
     <div class="lib-search"><span>⌕</span><input type="search" id="libQuery" placeholder="Filter code: e.g. ListView, keys, setState, fold…" aria-label="Filter code examples"></div>
-    <div class="chip-row" id="libBookChips"><button class="chip active" type="button" data-lib-book="all">All books</button>{chips}</div>
-    <div class="chip-row small" id="libKindChips">{kind_chips}</div>
+    <button class="filters-toggle" id="libFilterToggle" type="button" aria-expanded="false" aria-controls="libFilters"><span class="ft-ico" aria-hidden="true">⚙</span><span class="ft-label">Book &amp; type filters</span><span class="ft-count" id="libFilterCount"></span><span class="ft-arrow" aria-hidden="true">▾</span></button>
+    <div class="lib-filters" id="libFilters">
+      <div class="chip-row" id="libBookChips"><button class="chip active" type="button" data-lib-book="all">All books</button>{chips}</div>
+      <div class="chip-row small" id="libKindChips">{kind_chips}</div>
+    </div>
     <div class="lib-count" id="libCount"></div>
   </section>
   <section class="lib-results" id="libResults"></section>
@@ -921,6 +961,7 @@ def write_search_page(books):
     <p class="search-hint">Searches all eight books, every code example, and simulation descriptions. Use <kbd>/</kbd> to focus the box.</p>
   </header>
   <section class="search-body">
+    <button class="filters-toggle search-filters-toggle" id="searchFilterToggle" type="button" aria-expanded="false" aria-controls="searchFilters" hidden><span class="ft-ico" aria-hidden="true">⚙</span><span class="ft-label">Filter results</span><span class="ft-current" id="searchFilterCurrent"></span><span class="ft-arrow" aria-hidden="true">▾</span></button>
     <div class="search-filters" id="searchFilters" hidden>
       <button class="chip active" type="button" data-sf="all">Everything</button>
       <button class="chip" type="button" data-sf="notes">Book text</button>
@@ -965,6 +1006,372 @@ def write_sim_page(books, blocks):
 </html>'''
     (SIM / "sim.html").write_text(page)
     print("  sim.html")
+
+
+# --------------------------------------------------------------------------
+# Course labs page (class projects: SemI2026/, resource/, coffee/, practice)
+# --------------------------------------------------------------------------
+LAB_GROUPS = [
+    ("all", "All labs"),
+    ("widgets", "Common widgets"),
+    ("forms", "Forms"),
+    ("gestures", "Gestures"),
+    ("nav", "Navigation"),
+    ("coffee", "Coffee"),
+    ("practice", "Practice"),
+]
+GROUP_LABEL = {g: label for g, label in LAB_GROUPS}
+GROUP_COLOR = {"widgets": "#b97a00", "forms": "#2f6db3", "gestures": "#0e7c86", "nav": "#6a4c93", "coffee": "#6d4c41", "practice": "#2e7d4f"}
+
+COURSE_LABS = [
+    dict(
+        id="commonw", group="widgets", icon="🧱", accent="#b97a00",
+        title="Common Widgets — completed app", status="Complete", status_kind="good",
+        source="SemI2026/commonw", src="commonw", zip="commonw.zip",
+        blurb="The finished CommonWidget screen: amber AppBar with action icons, a Wrap header, Container, Divider, Register/Cancel buttons, a PopupMenuButton that shows a SnackBar, an image asset, a notched FAB and a BottomAppBar.",
+        tags=["StatelessWidget", "Wrap", "PopupMenuButton", "Scaffold"],
+        files=["pubspec.yaml", "lib/main.dart", "lib/src/home.dart", "lib/src/demo.dart"],
+        try_items=[
+            "Tap the list button (▤) in the light-green box and pick <b>Food</b>, <b>Music</b> or <b>Flight</b> — the SnackBar shows the selected title.",
+            "Compare the header with the starter: <code>Wrap</code> lets <em>Mobile Application Development</em> sit on the next line instead of overflowing.",
+            "Register, Cancel, the FAB and the play icon all use <code>onPressed: () {}</code> — tap them: nothing happens, and the output strip explains why.",
+        ],
+        notes=[
+            ("good", "<b>Fixed from the starter:</b> the first <code>Row</code> became a <code>Wrap</code>, so the two text runs wrap on narrow phones instead of throwing <code>RenderFlex overflowed</code>. The menu items are a typed <code>List&lt;ToDoMenuItem&gt;</code> with <code>const</code> and <code>required</code> fields, and the SnackBar uses <code>selectedItem.title</code> directly."),
+            ("", "<b>Image asset:</b> <code>Image.asset('assets/images/photo1.png', width: 1000, height: 1000)</code> is scaled down by the constraints of the padded Column, and <code>assets/images/</code> is listed under <code>flutter: assets:</code> in <code>pubspec.yaml</code>. Without that entry the app throws <code>Unable to load asset</code>."),
+            ("", "<b>Layout parts:</b> <code>Scaffold</code> gives the page its slots (AppBar, body, FAB, bottomNavigationBar). <code>BottomAppBar</code> with <code>CircularNotchedRectangle</code> leaves the notch for the FAB. The <code>PopupMenuButton</code> sits in a fixed-height, full-width light-green <code>Container</code>."),
+            ("violet", "<b>There is more in this project:</b> <code>lib/src/demo.dart</code> is the complete TaskMate to-do app — try it in the next lab card."),
+        ],
+    ),
+    dict(
+        id="taskmate", group="widgets", icon="✅", accent="#0e7c86",
+        title="TaskMate — add, complete, filter, undo", status="Demo app · taskmate.zip", status_kind="info",
+        source="SemI2026/commonw (lib/src/demo.dart)", src="taskmate", zip="taskmate.zip",
+        blurb="A single-file to-do app that demonstrates almost every common widget at once: stateful tasks, checkboxes, Dismissible swipe-to-delete with SnackBar UNDO, filter chips, a modal bottom sheet, NavigationBar, stats with LinearProgressIndicator, and dark mode via ThemeMode.",
+        tags=["StatefulWidget", "Dismissible", "showModalBottomSheet", "NavigationBar", "ThemeMode"],
+        files=[("lib/main.dart (demo.dart)", "lib/main.dart"), "pubspec.yaml"],
+        try_items=[
+            "Tick a task (tap the row or the box) — the title gets a line-through and the Stats counts update.",
+            "Swipe a task left, or tap ✕, then press <b>UNDO</b> in the SnackBar — the task returns to its original position.",
+            "Tap <b>All / Active / Done</b> chips, then open <b>Stats</b> to see Total, Done, Left, the progress bar and counts by category.",
+            "Tap <b>＋ Add task</b>: leave it empty (ignored), type a title, pick a category chip, press <b>Add task</b> (or Enter).",
+            "Open <b>Settings</b> and switch on <b>Dark mode</b> — <code>TaskApp</code> rebuilds with <code>ThemeMode.dark</code> and every page changes theme.",
+        ],
+        notes=[
+            ("", "<b>How the state flows:</b> <code>_TaskAppState._isDark</code> lives in the root; <code>HomeShell</code> receives <code>isDark</code> and <code>onThemeChanged</code>. Tabs, filter chips, tasks and the add sheet live in <code>_HomeShellState</code>. A <code>setState()</code> in one of those objects rebuilds only that part of the tree."),
+            ("", "<b>UNDO trick:</b> <code>onDismissed</code> remembers the removed task's index, removes it, then passes a <code>SnackBarAction(label: 'UNDO', onPressed: …)</code> that re-inserts it at the same index."),
+            ("warn", "<b>Keys matter:</b> <code>ListView.builder</code> renders each card through <code>Dismissible(key: ObjectKey(task), …)</code>. Without unique keys, dismissing one item lets Flutter reuse the wrong element/state for the next one."),
+            ("", "<b>Bottom sheet:</b> <code>showModalBottomSheet(isScrollControlled: true, showDragHandle: true)</code> + <code>StatefulBuilder</code> so the category chips inside the sheet can rebuild the sheet without rebuilding the whole page."),
+            ("", "<b>Dark mode:</b> <code>MaterialApp</code> gets both <code>theme</code> and <code>darkTheme</code> built from the same teal seed, and <code>themeMode: _isDark ? ThemeMode.dark : ThemeMode.light</code> picks one. The Settings switch calls <code>widget.onThemeChanged</code>, which is <code>setState</code> in the parent."),
+        ],
+    ),
+    dict(
+        id="commonwidget-starter", group="widgets", icon="🧩", accent="#b97a00",
+        title="Common Widgets — starter (bugs to fix)", status="Starter", status_kind="warn",
+        source="resource/CommonWidget", src="commonwidget-starter", zip="commonwidget-starter.zip",
+        blurb="The starter version shared as a zip: the same widget set, but with two real problems — a Row of unwrapped Texts that overflows on narrow phones, and an Image.asset('assets/images/CS.jpg') whose file was never shipped. The menu and SnackBar already work.",
+        tags=["Row overflow", "Missing asset", "PopupMenuButton", "ToDoMenuItem"],
+        files=["pubspec.yaml", "lib/main.dart", "lib/src/home.dart"],
+        try_items=[
+            "Look at the yellow-and-black stripe and the badge under the header: at this phone width the <code>Row</code> needs more pixels than it has. The overflow in pixels is measured live in the preview.",
+            "Tap the list button and pick a menu item — the SnackBar still shows the title (that part works).",
+            "The image area shows the runtime error you get because <code>assets/images/CS.jpg</code> is missing from the project.",
+            "Open the completed <em>commonw</em> card above and compare: <code>Wrap</code> replaced <code>Row</code>.",
+        ],
+        notes=[
+            ("bad", "<b>Bug 1 — RenderFlex overflow:</b> <code>Row(children: [Text('Elective I:  '), Text('Mobile Application Development')])</code> cannot wrap. On a phone narrower than the combined text width, Flutter paints the striped overflow marker and reports <code>A RenderFlex overflowed by N pixels on the right</code>. Replace <code>Row</code> with <code>Wrap</code> (as the completed project does), or wrap the second Text in <code>Expanded</code>/<code>Flexible</code>."),
+            ("bad", "<b>Bug 2 — missing image asset:</b> <code>Image.asset('assets/images/CS.jpg', height: 100, width: 100)</code> fails at runtime with <code>Unable to load asset: \"assets/images/CS.jpg\"</code> because the shared zip only contained <code>lib/</code>. Add the file and keep <code>assets/images/</code> under <code>flutter: assets:</code> in <code>pubspec.yaml</code>."),
+            ("", "<b>Smaller clean-ups in the completed version:</b> <code>ToDoMenuItem</code> uses <code>const</code> + <code>required</code> fields instead of nullable <code>late final</code>, the popup is typed <code>PopupMenuButton&lt;ToDoMenuItem&gt;</code>, and the SnackBar uses <code>selectedItem.title</code> instead of <code>valueSelected.title!</code>."),
+            ("", "<b>Unused import:</b> <code>import 'dart:io';</code> at the top of the starter is not needed by this screen."),
+            ("", "<b>Preview honesty:</b> the preview is a re-implementation of the starter UI; the overflow badge is measured from this preview's rendered width, so the exact pixel count depends on the phone width. On a wider real phone the original Row may just fit; the Wrap in the completed app removes the risk."),
+        ],
+    ),
+    dict(
+        id="formw", group="forms", icon="📝", accent="#2f6db3",
+        title="Form Widgets — validated order form", status="Complete", status_kind="good",
+        source="SemI2026/formw", src="formw", zip="formw.zip",
+        blurb="The completed Form Demo: Item, Quantity and Email TextFormFields in a Form with per-field validators, AutovalidateMode.onUserInteraction, save() into an Order, and a SnackBar summarising the order.",
+        tags=["Form", "TextFormField", "GlobalKey<FormState>", "validators"],
+        files=["pubspec.yaml", "lib/main.dart", "lib/src/home.dart"],
+        presets=[
+            ("Valid order", '{"item":"coffee","qty":"2","email":"hayredin@gmail.com"}'),
+            ("Quantity -3", '{"item":"coffee","qty":"-3","email":"hayredin@gmail.com"}'),
+            ("Quantity abc", '{"item":"coffee","qty":"abc","email":"hayredin@gmail.com"}'),
+            ("Bad email", '{"item":"coffee","qty":"2","email":"a@b"}'),
+            ("Empty", '{"item":"","qty":"","email":""}'),
+        ],
+        try_items=[
+            "Press <b>Submit</b> with everything empty: three errors appear and no SnackBar is shown.",
+            "Type <code>coffee</code>, <code>2</code>, <code>hayredin@gmail.com</code> and Submit — the SnackBar reads <code>Ordered 2 x coffee, receipt to hayredin@gmail.com</code>.",
+            "Try Quantity <code>abc</code>, <code>0</code>, <code>-3</code>; try Email <code>a@b</code> — each validator has its own message.",
+            "Edit a field after touching it: with <code>AutovalidateMode.onUserInteraction</code> the error updates as you type; before you touch a field (or press Submit) it stays quiet.",
+        ],
+        notes=[
+            ("", "<b>Flow on Submit:</b> <code>_form.currentState!.validate()</code> runs every <code>validator</code>; only if all return <code>null</code> does <code>save()</code> call each <code>onSaved</code> (storing <code>order.item</code>, <code>order.quantity</code>, <code>order.email</code>), then the SnackBar is shown."),
+            ("good", "<b>Better than the starter:</b> Quantity uses <code>int.tryParse</code> and rejects <code>null</code> and values <code>&lt; 1</code> (the starter accepted <code>abc</code> and negative numbers); values are <code>trim()</code>-ed; an Email validator with a regex was added; validation runs <code>onUserInteraction</code> instead of <code>always</code>."),
+            ("warn", "<b>Typo in the source:</b> the email error text says <code>Enter a valid email (example: hayredin===@mail.com)</code> — the extra <code>===</code> is a mistake in the original project; the regex itself is fine. The message was reproduced as written."),
+            ("", "<b>Why save only when valid?</b> <code>int.parse(value!.trim())</code> in <code>onSaved</code> would throw a <code>FormatException</code> on <code>abc</code> if it ran before validation passed. <code>validate()</code> guarding <code>save()</code> keeps that safe."),
+        ],
+    ),
+    dict(
+        id="formwidget-starter", group="forms", icon="⚠️", accent="#2f6db3",
+        title="Form Widgets — starter (validation bugs)", status="Starter", status_kind="warn",
+        source="resource/FormWidget", src="formwidget-starter", zip="formwidget-starter.zip",
+        blurb="The starter version shared as a zip. Its two validators only check for empty or zero, so negative numbers and non-numeric text pass Quantity, AutovalidateMode.always shows errors before you type, and there is no Email field.",
+        tags=["AutovalidateMode.always", "int.tryParse", "validation bugs"],
+        files=["pubspec.yaml", "lib/main.dart", "lib/src/home.dart"],
+        presets=[
+            ("Valid order", '{"item":"Coffee","qty":"2"}'),
+            ("Quantity -3", '{"item":"Coffee","qty":"-3"}'),
+            ("Quantity abc", '{"item":"Coffee","qty":"abc"}'),
+            ("Item = spaces", '{"item":"   ","qty":"2"}'),
+        ],
+        try_items=[
+            "Notice both errors are already visible on first load — that is <code>AutovalidateMode.always</code>.",
+            "Type <code>Coffee</code> and Quantity <code>-3</code>, press Order — validation passes and the SnackBar prints <code>Quantity: -3</code>.",
+            "Now type <code>abc</code> in Quantity and press Order — the validator also lets it through, <code>int.tryParse</code> returns <code>null</code>, and the order prints <code>Quantity: null</code>.",
+            "Type <code>0</code> → <em>At least order one item</em>; type only spaces in Item — <code>value.isEmpty</code> is false, so whitespace passes as an item name.",
+        ],
+        notes=[
+            ("bad", "<b>Bug 1 — negatives pass:</b> <code>int.tryParse('-3')</code> is <code>-3</code>, and the validator only rejects <code>== 0</code>. Fix: reject when <code>number == null || number &lt; 1</code>."),
+            ("bad", "<b>Bug 2 — text passes as null:</b> for <code>abc</code>, <code>_valueAsInt</code> is <code>null</code>; <code>null == 0</code> is <code>false</code>, so no error is returned. Then <code>onSaved</code> stores <code>int.tryParse('abc')</code> = <code>null</code> in <code>int? quantity</code>. Fix: return an error when <code>_valueAsInt == null</code>."),
+            ("warn", "<b>Bug 3 — errors before typing:</b> <code>autovalidateMode: AutovalidateMode.always</code> validates on the first build. Use <code>AutovalidateMode.onUserInteraction</code> (completed <em>formw</em>)."),
+            ("", "<b>Bug 4 — no trim, no email:</b> <code>_validateItemRequired</code> only checks <code>value.isEmpty</code>, so <code>\"   \"</code> passes, and there is no email field. The completed form trims and adds Email with a regex."),
+            ("", "<b>How Form works:</b> <code>GlobalKey&lt;FormState&gt;</code> lets the button call <code>_form.currentState!.validate()</code> and <code>save()</code>. Each <code>TextFormField</code> registers itself with the nearest <code>Form</code>, which fans the call out to every field."),
+        ],
+    ),
+    dict(
+        id="gesturedemo", group="gestures", icon="👆", accent="#0e7c86",
+        title="Gestures — tap, double-tap, long-press, drag", status="Complete", status_kind="good",
+        source="SemI2026/gesturedemo", src="gesturedemo", zip="gesturedemo.zip",
+        blurb="A 200×200 teal GestureDetector box wired to onTap, onDoubleTap, onLongPress, onHorizontalDragUpdate and onPanUpdate — each callback shows a SnackBar.",
+        tags=["GestureDetector", "onTap", "onDoubleTap", "onLongPress", "drag"],
+        files=["pubspec.yaml", "lib/main.dart", "lib/src/home.dart"],
+        try_items=[
+            "Tap the teal box → <code>Container tapped</code>.",
+            "Double-tap it (two quick taps) → <code>Container double tapped</code>.",
+            "Press and hold for about half a second → <code>Container long pressed</code>.",
+            "Drag mostly sideways → <code>Dragging to the right →</code> or <code>← Dragging to the left</code>.",
+            "Drag mostly up/down → <code>Panning: dx, dy</code> with the last pointer delta.",
+        ],
+        notes=[
+            ("", "<b>The gesture arena:</b> <code>GestureDetector</code> creates a recognizer per callback. Tap, double-tap and long-press compete: a double-tap wins only if the second press arrives before the double-tap timeout; holding still for ~500 ms lets the long-press recognizer win."),
+            ("warn", "<b>Both drag handlers on one detector:</b> the source passes <code>onHorizontalDragUpdate</code> <em>and</em> <code>onPanUpdate</code>. They compete in the arena, so only one handles a given drag — this simulation reports a mostly-horizontal drag through the horizontal callback and a mostly-vertical drag through pan. For predictable widgets pick one (use <code>onPanUpdate</code> if you need both axes)."),
+            ("", "<b>What is details?</b> <code>DragUpdateDetails.delta</code> is the movement since the previous event (<code>dx</code> horizontal, <code>dy</code> vertical, positive down). That is why the pan message is a small per-event delta rather than the total distance."),
+            ("", "<b>Hit-testing:</b> the child <code>Container</code> has a <code>color</code>, so it is opaque to hit tests. A transparent container would not receive touches unless you wrap it or set <code>behavior: HitTestBehavior.opaque</code> on the detector."),
+        ],
+    ),
+    dict(
+        id="dragdemo", group="gestures", icon="↔️", accent="#0e7c86",
+        title="Horizontal drag — box in a track (drag_demo.dart)", status="Extra file in gesturedemo", status_kind="info",
+        source="SemI2026/gesturedemo (lib/src/drag_demo.dart)", src="gesturedemo", zip="gesturedemo.zip",
+        blurb="The second GestureDetector example in the gesturedemo project: a draggable teal box positioned with Stack + Positioned inside a grey LayoutBuilder track, clamped to the track bounds.",
+        tags=["LayoutBuilder", "Stack", "Positioned", "onHorizontalDragUpdate"],
+        files=["lib/src/drag_demo.dart", "pubspec.yaml"],
+        try_items=[
+            "Drag the teal ⇄ box left and right — the title switches between <code>← Dragging to the left</code> and <code>Dragging to the right →</code>, and <code>Position: N</code> updates.",
+            "Try to drag past either edge — it stops at <code>0</code> and at <code>c.maxWidth - box</code>.",
+            "Release → <code>Released. Drag again</code>.",
+        ],
+        notes=[
+            ("", "<b>How the clamp works:</b> <code>_x = (_x + details.delta.dx).clamp(0.0, c.maxWidth - box).toDouble()</code>. <code>LayoutBuilder</code> hands the builder the actual constraints of the track, so <code>c.maxWidth</code> is the real width on any phone. <code>box</code> is <code>static const double box = 80</code>."),
+            ("", "<b>Why Positioned needs Stack:</b> <code>Positioned(left: _x, top: (c.maxHeight - box) / 2, child: …)</code> is only meaningful as a direct child of a <code>Stack</code>; the Stack overlays it on the track and centres it vertically."),
+            ("", "<b>The extra state:</b> <code>_direction</code> is updated inside the same <code>setState</code> as <code>_x</code>; <code>onHorizontalDragEnd</code> resets the message. The simulation keeps the same logic and scales the box and track to fit the preview phone."),
+            ("", "<b>Not wired into main.dart:</b> <code>lib/src/drag_demo.dart</code> is a separate example file — change <code>home:</code> in <code>main.dart</code> to <code>const DragDemo()</code> to run it."),
+        ],
+    ),
+    dict(
+        id="navi", group="nav", icon="🧭", accent="#6a4c93",
+        title="Navigation — tabs, drawer and a missing route", status="Complete + latent bug", status_kind="warn",
+        source="SemI2026/navi", src="navi", zip="navi.zip",
+        blurb="Mainscreen with a BottomNavigationBar (Home / Search / Profile), a Drawer that switches tabs and closes itself, and an inactive Home widget whose About button calls Navigator.pushNamed(context, '/about') — a route that main.dart leaves commented out.",
+        tags=["BottomNavigationBar", "Drawer", "Navigator.pushNamed", "routes"],
+        files=["lib/main.dart", "lib/src/mainscreen.dart", "lib/src/homepage.dart", "lib/src/searchpage.dart", "lib/src/profilepage.dart", "lib/src/home.dart", "lib/src/aboutpage.dart", "pubspec.yaml"],
+        try_items=[
+            "Tap Home / Search / Profile in the bottom bar — the page swaps icons and AppBar title while the bar keeps its light-blue background.",
+            "Tap ☰ to open the Drawer, then tap an item — the tab changes and <code>Navigator.pop(context)</code> closes the drawer. Tap the scrim to close it without changing tabs.",
+            "In the <em>Home → About</em> panel below the phone, press the button without fixing the route: you get the real <code>Could not find a generator for route RouteSettings(\"/about\", null)</code> error.",
+            "Turn on <em>Register the '/about' route</em>, press push again, then press the About button — it calls <code>Navigator.pop(context)</code> and returns Home.",
+        ],
+        notes=[
+            ("bad", "<b>Latent bug in <code>lib/main.dart</code>:</b> <code>// '/about': (context) =&gt; const Aboutpage(title: 'John Doe', id: 123),</code> is commented out, so <code>pushNamed(context, '/about')</code> throws. It is latent because <code>Mainscreen</code> uses <code>Homepage</code>, <code>Searchpage</code> and <code>Profilepage</code>; the <code>Home</code> widget from <code>home.dart</code> is never shown by the running app."),
+            ("good", "<b>Fix:</b> uncomment/create the route in the <code>routes</code> table (or use <code>onGenerateRoute</code>), then make <code>Home</code> reachable — for example as the first page in <code>pages</code> or via a button. The About panel lets you try both states."),
+            ("", "<b>Routes table:</b> <code>MaterialApp(initialRoute: '/', routes: { '/': (context) =&gt; const Mainscreen(), '/about': (context) =&gt; const Aboutpage(title: 'John Doe', id: 123) })</code>. Named routes are convenient for small apps; for arguments that vary, pass them through the route builder or <code>onGenerateRoute</code>."),
+            ("", "<b>Drawer + state:</b> the drawer items call <code>setState(() =&gt; _currentIndex = n)</code> and then <code>Navigator.pop(context)</code>. The drawer is a route itself, so pop closes the drawer, not the page. <code>BottomNavigationBar</code> with 3 fixed items shows all labels."),
+        ],
+    ),
+    dict(
+        id="coffee", group="coffee", icon="☕", accent="#6d4c41",
+        title="Coffee — preferences with custom widgets", status="Complete", status_kind="good",
+        source="coffee", src="coffee", zip="coffee.zip",
+        blurb="The Coffee Preferences app: a brown Material 3 theme, a reusable StyleBodyText widget, a StyledButton wrapper around FilledButton, and a StatefulWidget Coffeeprefs that cycles strength (1–5) and sugar (0–5) while drawing beans and sugar cubes.",
+        tags=["StatefulWidget", "FilledButton.styleFrom", "custom widgets", "Image.asset"],
+        files=["pubspec.yaml", "lib/main.dart", "lib/src/home.dart", "lib/src/coffeeprefs.dart", "lib/src/styled_button.dart", "lib/src/style_body_text.dart"],
+        try_items=[
+            "Press <b>+</b> on the Strength row — beans are added one at a time: 1 → 2 → 3 → 4 → 5 → back to 1.",
+            "Press <b>+</b> on the suger row — sugar cubes go 0 → 1 → … → 5 → back to 0.",
+            "Notice both rows build their icons with a <code>for</code> loop inside the <code>children</code> list: <code>for (int i = 0; i &lt; strength; i++) Image.asset(...)</code>.",
+        ],
+        notes=[
+            ("", "<b>Custom widgets:</b> <code>StyleBodyText</code> wraps a styled <code>Text</code> so the brown, bold, 20 px look is defined once. <code>StyledButton</code> wraps <code>FilledButton</code> and applies <code>FilledButton.styleFrom(backgroundColor: Colors.brown[600], foregroundColor: Colors.brown[100])</code>. Both are stateless and take their data through constructors."),
+            ("warn", "<b>Typo in the source:</b> the second label is <code>StyleBodyText(\"suger\")</code> — it should be <em>sugar</em>. The simulation keeps the typo so you recognise it."),
+            ("", "<b>Wrapping counters:</b> <code>strength = strength &lt; 5 ? strength + 1 : 1;</code> and <code>sugar = sugar &lt; 5 ? sugar + 1 : 0;</code> run inside <code>setState</code>. That ternary is the whole reset logic — note sugar starts at 0 while strength starts at 1."),
+            ("", "<b>Constructor quirk:</b> the widgets declare <code>const new({super.key, ...})</code> — a constructor literally named <code>new</code> is legal Dart (the unnamed constructor can have any name), but it is unusual; the conventional form is <code>const StyledButton({super.key, ...})</code>."),
+            ("", "<b>Asset weight:</b> the original <code>assets/img/coffee_bg.jpg</code> is 7500×3214 and 5.3 MB. It is declared in <code>pubspec.yaml</code> and drawn by <code>Image.asset(..., fit: BoxFit.fitWidth, alignment: Alignment.bottomCenter)</code> inside <code>Expanded</code>. The web preview and zip use a resized copy; in a real app downscale it to save bundle size and decode time."),
+        ],
+    ),
+    dict(
+        id="practice", group="practice", icon="🎨", accent="#2e7d4f",
+        title="Practice — theme colours, not hard-coded numbers", status="Practice snippet", status_kind="info",
+        source="test/practice", src="practice", zip="practice.zip",
+        blurb="A tiny profile row built entirely from Theme.of(context): a 48 px circle in colorScheme.secondaryContainer with 'HT', a name using textTheme.titleMedium, and a Text.rich line mixing weights ('Lecturer · Room 214').",
+        tags=["ThemeData(colorSchemeSeed)", "colorScheme", "Text.rich", "TextSpan"],
+        files=["pubspec.yaml", "lib/main.dart"],
+        try_items=[
+            "Change <code>colorSchemeSeed</code> below the phone: the avatar background and 'HT' colour change together, because both come from the same generated <code>ColorScheme</code>.",
+            "Read the code: <code>color: colors.onSecondaryContainer</code> keeps the letters readable on whatever container colour the theme picks — a hard-coded <code>Colors.white</code> or <code>0xFFFFFFFF</code> would not adapt.",
+            "The name uses <code>maxLines: 1, overflow: TextOverflow.ellipsis</code>; the second line is <code>Text.rich</code> with a bold 'Lecturer' span and a plain ' · Room 214' span.",
+        ],
+        notes=[
+            ("", "<b>One seed, a whole scheme:</b> <code>ThemeData(colorSchemeSeed: Colors.teal)</code> asks Material 3 to generate light and dark colour roles (primary, secondaryContainer, onSecondaryContainer, surface …) from one colour. <code>Theme.of(context)</code> then exposes them to every widget."),
+            ("", "<b>Why <code>mainAxisSize: MainAxisSize.min</code>?</b> The outer <code>Row</code> and inner <code>Column</code> take only the width/height their children need, so the pair stays centred as a compact profile chip instead of stretching across the screen."),
+            ("", "<b><code>const</code> where possible:</b> <code>const Demo({super.key})</code> and <code>const TextSpan</code> let Flutter skip rebuilding immutable subtrees — small here, but the same habit matters in long lists."),
+            ("warn", "<b>Preview note:</b> the palette above uses representative Material 3 tonal values for each seed, so the exact hex shades may differ slightly from Flutter's generated scheme; the colour relationships (container / on-container / surface / on-surface) are the same."),
+        ],
+    ),
+]
+
+
+def _lab_card(lab):
+    base = SIM / "labs-source" / lab.get("src", lab["id"])
+    file_tabs = []
+    file_panels = []
+    for i, entry in enumerate(lab["files"]):
+        if isinstance(entry, tuple):
+            label, rel = entry
+        else:
+            label = rel = entry
+        path = base / rel
+        code = path.read_text(encoding="utf-8")
+        highlighted = hl_yaml(code) if rel.endswith((".yaml", ".yml")) else hl_dart(code)
+        file_tabs.append(
+            f'<button class="file-tab" type="button" role="tab" aria-selected="false" data-file-tab="{i}">{html.escape(label)}</button>'
+        )
+        file_panels.append(
+            f'<div class="file-panel" role="tabpanel" data-file-panel="{i}" hidden><pre class="file-pre"><code>{highlighted}</code></pre></div>'
+        )
+    presets_html = ""
+    if lab.get("presets"):
+        btns = "".join(
+            f'<button class="btn btn-sm" type="button" data-preset=\'{html.escape(json.dumps(json.loads(payload)), quote=True)}\'>{html.escape(name)}</button>'
+            for name, payload in lab["presets"]
+        )
+        presets_html = f'''<div class="lab-presets" data-presets="{lab['id']}"><span class="lab-presets-lbl">Quick fill:</span>{btns}</div>'''
+    notes_html = "".join(
+        f'<div class="lab-callout{" " + kind if kind else ""}">{text}</div>'
+        for kind, text in lab["notes"]
+    )
+    try_html = "".join(f"<li>{item}</li>" for item in lab["try_items"])
+    tags_html = "".join(f"<span>{html.escape(t)}</span>" for t in lab["tags"])
+    group_label = GROUP_LABEL.get(lab["group"], lab["group"])
+    accent = lab.get("accent", "#2f6db3")
+    return f'''
+<article class="lab-card" id="lab-{lab['id']}" data-lab="{lab['id']}" data-group="{lab['group']}" style="--accent:{accent}">
+  <header class="lab-head">
+    <div class="lab-ic" aria-hidden="true">{lab['icon']}</div>
+    <div class="lab-head-main">
+      <div class="lab-kicker">{html.escape(group_label)} · <code>{html.escape(lab['source'])}</code></div>
+      <h2>{html.escape(lab['title'])}</h2>
+      <p class="lab-blurb">{lab['blurb']}</p>
+      <div class="lab-tags"><span class="pill {lab['status_kind']}">{html.escape(lab['status'])}</span>{tags_html}</div>
+    </div>
+    <div class="lab-head-actions">
+      <a class="btn btn-primary btn-sm" href="labs-downloads/{lab['zip']}" download>⬇ Download project .zip</a>
+      <a class="btn btn-sm" href="#lab-{lab['id']}-source" data-open-source>View source ↓</a>
+    </div>
+  </header>
+  <div class="lab-body">
+    <div class="lab-preview">
+      <div class="lab-preview-host lab-render" data-lab-render="{lab['id']}"></div>
+      {presets_html}
+      <div class="lab-out" data-out aria-live="polite"><span class="lab-out-lbl">Phone output</span><span class="lab-out-msg">Tap or type inside the phone →</span></div>
+    </div>
+    <div class="lab-info">
+      <div class="lab-try"><h3>Try it</h3><ul>{try_html}</ul></div>
+      <div class="lab-notes">{notes_html}</div>
+    </div>
+  </div>
+  <details class="lab-source" id="lab-{lab['id']}-source">
+    <summary><span class="src-arrow">▸</span> Source code — {len(lab['files'])} file{'s' if len(lab['files']) != 1 else ''} <span class="src-hint">same files as the downloaded project</span></summary>
+    <div class="lab-files">
+      <div class="file-bar">
+        <div class="file-tabs" role="tablist" aria-label="Source files">{"".join(file_tabs)}</div>
+        <button class="btn btn-sm" type="button" data-copy-file>Copy file</button>
+      </div>
+      <div class="file-panels">{"".join(file_panels)}</div>
+    </div>
+  </details>
+</article>'''
+
+
+def write_labs_page():
+    group_chips = "".join(
+        f'<button class="chip{" active" if g == "all" else ""}" type="button" data-lab-group="{g}">{html.escape(label)}</button>'
+        for g, label in LAB_GROUPS
+    )
+    cards = "".join(_lab_card(lab) for lab in COURSE_LABS)
+    page = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Labs — Class Projects, Interactive · FlutterStudy</title>
+<meta name="description" content="The Mobile Application Development class projects — common widgets, forms, gestures, navigation, the coffee app and practice — as interactive browser simulations with source code and runnable zips.">
+{favicon_tags("assets/")}
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="hub-page labs-page">
+<a class="skip-link" href="#labs">Skip to labs</a>
+{topbar("", active="labs")}
+<main>
+  <header class="page-hero">
+    <div class="eyebrow light">Course labs · class projects</div>
+    <h1>{len(COURSE_LABS)} class projects, running right here</h1>
+    <p>Every project the class built — common widgets, forms, gestures, navigation, the coffee app and the practice snippet — as an interactive simulation you can tap, type in and break, with the original Dart source and a clean runnable <code>.zip</code>.</p>
+    <div class="page-hero-actions">
+      <a class="btn btn-light" href="demos.html">Guided simulations →</a>
+      <a class="btn btn-ghost-light" href="library.html">Code library</a>
+      <a class="btn btn-ghost-light" href="#labs">Browse labs ↓</a>
+    </div>
+  </header>
+  <section class="labs-toolbar" id="labs">
+    <div class="chip-row" id="labGroupChips" aria-label="Filter labs by topic">{group_chips}</div>
+    <div class="labs-count" id="labCount">Showing all {len(COURSE_LABS)} class labs</div>
+  </section>
+  <div class="labs-list" id="labsList">{cards}
+  </div>
+  <section class="section labs-about" id="how">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">How these work</div>
+        <h2>Real class projects, re-built for the browser</h2>
+        <p>These labs are not compiled Flutter web builds. Each phone preview is a small JavaScript re-implementation of the project's widgets and state, written to behave like the Dart source so you can poke at it without installing Flutter.</p>
+      </div>
+    </div>
+    <div class="labs-about-grid">
+      <div class="lab-callout"><b>1 · The source is the real thing.</b> Every lab card includes the original files from <code>SemI2026/</code>, <code>resource/</code>, <code>coffee/</code> and <code>test/practice</code> — open <em>View source</em> to read them, and the downloaded <code>.zip</code> contains the same files plus a <code>pubspec.yaml</code> so it runs locally.</div>
+      <div class="lab-callout good"><b>2 · The preview is a faithful simulation.</b> Layout, text and the interactions the source implements are reproduced (menus, validation, tabs, drawers, gestures, counters). Bugs in the starter projects are kept and labelled so you can see what goes wrong and what the completed version fixes.</div>
+      <div class="lab-callout violet"><b>3 · Run a project locally.</b> Unzip it, run <code>flutter create .</code> once inside the folder to add the platform folders, then <code>flutter pub get</code> and <code>flutter run</code>. The two resource zips originally shipped only <code>lib/</code>; a starter <code>pubspec.yaml</code> and README were added for you.</div>
+    </div>
+  </section>
+</main>
+{footer("")}
+<script src="assets/site.js"></script>
+<script src="assets/labs.js"></script>
+</body>
+</html>'''
+    (SIM / "labs.html").write_text(page)
+    print("  labs.html")
 
 
 if __name__ == "__main__":

@@ -16,17 +16,19 @@
 <body class="book-page" data-book="03">
 <a class="skip-link" href="#book-body">Skip to content</a>
 <div class="read-progress"><span id="readBar"></span></div>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="" href="../index.html">Hub</a>
       <a class="active" href="../index.html#books">Books</a>
       <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
       <a class="" href="../library.html">Code library</a>
       <a class="" href="../search.html">Search</a>
     </nav>
     <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <div class="mobile-bar">
@@ -222,7 +224,7 @@ project.) Do this — reading code is not learning to code.</p>
 </div>
 <h2 id="what-the-exam-asks-from-this-chapter">1. What the exam asks from
 this chapter</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -305,7 +307,7 @@ abstract</td>
 <td><strong>B</strong> (very high value)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="why-dart">2. Why Dart?</h2>
 <div class="def">
 <p><strong>Why Dart?</strong> Dart is a modern, object-oriented language
@@ -317,7 +319,7 @@ UI, Dart needs no JavaScript bridge or markup language to build
 interfaces.</p>
 </div>
 <p>Four facts worth remembering:</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -350,7 +352,7 @@ Reload</strong></td>
 model widgets naturally</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>(Sound null safety is explained in §4.3 — it is the most examinable
 Dart feature.)</p>
 <h2 id="your-first-dart-program">3. Your first Dart program</h2>
@@ -379,7 +381,7 @@ readability and explaining <em>why</em> code exists.</p>
   <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b03-0048"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b03-0048"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
   <div class="cc-output" hidden data-output="b03-0048"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -410,7 +412,7 @@ readability and explaining <em>why</em> code exists.</p>
 and markdown</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="memory">
 <p><strong>One slash to note, slash-star to block, three slashes to
 document.</strong></p>
@@ -539,7 +541,7 @@ x <span class="t-op">=</span> <span class="t-num">20</span>;                  <s
   <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b03-0133"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b03-0133"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
   <div class="cc-output" hidden data-output="b03-0133"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 20%" />
@@ -593,7 +595,7 @@ x <span class="t-op">=</span> <span class="t-num">20</span>;                  <s
 <td>rare/JSON; loses type safety</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="keyidea">
 <p><code>final</code> = <strong>value is set when the program
 runs</strong>, once. <code>const</code> = <strong>value is known before
@@ -710,7 +712,7 @@ maybe <span class="t-op">?</span><span class="t-op">?</span><span class="t-op">=
   <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b03-0197"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b03-0197"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
   <div class="cc-output" hidden data-output="b03-0197"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -758,7 +760,7 @@ maybe <span class="t-op">?</span><span class="t-op">?</span><span class="t-op">=
 <code>Null check operator used on a null value</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="def">
 <p><strong>Null safety</strong> is Dart’s guarantee that a variable of
 type <code>String</code> can never hold <code>null</code>; only a
@@ -839,7 +841,7 @@ null. Different!</li>
 accept <code>null</code>; <code>Object</code> does not.</li>
 </ul>
 <h3 id="the-built-in-types">4.4 The built-in types</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -923,7 +925,7 @@ accept <code>null</code>; <code>Object</code> does not.</li>
 <td>the only value of type <code>Null</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4 id="numbers">Numbers</h4>
 
 <div class="code-card kind-fragment" id="b03-0290" data-block="b03-0290" data-kind="fragment" data-demo="">
@@ -1190,7 +1192,7 @@ runtime</strong>.</p>
 returns — most “predict output” questions are about the type and sign of
 a result.</p>
 <h3 id="arithmetic">5.1 Arithmetic</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Operator</th>
@@ -1243,7 +1245,7 @@ a result.</p>
 <td><strong><code>1</code></strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-fragment" id="b03-0477" data-block="b03-0477" data-kind="fragment" data-demo="">
   <div class="cc-head">
@@ -1338,7 +1340,7 @@ is <strong><code>is!</code></strong> with no space:
 </div>
 <h3 id="bitwise-operate-on-the-binary-representation">5.4 Bitwise —
 operate on the binary representation</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Operator</th>
@@ -1385,7 +1387,7 @@ operate on the binary representation</h3>
 <td><code>0</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-fragment" id="b03-0546" data-block="b03-0546" data-kind="fragment" data-demo="">
   <div class="cc-head">
@@ -1495,7 +1497,7 @@ print(entered <span class="t-op">?</span><span class="t-op">?</span> <span class
   <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b03-0598"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b03-0598"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
   <div class="cc-output" hidden data-output="b03-0598"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1520,7 +1522,7 @@ print(entered <span class="t-op">?</span><span class="t-op">?</span> <span class
 <td><code>a</code> if <code>a != null</code>, else <code>b</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="cascade-..">5.8 Cascade: <code>..</code></h3>
 <p>The cascade calls several members on <strong>the same object</strong>
 and returns <strong>the object</strong>, not the method result. It works
@@ -1720,7 +1722,7 @@ print(size); <span class="t-c">// many</span></code></pre>
   <div class="cc-output" hidden data-output="b03-0725"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
 </div>
 <h3 id="loops">6.4 Loops</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1760,7 +1762,7 @@ print(size); <span class="t-c">// many</span></code></pre>
 <td><strong>yes</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-fragment" id="b03-0744" data-block="b03-0744" data-kind="fragment" data-demo="">
   <div class="cc-head">
@@ -1897,7 +1899,7 @@ flavours</h3>
 <p>Dart lets you combine positional and named parameters. This
 flexibility is why Dart does not need constructor/method
 overloading.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -1938,7 +1940,7 @@ overloading.</p>
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-flutter" id="b03-0845" data-block="b03-0845" data-kind="flutter" data-demo="">
   <div class="cc-head">
@@ -2119,7 +2121,7 @@ variables visible in your file.</p>
   <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b03-0947"><span class="spark">✦</span> Preview UI</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
   
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -2152,7 +2154,7 @@ name)</td>
 <code>../models/user.dart</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Extras:</p>
 
 <div class="code-card kind-flutter" id="b03-0969" data-block="b03-0969" data-kind="flutter" data-demo="">
@@ -2307,7 +2309,7 @@ parameters.</li>
   <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b03-1043"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b03-1043"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
   <div class="cc-output" hidden data-output="b03-1043"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -2352,7 +2354,7 @@ parameters.</li>
 <td>caching, returning a subtype, parsing</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-console" id="b03-1081" data-block="b03-1081" data-kind="console" data-demo="">
   <div class="cc-head">
@@ -2599,7 +2601,7 @@ myself”.</p>
   <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b03-1229"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b03-1229"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
   <div class="cc-output" hidden data-output="b03-1229"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -2640,7 +2642,7 @@ myself”.</p>
 <td>none</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Using <code>implements</code> on a class also forces you to implement
 its fields as getters/setters. To define a pure contract, declare an
 abstract class and <code>implements</code> it.</p>
@@ -2760,7 +2762,7 @@ class modifiers</h3>
 <code>BottomNavigationBar</code> items), <code>.index</code> for
 positions.</p>
 <p>Class modifiers (Dart 3) — know the names:</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -2794,7 +2796,7 @@ exhaustive <code>switch</code></td>
 <td>cannot be instantiated; may have abstract members</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="extension-methods-a-flutter-favourite">10.7 Extension methods (a
 Flutter favourite)</h3>
 <p>Add a method to an existing type without changing it or
@@ -2989,7 +2991,7 @@ microtasks created while draining run in the same drain).</li>
 <li>Repeat 3–4 forever.</li>
 </ol>
 <p>And the mappings:</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -3040,7 +3042,7 @@ microtasks created while draining run in the same drain).</li>
 <td>after sync code</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Example 1 — verified output:</strong></p>
 
 <div class="code-card kind-console" id="b03-1466" data-block="b03-1466" data-kind="console" data-demo="event-loop">
@@ -3398,7 +3400,7 @@ line. <strong>Remember:</strong> no shared memory, only messages — so
 send simple/serialisable data.</p>
 <h2 id="common-errors-in-dart-part-c">12. Common errors in Dart (Part
 C)</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -3482,7 +3484,7 @@ checked in old code</td>
 <td>add <code>_</code> or all enum values</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="exam">
 <p>In Part C you may be shown a <strong>compile-time</strong> error
 (something underlined in the IDE) or a <strong>runtime</strong> error

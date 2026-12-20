@@ -16,17 +16,19 @@
 <body class="book-page" data-book="00">
 <a class="skip-link" href="#book-body">Skip to content</a>
 <div class="read-progress"><span id="readBar"></span></div>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="" href="../index.html">Hub</a>
       <a class="active" href="../index.html#books">Books</a>
       <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
       <a class="" href="../library.html">Code library</a>
       <a class="" href="../search.html">Search</a>
     </nav>
     <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <div class="mobile-bar">
@@ -135,7 +137,7 @@ models wearing a costume.</p>
 <p>The instructor’s coverage list stops at <strong>Chapter 4 — Using
 Common Widgets</strong>. Everything you can be asked comes from these
 topics:</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -174,7 +176,7 @@ buttons; FloatingActionButton; AssetBundle; checking orientation</td>
 <td><strong>Book 4</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Book 5 (<strong>Exam Skills</strong>) adds the four things the sample
 paper tests that Chapter 4 does not cover: <strong>ephemeral vs app
 state</strong>, <strong><code>watch</code> / <code>read</code></strong>,
@@ -188,7 +190,7 @@ times, so by the exam you will have written the paper three times under
 time pressure.</p>
 </div>
 <h2 id="the-paper-part-by-part">2. The paper, part by part</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 20%" />
@@ -245,7 +247,7 @@ object; lifecycle; ephemeral and app state; <code>watch</code> and
 <td>The <strong>test template</strong> in Book 5, §7</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="the-marking-reality">The marking reality</h3>
 <ul>
 <li><strong>Part A is free marks if you prepare five answers.</strong>
@@ -400,7 +402,7 @@ case</strong> (empty input, zero, negative, null).</p>
 error catalogue (learn this once, use it all term)</h2>
 <p>These are the errors that appear in Part C and in real life. Book 5
 expands each one.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -509,11 +511,11 @@ view</td>
 <td>assign in <code>initState</code> or drop <code>late</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="eight-day-study-plan">6. Eight-day study plan</h2>
 <p>Each day is 2–3 hours. Do not read passively: <strong>type every code
 block</strong> and run it.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -572,7 +574,7 @@ routes, forms, tests)</td>
 <td>Redo every question you lost marks on</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="exam">
 <p>If you only have <strong>one day</strong>, do this: Book 0 §5 (error
 catalogue), Book 3 §10 (async), Book 4 §3 (layout), Book 5 §2–4
@@ -612,7 +614,7 @@ orders loaded from a server. It lives above the widgets that use it
 without subscribing, so it is the correct choice inside callbacks such
 as <code>onPressed</code>.</p>
 <h3 id="numbers-and-names">Numbers and names</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Fact</th>
@@ -662,7 +664,7 @@ as <code>onPressed</code>.</p>
 <td>constraints down, sizes up, parent positions</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="diagnostic-quiz-10-minutes">8. Diagnostic quiz (10 minutes)</h2>
 <p>Answer before reading further; the answers are at the end of this
 book.</p>

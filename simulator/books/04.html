@@ -16,17 +16,19 @@
 <body class="book-page" data-book="04">
 <a class="skip-link" href="#book-body">Skip to content</a>
 <div class="read-progress"><span id="readBar"></span></div>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
-    <nav class="topnav" aria-label="Main">
+    <nav class="topnav" id="topnav" aria-label="Main">
       <a class="" href="../index.html">Hub</a>
       <a class="active" href="../index.html#books">Books</a>
       <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
       <a class="" href="../library.html">Code library</a>
       <a class="" href="../search.html">Search</a>
     </nav>
     <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
   </div>
 </header>
 <div class="mobile-bar">
@@ -199,7 +201,7 @@ write in the exam — and the <strong>layout model</strong> that lets you
 predict what they do before running them.</p>
 <h2 id="what-the-exam-asks-from-this-chapter">1. What the exam asks from
 this chapter</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -267,7 +269,7 @@ BottomAppBar</td>
 <td>A, B, D</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="how-to-read-any-flutter-widget-constructor">2. How to read any
 Flutter widget constructor</h2>
 <p>Every widget call is the same shape:</p>
@@ -302,7 +304,7 @@ Layout widgets that take many children use <code>children: [...]</code>
 <code>ListView</code>, <code>Wrap</code>,
 <code>BottomNavigationBar.items</code>.</li>
 </ol>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -346,7 +348,7 @@ Layout widgets that take many children use <code>children: [...]</code>
 <td><code>MaterialApp</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="exam">
 <p>A Part D “complete the widget” task is almost always about the
 <strong>named parameters</strong>: <code>mainAxisAlignment</code>,
@@ -391,7 +393,7 @@ down, <strong>S</strong>izes up, <strong>P</strong>arents set
 <strong>p</strong>osition.</p>
 <h3 id="the-three-constraint-shapes">3.1 The three constraint
 shapes</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -430,7 +432,7 @@ scroll view</td>
 infinity</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Most layout errors are one of two sentences:</p>
 <ul>
 <li><em>“I was told to fill infinite space”</em> →
@@ -492,7 +494,7 @@ and <code>Column</code> distribute space</h3>
 <p>A <code>Row</code> lays children horizontally (main axis =
 horizontal, cross axis = vertical); a <code>Column</code> does the same
 vertically.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -536,7 +538,7 @@ the larger child (unless stretched).</td>
 from <code>crossAxisAlignment</code>.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-flutter" id="b04-0118" data-block="b04-0118" data-kind="flutter" data-demo="layout-playground">
   <div class="cc-head">
@@ -583,7 +585,7 @@ inside a <code>Row</code> that is completely full.</p>
   <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0134"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0134" title="Row &amp; Column layout lab">✨ Row &amp; Column layout lab</a></div>
   
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -612,7 +614,7 @@ inside a <code>Row</code> that is completely full.</p>
 <td>you want a child to wrap text or shrink if it needs to</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>Spacer()</code> is shorthand for
 <code>Expanded(child: SizedBox.shrink())</code> — it eats space to push
 its siblings to the edges.</p>
@@ -758,7 +760,7 @@ their parent’s style and merged changes.</p>
   <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b04-0225"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b04-0225"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
   <div class="cc-output" hidden data-output="b04-0225"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -805,7 +807,7 @@ their parent’s style and merged changes.</p>
 <td>low-level, custom painting contexts</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="trap">
 <p>A <code>RichText</code> without an explicit <code>style</code> on its
 root <code>TextSpan</code> does <strong>not</strong> pick up the theme’s
@@ -872,7 +874,7 @@ padding, margin, alignment.</p>
   <div class="cc-actions"><a class="btn btn-sim" href="../sim.html?block=b04-0273"><span class="spark">✦</span> Open simulation</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button><a class="cc-demo-pill" href="../sim.html?block=b04-0273" title="Container &amp; decoration lab">✨ Container &amp; decoration lab</a></div>
   
 </div>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -925,7 +927,7 @@ width/height</td>
 <td><code>Matrix4</code> rotation/scale/perspective</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="trap">
 <p><strong><code>color</code> and <code>decoration</code> are mutually
 exclusive.</strong> This crashes with:
@@ -1168,7 +1170,7 @@ Column.</li>
 </div>
 <h3 id="mainaxisalignment-free-space-on-the-main-axis">6.2
 <code>mainAxisAlignment</code> (free space on the main axis)</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1213,7 +1215,7 @@ Column.</li>
 <td>same</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-flutter" id="b04-0452" data-block="b04-0452" data-kind="flutter" data-demo="layout-playground">
   <div class="cc-head">
@@ -1258,7 +1260,7 @@ to its children, so <code>mainAxisAlignment: center</code> has no
 visible effect.</p>
 </div>
 <h3 id="crossaxisalignment">6.3 <code>crossAxisAlignment</code></h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -1294,7 +1296,7 @@ axis!)</td>
 <td>align text baselines (Row)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-flutter" id="b04-0483" data-block="b04-0483" data-kind="flutter" data-demo="layout-playground">
   <div class="cc-head">
@@ -1677,7 +1679,7 @@ ElevatedButton(
 <h3 id="enabled-vs-disabled-onpressed-null">8.2 Enabled vs disabled —
 <code>onPressed: null</code></h3>
 <p>This is the single most examined button fact.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -1719,7 +1721,7 @@ ElevatedButton(
 <td><strong>wrong</strong> — calls at build time</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-flutter" id="b04-0722" data-block="b04-0722" data-kind="flutter" data-demo="">
   <div class="cc-head">
@@ -1804,7 +1806,7 @@ slot, and <code>Scaffold</code> positions it.</p>
 <p><code>Scaffold</code>’s default is
 <code>FloatingActionButtonLocation.endFloat</code> — bottom-right, above
 the bottom bar. Common alternatives:</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -1838,7 +1840,7 @@ the bottom bar. Common alternatives:</p>
 <td>near the top-right (rare)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A docked FAB with a notched bottom bar (this is the pattern in your
 <code>commonw</code> lab):</p>
 
@@ -1966,7 +1968,7 @@ Image.network(
 </div>
 <h3 id="boxfit-the-seven-ways-to-fit-an-image">10.2 <code>BoxFit</code>
 — the seven ways to fit an image</h3>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -2010,12 +2012,12 @@ gaps)</td>
 icons)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="assetbundle-what-actually-loads-the-file">10.3
 <code>AssetBundle</code>: what actually loads the file</h3>
 <p>Every asset is packaged into a <strong>bundle</strong> at build time.
 <code>AssetBundle</code> is the class that reads from it.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -2050,7 +2052,7 @@ widgets because tests and nested apps can override it</td>
 <td>an image provider that loads from the bundle when painted</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="code-card kind-flutter" id="b04-0879" data-block="b04-0879" data-kind="flutter" data-demo="">
   <div class="cc-head">
@@ -2210,7 +2212,7 @@ constraints and reports the orientation of <strong>that box</strong>,
 not the whole device. It rebuilds when its own box’s orientation changes
 (for example a panel resized by a <code>Draggable</code>, or a
 split-screen window).</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -2240,7 +2242,7 @@ split-screen window).</p>
 <td>reusable widgets inside panels, split views</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3
 id="layoutbuilder-ask-the-actual-width-the-best-responsive-tool">11.3
 <code>LayoutBuilder</code> — ask the actual width (the best responsive
@@ -2338,7 +2340,7 @@ dependency lookup, so still not in <code>initState</code>. Call it in
 </div>
 <h2 id="the-widget-error-catalogue-part-c">12. The widget error
 catalogue (Part C)</h2>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -2425,7 +2427,7 @@ scroll view with no finite width</td>
 <td>fix the <strong>first</strong> error in the log</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="exam">
 <p>When several errors are printed, the <strong>first</strong> one is
 the cause; the rest (<code>RenderBox was not laid out</code>,
