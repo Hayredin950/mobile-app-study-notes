@@ -965,7 +965,23 @@
       chips.forEach(c => c.classList.toggle('active', c.dataset.labGroup === group));
     }
     chips.forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.labGroup)));
-    // deep link: #lab-<id> selects and scrolls; #group-<g> filters
+    function openAncestors(details) {
+      let p = details.parentElement;
+      while (p && p !== document.body) {
+        if (p.tagName === 'DETAILS') p.open = true;
+        p = p.parentElement;
+      }
+    }
+    function syncExpandBtn(panel) {
+      const btn = panel ? panel.querySelector('[data-lc-expand]') : null;
+      if (!btn) return;
+      const lessons = $$('details.lc-lesson', panel);
+      const allOpen = lessons.length > 0 && lessons.every(d => d.open);
+      btn.textContent = allOpen ? 'Collapse all lessons' : 'Expand all lessons';
+      btn.setAttribute('aria-expanded', String(allOpen));
+    }
+    // deep link: #lab-<id> selects and scrolls; #group-<g> filters;
+    // #lab-<id>-concepts opens the guide; #lab-<id>-concept-<lesson> opens that lesson.
     function applyHash(initial) {
       const h = decodeURIComponent(location.hash || '');
       if (h.startsWith('#group-')) {
@@ -978,16 +994,63 @@
         if (el) {
           const card = el.closest('.lab-card');
           if (card && card.hidden) applyFilter('all');
-          if (el.tagName === 'DETAILS') el.open = true;
-          if (!initial) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (el.tagName === 'DETAILS') {
+            el.open = true;
+            openAncestors(el);
+          }
+          if (el.classList.contains('lc-lesson')) {
+            const panel = el.closest('.lab-concepts');
+            if (panel) syncExpandBtn(panel);
+          }
+          const jump = () => el.scrollIntoView({ behavior: initial ? 'auto' : 'smooth', block: 'start' });
+          if (initial) requestAnimationFrame(() => requestAnimationFrame(jump));
+          else jump();
         }
       }
     }
     window.addEventListener('hashchange', () => applyHash(false));
     if (location.hash) applyHash(true);
+    $$('details.lc-lesson', list).forEach(d => d.addEventListener('toggle', () => {
+      const panel = d.closest('.lab-concepts');
+      if (panel) syncExpandBtn(panel);
+    }));
 
-    // source file tabs
+    // source file tabs, concept guides and copy buttons
     list.addEventListener('click', e => {
+      const openConcepts = e.target.closest('[data-open-concepts]');
+      if (openConcepts) {
+        const card = openConcepts.closest('.lab-card');
+        const det = card ? card.querySelector('.lab-concepts') : null;
+        if (det) {
+          e.preventDefault();
+          det.open = true;
+          det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try { history.replaceState(null, '', '#lab-' + card.dataset.lab + '-concepts'); } catch (err) { /* file:// */ }
+        }
+        return;
+      }
+      const expandBtn = e.target.closest('[data-lc-expand]');
+      if (expandBtn) {
+        const panel = expandBtn.closest('.lab-concepts');
+        if (panel) {
+          const lessons = $$('details.lc-lesson', panel);
+          const allOpen = lessons.length > 0 && lessons.every(d => d.open);
+          lessons.forEach(d => { d.open = !allOpen; });
+          syncExpandBtn(panel);
+        }
+        return;
+      }
+      const lcCopy = e.target.closest('[data-lc-copy]');
+      if (lcCopy) {
+        const ex = lcCopy.closest('.lc-example');
+        const code = ex ? ex.querySelector('.lc-code code') : null;
+        if (!code) return;
+        S.copyText(code.textContent).then(() => {
+          const old = lcCopy.textContent; lcCopy.textContent = 'Copied ✓';
+          setTimeout(() => { lcCopy.textContent = old; }, 1200);
+        }).catch(() => S.toast('Could not copy — select the code manually', 'bad'));
+        return;
+      }
       const openSource = e.target.closest('[data-open-source]');
       if (openSource) {
         const card = openSource.closest('.lab-card');

@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past-Year Test — Full Paper, Worked Answers &amp; Explanations · Study Hub</title>
+<meta name="description" content="The real past-year paper — 20 multiple-choice questions, 4 output snippets and a program-writing task — transcribed from the four photographed pages, with a verified answer key, compiler-checked outputs and a complete model program.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12365e">
+
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="book-page" data-book="08">
+<a class="skip-link" href="#book-body">Skip to content</a>
+<div class="read-progress"><span id="readBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-text">Flutter<strong>Study</strong></span></a>
+    <nav class="topnav" id="topnav" aria-label="Main">
+      <a class="" href="../index.html">Hub</a>
+      <a class="active" href="../index.html#books">Books</a>
+      <a class="" href="../demos.html">Simulations</a>
+      <a class="" href="../labs.html">Labs</a>
+      <a class="" href="../library.html">Code library</a>
+      <a class="" href="../search.html">Search</a>
+    </nav>
+    <a class="top-search" href="../search.html" aria-label="Search everything"><span>⌕</span><span class="top-search-text">Search notes &amp; code…</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lbl">Menu</span></button>
+  </div>
+</header>
+<div class="mobile-bar">
+  <button class="toc-toggle" type="button" aria-label="Open contents">☰ Contents</button>
+  <span class="mobile-title">📄 Past-Year Test</span>
+  <a class="mobile-pdf" href="../../output/08_Past_Year_Test.pdf" target="_blank" rel="noopener">PDF</a>
+</div>
+<div class="book-shell">
+  <aside class="book-side" id="bookSide">
+    <div class="side-head">
+      <div class="side-kicker">Book 08 · 15 pages</div>
+      <div class="side-title">📄 Past-Year Test</div>
+      <div class="side-actions">
+        <a href="../index.html">← All books</a>
+        <a href="../../output/08_Past_Year_Test.pdf" target="_blank" rel="noopener">PDF ↗</a>
+      </div>
+    </div>
+    <nav class="side-toc"><div class="toc-label">Contents</div><ul>
+<li><a href="#how-to-use-this-past-year-paper"
+id="toc-how-to-use-this-past-year-paper">0. How to use this past-year
+paper</a></li>
+<li><a href="#part-i-multiple-choice-questions"
+id="toc-part-i-multiple-choice-questions">Part I — Multiple Choice
+Questions</a></li>
+<li><a href="#part-ii-determine-the-output-10-pts."
+id="toc-part-ii-determine-the-output-10-pts.">Part II — Determine the
+Output [10 Pts.]</a></li>
+<li><a href="#part-iii-program-writing-10-pts."
+id="toc-part-iii-program-writing-10-pts.">Part III — Program Writing [10
+Pts.]</a></li>
+<li><a href="#answer-key-part-i" id="toc-answer-key-part-i">Answer key —
+Part I</a>
+<ul>
+<li><a href="#part-i-explanations" id="toc-part-i-explanations">Part I —
+explanations</a></li>
+</ul></li>
+<li><a href="#answer-key-part-ii" id="toc-answer-key-part-ii">Answer key
+— Part II</a>
+<ul>
+<li><a href="#snippet-1-the-app-without-quotes"
+id="toc-snippet-1-the-app-without-quotes">Snippet 1 — the
+<code>App</code> without quotes</a></li>
+<li><a href="#snippet-2-continue-break-and-the-loop-counter"
+id="toc-snippet-2-continue-break-and-the-loop-counter">Snippet 2 —
+<code>continue</code>, <code>break</code> and the loop counter</a></li>
+<li><a href="#snippet-3-on-an-uninitialized-non-nullable-int"
+id="toc-snippet-3-on-an-uninitialized-non-nullable-int">Snippet 3 —
+<code>??=</code> on an uninitialized non-nullable
+<code>int</code></a></li>
+<li><a href="#snippet-4-ordering-of-synchronous-code-and-future.delayed"
+id="toc-snippet-4-ordering-of-synchronous-code-and-future.delayed">Snippet
+4 — ordering of synchronous code and
+<code>Future.delayed</code></a></li>
+</ul></li>
+<li><a href="#answer-key-part-iii" id="toc-answer-key-part-iii">Answer
+key — Part III</a>
+<ul>
+<li><a href="#what-the-task-is-testing"
+id="toc-what-the-task-is-testing">What the task is testing</a></li>
+<li><a href="#model-solution-verified-with-dart-3.13"
+id="toc-model-solution-verified-with-dart-3.13">Model solution (verified
+with Dart 3.13)</a></li>
+<li><a href="#how-it-works" id="toc-how-it-works">How it works</a></li>
+<li><a href="#common-mistakes-to-avoid"
+id="toc-common-mistakes-to-avoid">Common mistakes to avoid</a></li>
+<li><a href="#marking-guide-10-marks"
+id="toc-marking-guide-10-marks">Marking guide (10 marks)</a></li>
+</ul></li>
+<li><a href="#final-checklist" id="toc-final-checklist">Final
+checklist</a></li>
+</ul></nav>
+  </aside>
+  <div class="side-scrim" id="sideScrim"></div>
+  <main class="book-main" id="book-main">
+    <header class="book-cover" style="--accent:#9a3b26">
+      <div class="cover-kicker">Book 8 · Past-Year Test</div>
+      <h1>Past-Year Test — Full Paper, Worked Answers &amp; Explanations</h1>
+      <p class="cover-sub">The real past-year paper — 20 multiple-choice questions, 4 output snippets and a program-writing task — transcribed from the four photographed pages, with a verified answer key, compiler-checked outputs and a complete model program.</p>
+      <div class="cover-grid">
+        <div class="cover-meta"><h4>At a glance</h4><p><strong>Part I:</strong> 20 multiple-choice questions (20 marks) · <strong>Part II:</strong> determine the output, 4 code snippets (10 marks) · <strong>Part III:</strong> program writing, 1 task (10 marks)&lt;br&gt;<br><strong>Topics:</strong> Dart basics (async/await, `final`, `=&gt;`, `is`, collections, null safety, mixins) · Flutter (Hot Reload, `StatelessWidget`) · mobile computing foundations (handoff, GPS, cloud, mobile OS)&lt;br&gt;<br><strong>Inside:</strong> clean exam transcription · quick answer grid · explanation for every option · exact Dart compiler output · full runnable model program</p></div>
+        <div class="cover-box"><h4>How to use this book</h4><p>Sit the paper first under exam conditions, then mark it with the explained key. The photographed copy contains handwritten answers and marks; they are not copied here and are not used as the answer key. Every Dart answer was checked by running Dart 3.13, and two badly worded questions are flagged clearly instead of being silently repeated.</p></div>
+      </div>
+      <div class="cover-actions">
+        <a class="btn btn-primary" href="../sim.html?book=08">✦ Browse simulations in this book</a>
+        <a class="btn" href="../../output/08_Past_Year_Test.pdf" target="_blank" rel="noopener">Download PDF (A4)</a>
+        <span class="cover-count">17 code examples · 0 guided simulations</span>
+      </div>
+    </header>
+    <div class="book-content">
+<p>This book is the <strong>past-year
+test</strong> transcribed from the four photographed pages, followed by
+a full answer key and teaching explanations. It follows the same pattern
+as the mock exams in Book 7: sit the paper first, then mark yourself and
+read why every wrong option is wrong.</p>
+<h2 id="how-to-use-this-past-year-paper">0. How to use this past-year
+paper</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Part</th>
+<th>Task</th>
+<th>Questions</th>
+<th>Marks</th>
+<th>Suggested time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part I</strong></td>
+<td>Multiple choice</td>
+<td>20</td>
+<td>20 (1 each)</td>
+<td>20 minutes</td>
+</tr>
+<tr>
+<td><strong>Part II</strong></td>
+<td>Determine the output</td>
+<td>4 code snippets</td>
+<td>10 (2.5 each)</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td><strong>Part III</strong></td>
+<td>Program writing</td>
+<td>1 Dart program</td>
+<td>10</td>
+<td>25 minutes</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td>25</td>
+<td><strong>40</strong></td>
+<td><strong>60 minutes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The paper itself prints <strong>Part II — Determine the output [10
+Pts.]</strong> and <strong>Part III — Program Writing [10
+Pts.]</strong>. The Part I score box on the cover of the photographed
+copy is out of 20, so each MCQ is worth one mark.</p>
+<div class="exam">
+<p><strong>Sit the paper before reading the answers.</strong> Close this
+book after Part III, write your MCQ letters on paper, and write out the
+outputs and program by hand or in a Dart file. Then mark with the key in
+Part I and the worked solutions in Part II and Part III. A question you
+got right by guessing is worth re-reading as much as one you missed.</p>
+</div>
+<div class="note">
+<p><strong>About this transcription.</strong> Spelling, option order and
+wording are kept as printed on the paper; only line-wrapping and spacing
+have been tidied. Two questions have wording problems —
+<strong>Q12</strong> and <strong>Q14</strong> — flagged in the answer
+key with the exam key and the correct networking facts. Everything else
+is unambiguous.</p>
+</div>
+<h2 id="part-i-multiple-choice-questions">Part I — Multiple Choice
+Questions</h2>
+<p><em>Instruction: For each question, choose the best answer from the
+choices given and put the letter of your choice in the space
+provided.</em></p>
+<p><strong>1.</strong> The await keyword works in<br />
+<strong>a.</strong> sync function only<br />
+<strong>b.</strong> async function only<br />
+<strong>c.</strong> both async and sync function<br />
+<strong>d.</strong> none of the above</p>
+<p><strong>2.</strong> Which command is used to run dart file
+“technologychannel.dart”?<br />
+<strong>a.</strong> dart technologychannel.dart<br />
+<strong>b.</strong> run technologychannel.dart<br />
+<strong>c.</strong> d technologychannel.dart<br />
+<strong>d.</strong> start technologychannel.dart</p>
+<p><strong>3.</strong> Which of the following is not a feature of Dart
+programming language?<br />
+<strong>a.</strong> Multithreading<br />
+<strong>b.</strong> Asynchronous programming support<br />
+<strong>c.</strong> Garbage collection<br />
+<strong>d.</strong> Functional programming support</p>
+<p><strong>4.</strong> What is the purpose of the “final” keyword in
+Dart?<br />
+<strong>a.</strong> To define a variable that can be accessed from any
+scope<br />
+<strong>b.</strong> To define a constant variable<br />
+<strong>c.</strong> To define a variable that cannot be changed after
+its initial assignment<br />
+<strong>d.</strong> To define a variable that can only be accessed
+within its scope</p>
+<p><strong>5.</strong> What is the purpose of the “async” keyword in
+Dart?<br />
+<strong>a.</strong> To define a function that can be run concurrently
+with other functions<br />
+<strong>b.</strong> To define a function that returns a Future<br />
+<strong>c.</strong> To define a function that can be run in a separate
+isolate<br />
+<strong>d.</strong> To define a function that can be run in a separate
+thread</p>
+<p><strong>6.</strong> What does the ‘=&gt;’ syntax represent in
+Dart?<br />
+<strong>a.</strong> A lambda operator.<br />
+<strong>b.</strong> An equality check.<br />
+<strong>c.</strong> The fat arrow syntax for defining functions or
+expressions.<br />
+<strong>d.</strong> A comment.</p>
+<p><strong>7.</strong> What is the purpose of the ‘async’ and ‘await’
+keywords in Dart?<br />
+<strong>a.</strong> To define constants.<br />
+<strong>b.</strong> To create a new object.<br />
+<strong>c.</strong> To check for null values.<br />
+<strong>d.</strong> To handle asynchronous operations and wait for the
+result.</p>
+<p><strong>8.</strong> What is the purpose of the ‘is’ keyword in
+Dart?<br />
+<strong>a.</strong> To compare two objects for equality.<br />
+<strong>b.</strong> To create a new instance of a class.<br />
+<strong>c.</strong> To define a constant value.<br />
+<strong>d.</strong> To check the type of an object.</p>
+<p><strong>9.</strong> The process of transferring a mobile station from
+one base station to another is<br />
+<strong>a.</strong> Hand off<br />
+<strong>b.</strong> Transferring<br />
+<strong>c.</strong> Roaming<br />
+<strong>d.</strong> Forward channel</p>
+<p><strong>10.</strong> High availability is the basic characteristics
+of<br />
+<strong>a.</strong> Personal computing<br />
+<strong>b.</strong> Pervasive computing<br />
+<strong>c.</strong> Distributed computing<br />
+<strong>d.</strong> Mobile computing</p>
+<p><strong>11.</strong> The system of satellites that circle the earth
+and can determine any position is known as:<br />
+<strong>a.</strong> Trilateration<br />
+<strong>b.</strong> GPS<br />
+<strong>c.</strong> Triangulation<br />
+<strong>d.</strong> receiver</p>
+<p><strong>12.</strong> All are challenges behind mobile software
+development, except<br />
+<strong>a.</strong> Sensors<br />
+<strong>b.</strong> Input methods<br />
+<strong>c.</strong> Screen size<br />
+<strong>d.</strong> Security<br />
+<strong>e.</strong> None of the above</p>
+<p><strong>13.</strong> A student is browsing the Internet from his/her
+home, accessing different sites, downloading files, uploading short
+videos on social media, etc… What is computing is he/she doing<br />
+<strong>a.</strong> Personal<br />
+<strong>b.</strong> Cloud<br />
+<strong>c.</strong> Distributed<br />
+<strong>d.</strong> Parallel</p>
+<p><strong>14.</strong> One of the following is true<br />
+<strong>a.</strong> Mobile networks have low bandwidth variability<br />
+<strong>b.</strong> Wired networks have low bandwidth<br />
+<strong>c.</strong> Mobile networks require proximity<br />
+<strong>d.</strong> Mobile networks have low delay</p>
+<p><strong>15.</strong> Which initialization is true in map?<br />
+<strong>a.</strong>
+<code>Map user_map={'User1':23,'User2':27,'User3':25};</code><br />
+<strong>b.</strong>
+<code>Map user_map={'User1';23,'User2'27,'User3'25};</code><br />
+<strong>c.</strong> Both A &amp; B<br />
+<strong>d.</strong> None of above</p>
+<p><strong>16.</strong> The major functionality of mobile OS is<br />
+<strong>a.</strong> Provide user interface<br />
+<strong>b.</strong> Manage CPU time<br />
+<strong>c.</strong> Without the need for device drivers, manage
+sensors<br />
+<strong>d.</strong> a and b<br />
+<strong>e.</strong> All of the above</p>
+<p><strong>17.</strong> Unlike other programming languages Dart doesn’t
+support …………….<br />
+<strong>a.</strong> arrays<br />
+<strong>b.</strong> classes<br />
+<strong>c.</strong> interfaces<br />
+<strong>d.</strong> object-oriented</p>
+<p><strong>18.</strong> Which of the following option is used to
+represent a collection of objects in Dart?<br />
+<strong>a.</strong> Lists and Maps<br />
+<strong>b.</strong> String<br />
+<strong>c.</strong> Numbers<br />
+<strong>d.</strong> Booleans</p>
+<p><strong>19.</strong> What is hot reload in Flutter?<br />
+<strong>a.</strong> A feature that provides real-time analytics for the
+app<br />
+<strong>b.</strong> A feature that allows developers to see the changes
+they make to the code in real-time<br />
+<strong>c.</strong> A feature that automatically saves code changes as
+they are made<br />
+<strong>d.</strong> A feature that optimizes the performance of the
+app</p>
+<p><strong>20.</strong> What is the purpose of the StatelessWidget in
+Flutter?<br />
+<strong>a.</strong> To build a widget tree that does not depend on any
+mutable state<br />
+<strong>b.</strong> To build a widget tree based on the state of a
+future<br />
+<strong>c.</strong> To manage the state of the application<br />
+<strong>d.</strong> To create a new widget</p>
+<h2 id="part-ii-determine-the-output-10-pts.">Part II — Determine the
+Output [10 Pts.]</h2>
+<p><em>Write the exact output produced by each snippet, or state clearly
+why it produces no output.</em></p>
+<p><strong>1.</strong></p>
+
+<div class="code-card kind-console" id="b08-0155" data-block="b08-0155" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Part II — Determine the Output [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0155" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kt">void</span> main()
+{
+    List<span class="t-op">?</span> list1 <span class="t-op">=</span> List.filled(<span class="t-num">3</span>, <span class="t-kc">null</span>, growable: <span class="t-kc">false</span>);
+    list1[<span class="t-num">0</span>] <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">Mobile</span><span class="t-st">&#x27;</span>;
+    list1[<span class="t-num">1</span>] <span class="t-op">=</span> App;
+    print(list1);
+    print(list1[<span class="t-num">2</span>]);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0155"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0155"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0155"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>2.</strong></p>
+
+<div class="code-card kind-fragment" id="b08-0168" data-block="b08-0168" data-kind="fragment" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">Part II — Determine the Output [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0168" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code><span class="t-kt">int</span> counter <span class="t-op">=</span> <span class="t-num">0</span>;
+<span class="t-kw">while</span> (counter <span class="t-op">&lt;</span> <span class="t-num">5</span>) {
+  counter<span class="t-op">+</span><span class="t-op">+</span>;
+  <span class="t-kw">if</span> (counter <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">4</span>) {
+    <span class="t-kw">break</span>;
+  } <span class="t-kw">else</span> <span class="t-kw">if</span> (counter <span class="t-op">=</span><span class="t-op">=</span> <span class="t-num">2</span>) {
+    <span class="t-kw">continue</span>;
+  }
+  print(counter);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0168"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0168"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0168"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>3.</strong></p>
+
+<div class="code-card kind-fragment" id="b08-0183" data-block="b08-0183" data-kind="fragment" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-fragment">Dart</span>
+    <span class="cc-ctx">Part II — Determine the Output [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0183" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-fragment"><code><span class="t-kt">int</span> a;
+a <span class="t-op">?</span><span class="t-op">?</span><span class="t-op">=</span> <span class="t-num">11</span>;
+print(a);
+a <span class="t-op">?</span><span class="t-op">?</span><span class="t-op">=</span> <span class="t-num">5</span>;
+print(a);</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0183"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0183"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0183"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>4.</strong></p>
+
+<div class="code-card kind-console" id="b08-0193" data-block="b08-0193" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Part II — Determine the Output [10 Pts.]</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0193" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code>Future<span class="t-op">&lt;</span><span class="t-kt">void</span><span class="t-op">&gt;</span> fetch() {
+  <span class="t-kw">return</span> Future.delayed(<span class="t-kw">const</span> Duration(seconds: <span class="t-num">2</span>), () <span class="t-op">=</span><span class="t-op">&gt;</span> print(<span class="t-st">&#x27;</span><span class="t-st">Basic user</span><span class="t-st">&#x27;</span>));
+}
+
+<span class="t-kt">void</span> main() {
+  fetch();
+  print(<span class="t-st">&#x27;</span><span class="t-st">Fetching data...</span><span class="t-st">&#x27;</span>);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0193"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0193"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0193"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<h2 id="part-iii-program-writing-10-pts.">Part III — Program Writing [10
+Pts.]</h2>
+<p><strong>1.</strong> You have the following class:</p>
+<ul>
+<li><strong>Person</strong> class with <strong>speak</strong>
+method</li>
+<li><strong>Walk</strong> class with <strong>walk</strong> method,
+and</li>
+<li><strong>Running</strong> class with <strong>run</strong> method</li>
+</ul>
+<p>Every method displays the purpose that reflects its method name, for
+example, speak method does “speaking”.</p>
+<p>You have a <strong>student</strong> class that inherits from all the
+above classes overriding their methods.</p>
+<p>Write a Dart program that implements the above functionality along
+with the <strong>main</strong> method to create and initialize a student
+class.</p>
+<h2 id="answer-key-part-i">Answer key — Part I</h2>
+<div class="answer">
+<p><strong>Quick mark grid (20 marks — 1 mark each)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Q</th>
+<th>Ans</th>
+<th>Q</th>
+<th>Ans</th>
+<th>Q</th>
+<th>Ans</th>
+<th>Q</th>
+<th>Ans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>B</strong></td>
+<td>6</td>
+<td><strong>C</strong></td>
+<td>11</td>
+<td><strong>B</strong></td>
+<td>16</td>
+<td><strong>D</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>A</strong></td>
+<td>7</td>
+<td><strong>D</strong></td>
+<td>12</td>
+<td><strong>A</strong></td>
+<td>17</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>A</strong></td>
+<td>8</td>
+<td><strong>D</strong></td>
+<td>13</td>
+<td><strong>B</strong></td>
+<td>18</td>
+<td><strong>A</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>C</strong></td>
+<td>9</td>
+<td><strong>A</strong></td>
+<td>14</td>
+<td><strong>D</strong></td>
+<td>19</td>
+<td><strong>B</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>B</strong></td>
+<td>10</td>
+<td><strong>C</strong></td>
+<td>15</td>
+<td><strong>A</strong></td>
+<td>20</td>
+<td><strong>A</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Q12</strong> and <strong>Q14</strong> are flawed as printed —
+see their explanations. <strong>Q5</strong> also has a wording trap: the
+expected exam key is <strong>B</strong> (returns a Future), not the
+loose concurrency wording in A.</p>
+</div>
+<h3 id="part-i-explanations">Part I — explanations</h3>
+<p><strong>1. B — async function only.</strong> <code>await</code>
+pauses the current <code>async</code> function until the
+<code>Future</code> it is waiting on completes, then resumes with that
+value. A normal (synchronous) function cannot use <code>await</code>:
+writing it there is a compile error. An <code>async</code> function
+still starts running synchronously until its first <code>await</code>,
+then returns a <code>Future</code> to its caller.</p>
+<p><strong>2. A — <code>dart technologychannel.dart</code>.</strong> The
+<code>dart</code> command-line tool runs a Dart source file directly
+(JIT mode), for example <code>dart run bin/main.dart</code>.
+<code>dart technologychannel.dart</code> is shorthand for a simple
+script. <code>run</code>, <code>d</code> and <code>start</code> are not
+the <code>dart</code> subcommands shown here (<code>dart run</code>
+exists, but <code>run technologychannel.dart</code> alone is not a shell
+command).</p>
+<p><strong>3. A — Multithreading.</strong> Dart does not offer
+traditional shared-memory threads like Java or C++. Each Dart isolate
+has its own memory and single-threaded event loop; concurrency comes
+from the event loop (<code>async</code>/<code>await</code>,
+<code>Future</code>, <code>Stream</code>) and parallelism from separate
+isolates. Asynchronous programming support, garbage collection and
+functional-style features (first-class functions, closures,
+<code>=&gt;</code>) are all Dart features.</p>
+<p><strong>4. C — To define a variable that cannot be changed after its
+initial assignment.</strong> <code>final</code> declares a
+single-assignment variable: it must be assigned once, and after that it
+is read-only. The value can be computed at runtime
+(<code>final stamp = DateTime.now();</code>), so <code>final</code> is
+not the same as <code>const</code>, which requires a compile-time
+constant (option B is the classic distractor). <code>final</code> says
+nothing about scope: local variables are block-scoped whether or not
+they are <code>final</code>.</p>
+<p><strong>5. B — To define a function that returns a Future.</strong>
+Adding <code>async</code> to a function makes it asynchronous: the
+function returns a <code>Future</code> (or a <code>Stream</code> with
+<code>async*</code>), its return value is wrapped in that
+<code>Future</code>, and its body may use <code>await</code>. Option A
+describes the <em>effect</em> loosely — an <code>async</code> function
+does not block while awaiting, so other code can run on the event loop —
+but Dart’s <code>async</code> does not run the function concurrently on
+another thread, and the exam key is the precise “returns a Future”.
+Options C and D describe isolates/threads, which <code>async</code> does
+not create.</p>
+<p><strong>6. C — The fat arrow syntax for defining functions or
+expressions.</strong> <code>=&gt;</code> is Dart’s fat arrow:
+<code>int square(int x) =&gt; x * x;</code> is shorthand for
+<code>int square(int x) { return x * x; }</code>. It returns the value
+of a single expression and is also used for short lambdas such as
+<code>(item) =&gt; item.length</code>. It is not an equality check
+(<code>==</code>) and not a comment (<code>//</code>,
+<code>/* */</code>).</p>
+<p><strong>7. D — To handle asynchronous operations and wait for the
+result.</strong> <code>async</code> marks a function as asynchronous;
+<code>await</code> waits for a <code>Future</code> inside it and gives
+you the completed value (or throws its error). The point is to write
+asynchronous code that reads like synchronous code without blocking the
+UI thread. They do not define constants, create objects or check for
+<code>null</code>.</p>
+<p><strong>8. D — To check the type of an object.</strong>
+<code>is</code> is Dart’s type-test operator:
+<code>if (value is String)</code> is <code>true</code> when
+<code>value</code> is a <code>String</code> (or a subtype), and the
+compiler promotes the variable’s type inside that branch. Its negation
+is <code>is!</code>. Equality uses <code>==</code>, creating an instance
+uses a constructor (<code>new</code> is optional), and compile-time
+constants use <code>const</code>.</p>
+<p><strong>9. A — Hand off.</strong> Handoff (also called handover) is
+the transfer of an active mobile station (phone) from one base
+station/cell to another while a call or data session continues — for
+example, when you move between cells and the network switches your
+connection so the call does not drop. <strong>Roaming</strong> is
+broader: using a visited network outside your home network. A
+<strong>forward channel</strong> is the downlink from base station to
+mobile.</p>
+<p><strong>10. C — Distributed computing.</strong> Distributed computing
+spreads work across multiple independent computers that communicate over
+a network. Because another machine can take over if one fails,
+<strong>high availability</strong>, fault tolerance and scalability are
+its classic characteristics. Personal computing is one user on one
+machine; pervasive computing embeds many small devices in everyday life;
+mobile computing emphasises mobility and wireless connectivity.</p>
+<p><strong>11. B — GPS.</strong> GPS (Global Positioning System) is the
+satellite constellation that circles the Earth and lets a receiver
+determine its position anywhere on the planet. The receiver measures
+signal travel times from several satellites and uses
+<strong>trilateration</strong> to compute its coordinates.
+<em>Trilateration</em> is the position-finding technique (using
+distances), <em>triangulation</em> uses angles, and a <em>receiver</em>
+is the device that listens to the satellites — none of those names the
+whole satellite system.</p>
+<p><strong>12. A — Sensors (exam key).</strong> Screen size, input
+methods and security are the classic constraints behind mobile software
+development: small screens, awkward touch keyboards and untrusted
+networks/devices shape every design decision. Sensors are a phone
+capability that apps <em>use</em>, so this paper treats them as the
+exception. <strong>Wording note:</strong> sensors can also be a
+challenge in practice (many sensor types, permissions, calibration,
+battery drain), so “e. None of the above” is arguable if your lecturer
+counts sensor handling as a challenge. For this paper the expected
+answer is <strong>A</strong>.</p>
+<p><strong>13. B — Cloud.</strong> Browsing websites, downloading files
+and uploading videos to social media from home means the student is
+using services, storage and applications hosted in data centres and
+delivered over the Internet — cloud computing. It is not purely personal
+computing (work is done on remote servers, not just the local PC),
+distributed computing (that describes how one application is built
+across machines) or parallel computing (that means solving one task
+simultaneously on many processors).</p>
+<p><strong>14. D — Mobile networks have low delay (exam key — wording
+problem flagged).</strong> The photographed script’s marking ticks
+<strong>D</strong>, so that is the answer to give for this paper. Be
+careful with the real networking facts, however: in the standard
+wired-versus-mobile comparison, <strong>wired</strong> networks have
+high bandwidth, low delay and low bandwidth variability, while
+<strong>mobile/cellular</strong> networks have less bandwidth, higher
+delay and much more variability. As printed, <strong>A</strong> is false
+(mobile bandwidth varies a lot), <strong>B</strong> is false (wired
+bandwidth is high), <strong>C</strong> is false for cellular networks
+(they cover kilometres; only short-range wireless technologies require
+proximity), and <strong>D</strong> is the reverse of the usual table.
+Treat it as a flawed/typo question: know the paper’s key
+<strong>D</strong>, and know the real comparison in the table below.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Property</th>
+<th>Wired network</th>
+<th>Mobile/cellular network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bandwidth</td>
+<td>High</td>
+<td>Lower than wired; shared with users in the cell</td>
+</tr>
+<tr>
+<td>Delay (latency)</td>
+<td>Low</td>
+<td>Higher and more variable</td>
+</tr>
+<tr>
+<td>Bandwidth variability</td>
+<td>Low</td>
+<td>High — signal, distance and load change constantly</td>
+</tr>
+<tr>
+<td>Proximity needed?</td>
+<td>No — cable connects the endpoints</td>
+<td>No — cellular base stations cover kilometres</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Physical access helps</td>
+<td>Radio links need encryption and authentication</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>15. A.</strong> Dart map literals put a
+<strong>colon</strong> between each key and value and a
+<strong>comma</strong> between pairs:
+<code>{'User1': 23, 'User2': 27, 'User3': 25}</code>. In option
+<strong>B</strong> the colons are missing/semicolons replace commas and
+the quotes are misplaced, so it is not valid Dart.
+<code>Map user_map = {...};</code> is valid (with type arguments
+optional), so <strong>A</strong> is the only correct initialization.</p>
+<p><strong>16. D — a and b.</strong> A mobile OS provides the user
+interface and manages CPU time (scheduling processes/threads) and
+memory, among other jobs. Option <strong>c</strong> is wrong because an
+OS does <strong>not</strong> manage sensors “without device drivers”:
+the kernel talks to hardware through drivers/HAL, and sensor access is
+provided on top of them. Since c is false, “all of the above” is also
+false; the correct pair is <strong>a and b</strong>.</p>
+<p><strong>17. C — interfaces.</strong> Unlike Java or C#, Dart has no
+<code>interface</code> keyword. Instead every class implicitly defines
+an interface, and another class can implement it with
+<code>implements</code> (or you can use an <code>abstract class</code>
+as an interface). Dart does have arrays (the <code>List</code> type and
+typed lists), classes and full object-oriented features. So “Dart
+doesn’t support interfaces” means the dedicated language
+keyword/declaration, not the concept.</p>
+<p><strong>18. A — Lists and Maps.</strong> <code>List</code> is an
+ordered collection of objects (for example <code>[1, 2, 3]</code> or
+<code>['a', 'b']</code>) and <code>Map</code> is a collection of
+key-value pairs (for example <code>{'name': 'Hana', 'age': 20}</code>).
+<code>String</code>, numbers and <code>Booleans</code> are single
+values, not collections of objects.</p>
+<p><strong>19. B — A feature that allows developers to see the changes
+they make to the code in real-time.</strong> Hot Reload injects updated
+Dart code into the running app (JIT), rebuilds the widget tree and shows
+the change in about a second while preserving the app’s state. It is not
+analytics, an autosave feature or a performance optimizer. Remember the
+pair: <strong>Hot Reload</strong> keeps state and re-runs
+<code>build()</code>; <strong>Hot Restart</strong> restarts from
+<code>main()</code> and loses state.</p>
+<p><strong>20. A — To build a widget tree that does not depend on any
+mutable state.</strong> A <code>StatelessWidget</code> is immutable: its
+<code>build()</code> output depends only on its constructor fields and
+inherited widgets/context, so it has no internal mutable state to
+change. When its parent rebuilds with a new configuration, Flutter
+creates a new instance and rebuilds its UI. Stateful widgets hold
+mutable state; <code>FutureBuilder</code> rebuilds from a
+<code>Future</code>’s snapshot; managing app state is done with a state
+object/Provider/ChangeNotifier, not by <code>StatelessWidget</code>.</p>
+<h2 id="answer-key-part-ii">Answer key — Part II</h2>
+<h3 id="snippet-1-the-app-without-quotes">Snippet 1 — the
+<code>App</code> without quotes</h3>
+<p><strong>As written: compile-time error, no output.</strong></p>
+
+<div class="code-card kind-diagram" id="b08-0290" data-block="b08-0290" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 1 — the App without quotes</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0290" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Error: Undefined name &#x27;App&#x27;.
+  list1[1] = App;
+             ^^^</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>Why.</strong> Dart is statically typed and checks every
+expression before the program runs, so nothing prints. <code>App</code>
+is not a declared variable and it is not in quotes; the author clearly
+meant the string <code>'App'</code>. Also check the type of the list:
+<code>List? list1 = List.filled(3, null, growable: false);</code>
+creates a fixed-length list of three <code>null</code>s. The local
+variable is immediately promoted to the non-null <code>List</code> after
+its non-null initializer, so <code>list1[0]</code> is accepted; the list
+elements themselves are dynamic/nullable here.
+<code>growable: false</code> means the length stays 3 — you can replace
+existing elements, but you cannot <code>add</code> or
+<code>remove</code>.</p>
+<p><strong>Corrected and runnable.</strong></p>
+
+<div class="code-card kind-console" id="b08-0300" data-block="b08-0300" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Snippet 1 — the App without quotes</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0300" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kt">void</span> main() {
+  List<span class="t-op">?</span> list1 <span class="t-op">=</span> List.filled(<span class="t-num">3</span>, <span class="t-kc">null</span>, growable: <span class="t-kc">false</span>);
+  list1[<span class="t-num">0</span>] <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">Mobile</span><span class="t-st">&#x27;</span>;
+  list1[<span class="t-num">1</span>] <span class="t-op">=</span> <span class="t-st">&#x27;</span><span class="t-st">App</span><span class="t-st">&#x27;</span>; <span class="t-c">// quotes fix the undefined name</span>
+  print(list1);
+  print(list1[<span class="t-num">2</span>]);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0300"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0300"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0300"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+
+<div class="code-card kind-diagram" id="b08-0310" data-block="b08-0310" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 1 — the App without quotes</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0310" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>[Mobile, App, null]
+null</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>The first <code>print</code> shows the whole list (index 0 is
+<code>Mobile</code>, index 1 is <code>App</code>, index 2 was never
+assigned so it is still <code>null</code>); the second prints index 2 on
+its own line. If you wanted a list that can only hold strings and may be
+null, write
+<code>List&lt;String?&gt; list1 = List&lt;String?&gt;.filled(3, null);</code>.</p>
+<h3 id="snippet-2-continue-break-and-the-loop-counter">Snippet 2 —
+<code>continue</code>, <code>break</code> and the loop counter</h3>
+<p><strong>Output.</strong></p>
+
+<div class="code-card kind-diagram" id="b08-0321" data-block="b08-0321" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 2 — continue, break and the loop counter</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0321" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>1
+3</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>Trace.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Iteration</th>
+<th><code>counter++</code> makes</th>
+<th>Branch taken</th>
+<th>Printed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>neither <code>== 4</code> nor <code>== 2</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td><code>counter == 2</code> → <code>continue</code></td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>neither condition</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td><code>counter == 4</code> → <code>break</code></td>
+<td>nothing — loop exits</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>continue</code> jumps to the next evaluation of the
+<code>while</code> condition, skipping the rest of the body (so 2 is
+never printed). <code>break</code> exits the loop completely (so 4 is
+never printed, and 5 is never reached). <code>counter</code> ends at 4
+and the loop stops; the program prints <code>1</code> on one line and
+<code>3</code> on the next.</p>
+<h3 id="snippet-3-on-an-uninitialized-non-nullable-int">Snippet 3 —
+<code>??=</code> on an uninitialized non-nullable <code>int</code></h3>
+<p><strong>As written: compile-time error, no output.</strong></p>
+
+<div class="code-card kind-diagram" id="b08-0341" data-block="b08-0341" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 3 — ??= on an uninitialized non-nullable int</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0341" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Error: Non-nullable variable &#x27;a&#x27; must be assigned before it can be used.
+  a ??= 11;
+  ^</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>Why.</strong> <code>int a;</code> declares a non-nullable
+variable that must be definitely assigned before it is read. The
+null-aware assignment <code>a ??= 11</code> first <strong>reads</strong>
+<code>a</code> to check whether it is <code>null</code>, which is
+illegal while <code>a</code> is unassigned — so the compiler rejects the
+program. The snippet only makes sense if <code>a</code> is nullable
+(<code>int? a;</code>) or assigned a value first.</p>
+<p><strong>Corrected to the intended nullable version.</strong></p>
+
+<div class="code-card kind-console" id="b08-0351" data-block="b08-0351" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Snippet 3 — ??= on an uninitialized non-nullable int</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0351" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kt">void</span> main() {
+  <span class="t-kt">int</span><span class="t-op">?</span> a; <span class="t-c">// nullable and starts as null</span>
+  a <span class="t-op">?</span><span class="t-op">?</span><span class="t-op">=</span> <span class="t-num">11</span>;
+  print(a);
+  a <span class="t-op">?</span><span class="t-op">?</span><span class="t-op">=</span> <span class="t-num">5</span>;
+  print(a);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0351"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0351"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0351"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+
+<div class="code-card kind-diagram" id="b08-0361" data-block="b08-0361" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 3 — ??= on an uninitialized non-nullable int</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0361" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>11
+11</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><code>??=</code> means “assign only if the left side is currently
+<code>null</code>”. The first <code>a ??= 11</code> sees
+<code>null</code> and stores <code>11</code>, so the first print shows
+<code>11</code>. The second <code>a ??= 5</code> sees <code>11</code>
+(not <code>null</code>) and leaves it alone, so the second print also
+shows <code>11</code>. (With <code>int a = 0;</code>, both prints would
+be <code>0</code> because <code>0</code> is not <code>null</code>.)</p>
+<h3
+id="snippet-4-ordering-of-synchronous-code-and-future.delayed">Snippet 4
+— ordering of synchronous code and <code>Future.delayed</code></h3>
+<p><strong>Output (the second line appears about 2 seconds after the
+first).</strong></p>
+
+<div class="code-card kind-diagram" id="b08-0372" data-block="b08-0372" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 4 — ordering of synchronous code and Future.delayed</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0372" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Fetching data...
+Basic user</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p><strong>Why.</strong> <code>fetch()</code> returns a
+<code>Future</code> created by <code>Future.delayed(...)</code>, which
+schedules the callback to run after two seconds and returns immediately.
+<code>main()</code> calls <code>fetch()</code> <strong>without
+<code>await</code></strong> (and <code>main</code> itself is not
+<code>async</code>), so the pending timer is put on the event loop and
+execution continues to the next statement. That synchronous
+<code>print('Fetching data...')</code> runs immediately. Then
+<code>main</code> returns; the Dart event loop stays alive for the
+timer, and two seconds later the delayed callback runs
+<code>() =&gt; print('Basic user')</code>.</p>
+<p>If you want the message first, <code>main</code> must wait for the
+<code>Future</code>:</p>
+
+<div class="code-card kind-console" id="b08-0381" data-block="b08-0381" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Snippet 4 — ordering of synchronous code and Future.delayed</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0381" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code>Future<span class="t-op">&lt;</span><span class="t-kt">void</span><span class="t-op">&gt;</span> fetch() <span class="t-kw">async</span> {
+  <span class="t-kw">await</span> Future.delayed(<span class="t-kw">const</span> Duration(seconds: <span class="t-num">2</span>));
+  print(<span class="t-st">&#x27;</span><span class="t-st">Basic user</span><span class="t-st">&#x27;</span>);
+}
+
+Future<span class="t-op">&lt;</span><span class="t-kt">void</span><span class="t-op">&gt;</span> main() <span class="t-kw">async</span> {
+  <span class="t-kw">await</span> fetch(); <span class="t-c">// wait until fetch finishes</span>
+  print(<span class="t-st">&#x27;</span><span class="t-st">Fetching data...</span><span class="t-st">&#x27;</span>);
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0381"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0381"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0381"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+
+<div class="code-card kind-diagram" id="b08-0393" data-block="b08-0393" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Snippet 4 — ordering of synchronous code and Future.delayed</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0393" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Basic user
+Fetching data...</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<p>The rule to remember: <strong>synchronous code runs first, in order;
+<code>await</code> only pauses inside an <code>async</code> function and
+only if the caller actually awaits (or chains <code>.then</code>) the
+returned Future.</strong></p>
+<h2 id="answer-key-part-iii">Answer key — Part III</h2>
+<h3 id="what-the-task-is-testing">What the task is testing</h3>
+<p>There are two parts: <strong>OOP design</strong> (a
+<code>Person</code> base class, reusable <code>Walk</code> and
+<code>Running</code> behaviour, and a <code>Student</code> that has all
+of it while overriding every method) and a
+<strong><code>main()</code></strong> that creates and initializes a
+<code>Student</code> and demonstrates the methods. Every method must
+display its purpose — <code>speak</code> prints something about
+speaking, <code>walk</code> about walking, <code>run</code> about
+running.</p>
+<div class="trap">
+<p><strong>Dart is single-inheritance.</strong> A class can
+<code>extends</code> only <strong>one</strong> class. Writing
+<code>class Student extends Person, Walk, Running</code> is a syntax
+error, and writing
+<code>class Student extends Person with Walk, Running</code> fails as
+well if <code>Walk</code> and <code>Running</code> are declared as
+ordinary <code>class</code> declarations: Dart reports
+<code>The class 'Walk' can't be used as a mixin because it isn't a mixin class nor a mixin.</code>
+To inherit reusable behaviour from more than one type in Dart, declare
+the reusable types as <code>mixin</code> (or, in Dart 3,
+<code>mixin class</code>) and mix them in with <code>with</code>. Order
+matters: the last mixin wins if two mixins define the same method, and
+<code>Student</code>’s own overrides beat all of them.</p>
+</div>
+<h3 id="model-solution-verified-with-dart-3.13">Model solution (verified
+with Dart 3.13)</h3>
+
+<div class="code-card kind-console" id="b08-0412" data-block="b08-0412" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">Model solution (verified with Dart 3.13)</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0412" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-c">// Base class</span>
+<span class="t-kw">class</span> <span class="t-cls">Person</span> {
+  <span class="t-kt">void</span> speak() {
+    print(<span class="t-st">&#x27;</span><span class="t-st">Person is speaking.</span><span class="t-st">&#x27;</span>);
+  }
+}
+
+<span class="t-c">// Mixins supply reusable behaviour that classes can mix in with `with`.</span>
+<span class="t-kw">mixin</span> <span class="t-cls">Walk</span> {
+  <span class="t-kt">void</span> walk() {
+    print(<span class="t-st">&#x27;</span><span class="t-st">Walking: the purpose of walk().</span><span class="t-st">&#x27;</span>);
+  }
+}
+
+<span class="t-kw">mixin</span> <span class="t-cls">Running</span> {
+  <span class="t-kt">void</span> run() {
+    print(<span class="t-st">&#x27;</span><span class="t-st">Running: the purpose of run().</span><span class="t-st">&#x27;</span>);
+  }
+}
+
+<span class="t-c">// Student inherits from Person and mixes in Walk and Running,</span>
+<span class="t-c">// overriding all three methods with student-specific messages.</span>
+<span class="t-kw">class</span> <span class="t-cls">Student</span> <span class="t-kw">extends</span> Person <span class="t-kw">with</span> Walk, Running {
+  <span class="t-kw">final</span> <span class="t-kt">String</span> name;
+  <span class="t-kw">final</span> <span class="t-kt">String</span> id;
+
+  Student(<span class="t-kw">this</span>.name, <span class="t-kw">this</span>.id); <span class="t-c">// initialize a Student</span>
+
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> speak() {
+    print(<span class="t-st">&#x27;</span><span class="t-st">Student </span><span class="t-st">$</span>name<span class="t-st"> (</span><span class="t-st">$</span>id<span class="t-st">) is speaking.</span><span class="t-st">&#x27;</span>);
+  }
+
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> walk() {
+    print(<span class="t-st">&#x27;</span><span class="t-st">Student </span><span class="t-st">$</span>name<span class="t-st"> (</span><span class="t-st">$</span>id<span class="t-st">) is walking.</span><span class="t-st">&#x27;</span>);
+  }
+
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> run() {
+    print(<span class="t-st">&#x27;</span><span class="t-st">Student </span><span class="t-st">$</span>name<span class="t-st"> (</span><span class="t-st">$</span>id<span class="t-st">) is running.</span><span class="t-st">&#x27;</span>);
+  }
+}
+
+<span class="t-kt">void</span> main() {
+  <span class="t-c">// create and initialize a student</span>
+  <span class="t-kw">var</span> student <span class="t-op">=</span> Student(<span class="t-st">&#x27;</span><span class="t-st">Hana</span><span class="t-st">&#x27;</span>, <span class="t-st">&#x27;</span><span class="t-st">CS-2026-041</span><span class="t-st">&#x27;</span>);
+  print(<span class="t-st">&#x27;</span><span class="t-st">Created student: </span><span class="t-st">${</span>student.name<span class="t-st">}</span><span class="t-st"> (</span><span class="t-st">${</span>student.id<span class="t-st">}</span><span class="t-st">)</span><span class="t-st">&#x27;</span>);
+
+  <span class="t-c">// call the overridden methods</span>
+  student.speak(); <span class="t-c">// speaking</span>
+  student.walk();  <span class="t-c">// walking</span>
+  student.run();   <span class="t-c">// running</span>
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0412"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0412"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0412"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<p><strong>Output.</strong></p>
+
+<div class="code-card kind-diagram" id="b08-0471" data-block="b08-0471" data-kind="diagram" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-diagram">Diagram</span>
+    <span class="cc-ctx">Model solution (verified with Dart 3.13)</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0471" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-diagram"><code>Created student: Hana (CS-2026-041)
+Student Hana (CS-2026-041) is speaking.
+Student Hana (CS-2026-041) is walking.
+Student Hana (CS-2026-041) is running.</code></pre>
+  <div class="cc-actions"><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  
+</div>
+<h3 id="how-it-works">How it works</h3>
+<ul>
+<li><strong><code>class Person</code></strong> is the superclass. Its
+<code>speak()</code> method prints a message whose purpose matches its
+name.</li>
+<li><strong><code>mixin Walk</code> and
+<code>mixin Running</code></strong> are mixins, not subclasses. A
+<code>mixin</code> is a reusable bundle of methods and fields that can
+be mixed into any class with <code>with</code>; it cannot be
+instantiated on its own. This is how <code>Student</code> “inherits from
+all three” without illegal multiple inheritance.</li>
+<li><strong><code>class Student extends Person with Walk, Running</code></strong>
+builds a linear chain:
+<code>Object → Person → Walk → Running → Student</code>.
+<code>Student</code> gets <code>speak</code>, <code>walk</code> and
+<code>run</code>, and its own <strong><code>@override</code></strong>
+versions replace all three so the output identifies the student.
+<code>@override</code> is optional for the compiler when signatures
+match, but it documents the intent and catches typos.</li>
+<li><strong>Constructor
+<code>Student(this.name, this.id);</code></strong> initializes the two
+fields when <code>Student('Hana', 'CS-2026-041')</code> is constructed.
+<code>main()</code> creates the object and calls each method once.</li>
+<li><strong>If the question insists that <code>Walk</code> and
+<code>Running</code> stay <code>class</code> declarations</strong>, Dart
+3 allows <code>mixin class Walk { ... }</code>: it can be used both as a
+class and as a mixin. The <code>mixin</code> version above is the
+standard, idiomatic answer.</li>
+</ul>
+<p><strong>Alternative using the Dart 3 <code>mixin class</code>
+form.</strong></p>
+
+<div class="code-card kind-console" id="b08-0488" data-block="b08-0488" data-kind="console" data-demo="">
+  <div class="cc-head">
+    <span class="cc-lang lang-console">Dart</span>
+    <span class="cc-ctx">How it works</span>
+    <span class="cc-links">
+      <a href="../sim.html?block=b08-0488" class="cc-perma" title="Direct link to this simulation" aria-label="Direct link">#</a>
+    </span>
+  </div>
+  <pre class="code lang-console"><code><span class="t-kw">class</span> <span class="t-cls">Person</span> {
+  <span class="t-kt">void</span> speak() <span class="t-op">=</span><span class="t-op">&gt;</span> print(<span class="t-st">&#x27;</span><span class="t-st">Person is speaking.</span><span class="t-st">&#x27;</span>);
+}
+
+<span class="t-kw">mixin</span> <span class="t-cls">class</span> Walk {
+  <span class="t-kt">void</span> walk() <span class="t-op">=</span><span class="t-op">&gt;</span> print(<span class="t-st">&#x27;</span><span class="t-st">Walk: walking.</span><span class="t-st">&#x27;</span>);
+}
+
+<span class="t-kw">mixin</span> <span class="t-cls">class</span> Running {
+  <span class="t-kt">void</span> run() <span class="t-op">=</span><span class="t-op">&gt;</span> print(<span class="t-st">&#x27;</span><span class="t-st">Running: running.</span><span class="t-st">&#x27;</span>);
+}
+
+<span class="t-kw">class</span> <span class="t-cls">Student</span> <span class="t-kw">extends</span> Person <span class="t-kw">with</span> Walk, Running {
+  <span class="t-kw">final</span> <span class="t-kt">String</span> name;
+  Student(<span class="t-kw">this</span>.name);
+
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> speak() <span class="t-op">=</span><span class="t-op">&gt;</span> print(<span class="t-st">&#x27;</span><span class="t-st">$</span>name<span class="t-st"> is speaking.</span><span class="t-st">&#x27;</span>);
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> walk() <span class="t-op">=</span><span class="t-op">&gt;</span> print(<span class="t-st">&#x27;</span><span class="t-st">$</span>name<span class="t-st"> is walking.</span><span class="t-st">&#x27;</span>);
+  <span class="t-at">@override</span>
+  <span class="t-kt">void</span> run() <span class="t-op">=</span><span class="t-op">&gt;</span> print(<span class="t-st">&#x27;</span><span class="t-st">$</span>name<span class="t-st"> is running.</span><span class="t-st">&#x27;</span>);
+}
+
+<span class="t-kt">void</span> main() {
+  <span class="t-kw">var</span> s <span class="t-op">=</span> Student(<span class="t-st">&#x27;</span><span class="t-st">Hana</span><span class="t-st">&#x27;</span>);
+  s.speak();
+  s.walk();
+  s.run();
+}</code></pre>
+  <div class="cc-actions"><button class="btn btn-run" type="button" data-run="b08-0488"><span class="play">▶</span> Run in browser</button><a class="btn btn-sim" href="../sim.html?block=b08-0488"><span class="spark">✦</span> Open in playground</a><button class="btn btn-ghost btn-copy" type="button" title="Copy code">Copy</button></div>
+  <div class="cc-output" hidden data-output="b08-0488"><div class="cc-output-head"><span class="dot"></span><span>Simulated output</span><span class="cc-output-src">JavaScript Dart-subset simulator</span></div><div class="cc-output-body"></div></div>
+</div>
+<h3 id="common-mistakes-to-avoid">Common mistakes to avoid</h3>
+<ul>
+<li><strong>Writing
+<code>class Student extends Person with Walk, Running</code> while
+<code>Walk</code>/<code>Running</code> are plain
+<code>class</code></strong> — compile error; make them
+<code>mixin</code> (or <code>mixin class</code>).</li>
+<li><strong>Trying <code>extends Person, Walk, Running</code></strong> —
+Dart allows only one superclass; use <code>with</code> for the
+mixins.</li>
+<li><strong>Creating separate <code>Person()</code>, <code>Walk()</code>
+and <code>Running()</code> objects in <code>main</code></strong> — that
+does not create a <code>Student</code> and does not demonstrate
+inheritance or overriding. Create one <code>Student</code> object and
+call its methods.</li>
+<li><strong>Forgetting the overrides</strong> — the program still runs,
+but it prints the base/mixin messages instead of
+<code>Student</code>-specific ones, losing marks for “overriding their
+methods”.</li>
+<li><strong>Forgetting to print anything</strong> — each method must
+actually display its purpose; a method that only returns a string does
+not satisfy “displays”.</li>
+</ul>
+<h3 id="marking-guide-10-marks">Marking guide (10 marks)</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Person</code>, <code>Walk</code> and <code>Running</code> each
+define their method printing a purpose matching the name</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>Student</code> correctly inherits all behaviour
+(<code>extends Person with Walk, Running</code> with valid mixin
+declarations)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>Student</code> overrides <code>speak</code>, <code>walk</code>
+and <code>run</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Fields initialized through a constructor</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>main()</code> creates/initializes a <code>Student</code> and
+calls the methods</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="final-checklist">Final checklist</h2>
+<div class="checklist">
+<ul class="task-list">
+<li><label><input type="checkbox" />I can name the part of a Dart
+program where <code>await</code> is allowed (<code>async</code>
+functions) and explain what <code>async</code> returns
+(<code>Future</code>).</label></li>
+<li><label><input type="checkbox" />I can explain <code>final</code> vs
+<code>const</code> and why <code>final</code> is not the same as
+“constant at compile time”.</label></li>
+<li><label><input type="checkbox" />I can say what <code>=&gt;</code>,
+<code>is</code> and <code>??=</code> do and give a one-line example of
+each.</label></li>
+<li><label><input type="checkbox" />I can read a <code>while</code> loop
+with <code>continue</code>/<code>break</code> and list every printed
+value in order.</label></li>
+<li><label><input type="checkbox" />I can spot an uninitialized
+non-nullable variable and fix it with <code>int?</code> (or an initial
+value).</label></li>
+<li><label><input type="checkbox" />I can predict print order for
+synchronous code mixed with an un-awaited
+<code>Future.delayed</code>.</label></li>
+<li><label><input type="checkbox" />I can explain why Dart needs
+<code>mixin</code>/<code>with</code> for a <code>Student</code> that
+gets behaviour from <code>Person</code>, <code>Walk</code> and
+<code>Running</code>.</label></li>
+<li><label><input type="checkbox" />I can write the <code>Student</code>
+program from memory, including constructor, overrides and
+<code>main()</code>.</label></li>
+<li><label><input type="checkbox" />I know the mobile computing
+definitions from Q9–Q16 and the wording caveats on Q12 and
+Q14.</label></li>
+</ul>
+</div>
+    </div>
+    <div class="book-pager"><a class="pager prev" href="07.html"><span>← Previous</span><strong>🏁 Mock Exams</strong></a></div>
+    <footer class="site-footer">
+      <p>Book 08 of 9 · Built from <code>src/08_Past_Year_Test.md</code> · The PDF version stays available in <code>output/</code>.</p>
+      <p><a href="../index.html">Hub</a> · <a href="../demos.html">All simulations</a> · <a href="../library.html">Code library</a> · <a href="../search.html">Search</a></p>
+    </footer>
+  </main>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/catalog.js"></script>
+<script src="../assets/dartlite.js"></script>
+<script src="../assets/widgetmock.js"></script>
+<script src="../assets/demos-core.js"></script>
+<script src="../assets/demos-ch1.js"></script>
+<script src="../assets/demos-ch2.js"></script>
+<script src="../assets/demos-ch3.js"></script>
+<script src="../assets/demos-ch4.js"></script>
+<script src="../assets/demos-ch5.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

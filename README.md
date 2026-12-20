@@ -1,8 +1,8 @@
 # Mobile Application Development — Study Notes
 
 Beginner-friendly, exam-ready study notes for the Mobile Application Development course
-(Chapters 1–4, the sample mid-exam topics, and three full mock exams). Every PDF is built
-from Markdown in `src/` with Pandoc → HTML → WeasyPrint.
+(Chapters 1–4, the sample mid-exam topics, three full mock exams and the transcribed past-year
+test). Every PDF is built from Markdown in `src/` with Pandoc → HTML → WeasyPrint.
 
 ## Interactive study hub (HTML + simulations)
 
@@ -11,16 +11,21 @@ Live site (GitHub Pages): **https://hayredin950.github.io/mobile-app-study-notes
 Open **`simulator/index.html`** in any browser (or the root `index.html`, which redirects there) —
 no server or install is needed. It is the single hub that links everything:
 
-- **Books 00–07** as navigable HTML pages (`simulator/books/00.html` … `07.html`) with a table of
+- **Books 00–08** as navigable HTML pages (`simulator/books/00.html` … `08.html`) with a table of
   contents, scroll-spy outline, reading progress, checklists saved in `localStorage`, copyable code,
-  and PDF downloads. The original PDFs in `output/` are unchanged and stay linked from every hub page.
-- **Every code example** (417 blocks) rendered as a code card with an *Open in playground*,
+  and PDF downloads. Every PDF in `output/` stays linked from the hub and each book page.
+- **Past-year test** (`simulator/books/08.html`, Book 8) — the real past-year paper transcribed from
+  the four photographed pages: Part I (20 MCQs), Part II (4 determine-the-output snippets) and
+  Part III (1 program-writing task), followed by a quick answer grid, an explanation for every MCQ,
+  compiler-checked Dart outputs with corrected fixes, and a full runnable `Student` model program.
+  Two badly worded questions (Q12 and Q14) are flagged with the exam key and the correct facts.
+- **Every code example** (434 blocks) rendered as a code card with an *Open in playground*,
   *Preview UI* or *Open simulation* link, plus *Run in browser* for Dart examples.
 - **Simulations** — `simulator/sim.html?block=<id>` shows any single block with its expected
   output/UI/error, editable code or phone preview, and “Why it happens / What can fail” notes;
   `simulator/demos.html` lists 22 guided interactive labs (Provider, routes, forms, FutureBuilder,
   test runner, error decoder, …).
-- **Code library** (`simulator/library.html`) — filter all 417 blocks by book, kind or keyword.
+- **Code library** (`simulator/library.html`) — filter all 434 blocks by book, kind or keyword.
 - **Search** (`simulator/search.html`) — full-text search across all books with highlighted matches.
 - **Course labs** (`simulator/labs.html`) — 10 interactive class-project labs built from
   `SemI2026/`, `resource/CommonWidget`, `resource/FormWidget`, `coffee/` and `test/practice/`:
@@ -29,12 +34,16 @@ no server or install is needed. It is the single hub that links everything:
   (tabs, drawer, missing `/about` route with a fix toggle), Coffee preferences, and a
   `colorSchemeSeed` practice snippet. Each card has a tap/type phone preview, “Try it” steps,
   flow/bug notes, a **View source** panel with per-file tabs and copy, and a clean runnable
-  project `.zip` in `simulator/labs-downloads/`. Deep links: `labs.html#lab-<id>` and
-  `labs.html#group-<group>`.
+  project `.zip` in `simulator/labs-downloads/`. Each lab also has a collapsible beginner
+  **Concepts in this lab** guide (lessons with Dart examples, expected results, a mini glossary
+  and self-check questions) written in `tools/lab_concepts.py`. Deep links:
+  `labs.html#lab-<id>`, `labs.html#group-<group>`, `labs.html#lab-<id>-concepts` and
+  `labs.html#lab-<id>-concept-<lesson>` (opens the guide and that lesson).
 
 Every page is responsive: a hamburger menu replaces the top navigation at ≤1020px, library/search
 filters collapse behind a toggle at ≤720px, book chapters open their contents in a slide-in drawer,
-and wide tables scroll inside their own `.table-wrap` instead of widening the page.
+wide tables scroll inside their own `.table-wrap` instead of widening the page, and lab concept
+guides stack their glossary and controls on narrow phones (≤720px and ≤380px).
 
 The browser playground is a teaching simulator (a small Dart subset + a Flutter widget mock), not a
 full Dart/Flutter runtime: unsupported features show a labelled error/placeholder. Widget previews
@@ -55,7 +64,9 @@ python3 tools/build_assets.py --check  # verify the concatenated assets are up t
 
 Edit sources in `simulator/tools/js/` and rerun `build_assets.py`; do not edit the generated
 concatenations (`assets/site.js`, `assets/labs.js`, `assets/widgetmock.js`, `assets/dartlite.js`,
-`assets/demos-*.js`) by hand. Page styles live in `simulator/assets/site.css`.
+`assets/demos-*.js`) by hand. Lab concept-guide content lives in `simulator/tools/lab_concepts.py`
+and is rendered into `labs.html` by `build_site.py`. Page styles live in
+`simulator/assets/site.css`.
 
 ## What is in `output/`
 
@@ -69,6 +80,7 @@ concatenations (`assets/site.js`, `assets/labs.js`, `assets/widgetmock.js`, `ass
 | 5 | `05_Exam_Skills.pdf` | 37 | Ephemeral vs app state, `ChangeNotifier`, Provider `watch`/`read`, routes, keys, forms and validators, testing, debugging playbook |
 | 6 | `06_Workbook.pdf` | 44 | Exercise workbook: diagnostic, Drills 1–6, 50 Dart predict-output questions, find-the-error, write-code, widget tests, rapid-fire |
 | 7 | `07_Mock_Exams.pdf` | 43 | Three 100-mark, 90-minute mock papers (Foundations, Sample Simulation, Integration Challenge) with full answer keys, marking schemes, score tracker and final checklist |
+| 8 | `08_Past_Year_Test.pdf` | 15 | Transcribed past-year test: 20 MCQs, 4 determine-the-output snippets and 1 program-writing task, with verified answers, compiler-checked outputs and a full Dart model solution |
 
 Book 7 papers:
 
@@ -78,13 +90,17 @@ Book 7 papers:
 
 Each paper follows the sample weighting: Part A 20% · Part B 25% · Part C 20% · Part D 20% · Part E 15%.
 
+Book 8 is the past-year test (Parts I–III, 40 marks) with its answer key: see `books/08.html` online
+or `output/08_Past_Year_Test.pdf`. Its printed wording is preserved; Q12 and Q14 are flagged as
+ambiguous/flawed and explained alongside the expected exam key.
+
 ## Rebuilding the PDFs
 
 From this folder:
 
 ```bash
 python3 build.py            # rebuild every src/*.md into output/*.pdf
-python3 build.py 07_        # rebuild only files whose name contains "07_"
+python3 build.py 07_ 08_    # rebuild only Books 7 and 8
 python3 build.py 05_ 06_    # rebuild 05 and 06
 ```
 
@@ -94,7 +110,7 @@ deprecation warning is harmless.
 
 ## Source layout
 
-- `src/00_Study_Plan.md` … `src/07_Mock_Exams.md` — the Markdown files Pandoc actually builds.
+- `src/00_Study_Plan.md` … `src/08_Past_Year_Test.md` — the Markdown files Pandoc actually builds.
 - `src/parts/` — authoring parts for the longer books. They are concatenated into `src/*.md`:
 
   ```bash
@@ -116,12 +132,14 @@ deprecation warning is harmless.
   `sim.html`, `labs.html`, `library.html`, `search.html`, generated `assets/catalog.js` /
   `search-index.js`, `assets/labs/` (web-resized class-project images), `labs-source/` (copied
   class-project sources behind the labs page and source viewer), `labs-downloads/` (clean runnable
-  project zips), `assets/site.css`, and `tools/build_site.py`, `tools/build_assets.py` +
-  `tools/js/` sources (`site_*`, `labs.js`, `widgetmock_*`, `dartlite_*`, `demos-*`).
+  project zips), `assets/site.css`, and `tools/build_site.py`, `tools/build_assets.py`,
+  `tools/lab_concepts.py` + `tools/js/` sources (`site_*`, `labs.js`, `widgetmock_*`, `dartlite_*`,
+  `demos-*`).
 
 ## Verification
 
 Dart outputs, Flutter lifecycle/layout/Provider error messages, and the unit/widget tests shown in
-the books were checked by running Dart or Flutter tests before being written into the notes. If you
-change a code snippet or its claimed output, run it again and update the question/solution and
-marking scheme together.
+the books were checked by running Dart or Flutter tests before being written into the notes. The
+past-year test's Part II/III code and claimed outputs were run with Dart 3.13 (including the exact
+compile errors). If you change a code snippet or its claimed output, run it again and update the
+question/solution and marking scheme together.

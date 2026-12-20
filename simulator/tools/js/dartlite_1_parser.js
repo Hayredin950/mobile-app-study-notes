@@ -520,6 +520,10 @@
     }
 
     tryParseFunction(isMember, className) {
+      // `await expr;` and `yield expr;` are expressions, not declarations of
+      // a function named fetch with return type `await` (the parser would
+      // otherwise read `await fetch();` as a body-less local function).
+      if (!isMember && (this.is('await') || this.is('yield'))) return null;
       // optional return type and getter/setter
       let retType = null;
       let hadType = false;

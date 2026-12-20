@@ -520,6 +520,10 @@
     }
 
     tryParseFunction(isMember, className) {
+      // `await expr;` and `yield expr;` are expressions, not declarations of
+      // a function named fetch with return type `await` (the parser would
+      // otherwise read `await fetch();` as a body-less local function).
+      if (!isMember && (this.is('await') || this.is('yield'))) return null;
       // optional return type and getter/setter
       let retType = null;
       let hadType = false;
@@ -1468,6 +1472,7 @@
       this.maxSteps = opts.maxSteps || 200000;
       this.scaleDen = opts.timeScale || 25;
       this.constObjs = new WeakSet();
+      this.fixedLists = new WeakSet();
       this.fatal = null;
       this.uncaught = [];
       this.installBuiltins();
@@ -1606,7 +1611,7 @@
           const n = numVal(args.pos[0]); const val = args.pos.length > 1 ? args.pos[1] : null;
           const growable = args.named.growable === true;
           const arr = new Array(n).fill(val);
-          if (!growable) self.constObjs.add(arr);
+          if (!growable) self.fixedLists.add(arr);
           return arr;
         });
         if (name === 'generate') return bi(async (args) => {
@@ -3191,6 +3196,10 @@
   proto.listEnsureMutable = function (arr) {
     if (this.constObjs.has(arr)) throw new DartError('UnsupportedError', 'Cannot modify an unmodifiable list');
   };
+  proto.listEnsureGrowable = function (arr, message) {
+    this.listEnsureMutable(arr);
+    if (this.fixedLists.has(arr)) throw new DartError('UnsupportedError', message || 'Cannot add to a fixed-length list');
+  };
   proto.listCheckIndex = function (arr, i, allowEnd) {
     i = numVal(i);
     if (!Number.isInteger(i)) throw new DartError('RangeError', 'Invalid value: index must be an int');
@@ -3248,59 +3257,59 @@
       case 'runtimeType': return new Namespace('List<' + (arr.length ? typeOf(arr[0]) : 'dynamic') + '>', () => undefined);
       case 'hashCode': return 0;
       case 'add': return bi((a) => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot add to a fixed-length list');
         arr.push(a.pos[0]);
         return null;
       }, 'add');
       case 'addAll': return bi((a) => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot add to a fixed-length list');
         for (const x of self.toArray(a.pos[0])) arr.push(x);
         return null;
       }, 'addAll');
       case 'insert': return bi((a) => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot add to a fixed-length list');
         const i = numVal(a.pos[0]);
         if (i < 0 || i > arr.length) throw new DartError('RangeError', `Invalid value: ${i} (index must be in 0..${arr.length})`);
         arr.splice(i, 0, a.pos[1]);
         return null;
       }, 'insert');
       case 'insertAll': return bi((a) => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot add to a fixed-length list');
         const i = numVal(a.pos[0]);
         if (i < 0 || i > arr.length) throw new DartError('RangeError', `Invalid value: ${i} (index must be in 0..${arr.length})`);
         arr.splice(i, 0, ...self.toArray(a.pos[1]));
         return null;
       }, 'insertAll');
       case 'remove': return bi((a) => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot remove from a fixed-length list');
         const i = arr.findIndex(x => self.valuesEqual(x, a.pos[0]));
         if (i < 0) return false;
         arr.splice(i, 1);
         return true;
       }, 'remove');
       case 'removeAt': return bi((a) => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot remove from a fixed-length list');
         const i = self.listCheckIndex(arr, a.pos[0], false);
         return arr.splice(i, 1)[0];
       }, 'removeAt');
       case 'removeLast': return bi(() => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot remove from a fixed-length list');
         if (!arr.length) throw new DartError('RangeError', 'No element');
         return arr.pop();
       }, 'removeLast');
       case 'removeWhere': return bi(async (a, _i, ctx) => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot remove from a fixed-length list');
         await self.removeWhereAsync(arr, a.pos[0], ctx);
         return null;
       }, 'removeWhere');
       case 'retainWhere': return bi(async (a, _i, ctx) => {
-        self.listEnsureMutable(arr);
+        self.listEnsureGrowable(arr, 'Cannot remove from a fixed-length list');
         const keep = [];
         for (const x of arr.slice()) if ((await self.callIter(a.pos[0], [x], ctx)) === true) keep.push(x);
         arr.length = 0; arr.push(...keep);
         return null;
       }, 'retainWhere');
-      case 'clear': return bi(() => { self.listEnsureMutable(arr); arr.length = 0; return null; }, 'clear');
+      case 'clear': return bi(() => { self.listEnsureGrowable(arr, 'Cannot clear a fixed-length list'); arr.length = 0; return null; }, 'clear');
       case 'contains': return bi((a) => arr.some(x => self.valuesEqual(x, a.pos[0])), 'contains');
       case 'indexOf': return bi((a) => {
         for (let i = 0; i < arr.length; i++) if (self.valuesEqual(arr[i], a.pos[0])) return i;
@@ -3396,7 +3405,7 @@
       }, 'skipWhile');
       case 'toList': return bi((a) => {
         const out = arr.slice();
-        if (a.named && a.named.growable === false) self.constObjs.add(out);
+        if (a.named && a.named.growable === false) self.fixedLists.add(out);
         return out;
       }, 'toList');
       case 'toSet': return bi(() => new DSet(arr.slice()), 'toSet');
@@ -3441,7 +3450,9 @@
         self.listEnsureMutable(arr);
         const s = numVal(a.pos[0]), e = numVal(a.pos[1]);
         if (s < 0 || e > arr.length || s > e) throw new DartError('RangeError', `Invalid value: ${s}..${e}`);
-        arr.splice(s, e - s, ...self.toArray(a.pos[2]));
+        const repl = self.toArray(a.pos[2]);
+        if (self.fixedLists.has(arr) && repl.length !== e - s) throw new DartError('UnsupportedError', repl.length > e - s ? 'Cannot add to a fixed-length list' : 'Cannot remove from a fixed-length list');
+        arr.splice(s, e - s, ...repl);
         return null;
       }, 'replaceRange');
       case 'fillRange': return bi((a) => {

@@ -31,6 +31,9 @@ BOOKS = [
     dict(id="07", short="Mock Exams", title="Mock Exams & Answer Keys", pages=43,
          blurb="Three full 100-mark, 90-minute papers with answer keys, marking schemes and a score tracker.",
          icon="🏁", accent="#10233b"),
+    dict(id="08", short="Past-Year Test", title="Past-Year Test — Full Paper, Worked Answers & Explanations", pages=15,
+         blurb="The real past-year paper: 20 MCQs, 4 determine-the-output snippets and a program-writing task, with verified answers and full explanations.",
+         icon="📄", accent="#9a3b26"),
 ]
 
 DEMOS = [

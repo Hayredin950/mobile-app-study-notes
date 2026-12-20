@@ -22,6 +22,7 @@
       this.maxSteps = opts.maxSteps || 200000;
       this.scaleDen = opts.timeScale || 25;
       this.constObjs = new WeakSet();
+      this.fixedLists = new WeakSet();
       this.fatal = null;
       this.uncaught = [];
       this.installBuiltins();
@@ -160,7 +161,7 @@
           const n = numVal(args.pos[0]); const val = args.pos.length > 1 ? args.pos[1] : null;
           const growable = args.named.growable === true;
           const arr = new Array(n).fill(val);
-          if (!growable) self.constObjs.add(arr);
+          if (!growable) self.fixedLists.add(arr);
           return arr;
         });
         if (name === 'generate') return bi(async (args) => {

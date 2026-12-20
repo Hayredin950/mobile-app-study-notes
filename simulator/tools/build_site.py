@@ -30,9 +30,16 @@ BOOKS_OUT = SIM / "books"
 
 sys.path.insert(0, str(HERE))
 from content import BOOKS, DEMOS, DEMO_RULES  # noqa: E402
+from lab_concepts import LAB_CONCEPTS  # noqa: E402
 
 BOOK_BY_ID = {b["id"]: b for b in BOOKS}
 DEMO_BY_KEY = {d["key"]: d for d in DEMOS}
+NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+             7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+
+
+def count_word(n: int) -> str:
+    return NUM_WORDS.get(n, str(n))
 
 
 # --------------------------------------------------------------------------
@@ -501,7 +508,7 @@ def build():
     </div>
     {pager_html}
     <footer class="site-footer">
-      <p>Book {bid_book} of 7 · Built from <code>src/{md_path.name}</code> · The PDF version stays available in <code>output/</code>.</p>
+      <p>Book {bid_book} of {len(BOOKS)} · Built from <code>src/{md_path.name}</code> · The PDF version stays available in <code>output/</code>.</p>
       <p><a href="../index.html">Hub</a> · <a href="../demos.html">All simulations</a> · <a href="../library.html">Code library</a> · <a href="../search.html">Search</a></p>
     </footer>
   </main>
@@ -609,7 +616,7 @@ def footer(prefix=""):
     return f'''<footer class="site-footer site-footer-wide">
   <div>
     <strong>FlutterStudy</strong> — interactive companion to the Mobile Application Development notes.
-    <span class="muted">The eight PDFs in <code>output/</code> remain the print version.</span>
+    <span class="muted">All {count_word(len(BOOKS))} PDFs in <code>output/</code> remain the print version.</span>
   </div>
   <div class="footer-links">
     <a href="{prefix}index.html">Hub</a>
@@ -679,13 +686,16 @@ def write_hub(books, blocks):
   <span class="dc-go">Open lab →</span>
 </a>''')
 
+    n_books = len(BOOKS)
+    n_books_word = count_word(n_books)
+    n_books_cap = n_books_word.capitalize()
     page = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlutterStudy — Interactive Study Hub</title>
-<meta name="description" content="Interactive companion to the Mobile Application Development study notes: eight books, 400+ code simulations and three mock exams.">
+<meta name="description" content="Interactive companion to the Mobile Application Development study notes: {n_books_word} books, 400+ code simulations, three mock exams and the past-year test.">
 {favicon_tags("assets/")}
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -699,7 +709,7 @@ def write_hub(books, blocks):
       <div class="hero-copy">
         <div class="hero-kicker">Mobile Application Development · Interactive study companion</div>
         <h1>Learn Flutter by <em>poking at it.</em></h1>
-        <p class="hero-sub">All eight study-note books in one place — every code example has a simulation you can run, edit or step through, with plain-English explanations of why it behaves that way and what breaks it.</p>
+        <p class="hero-sub">All {n_books_word} study-note books in one place — including the transcribed past-year test — with every code example turned into a simulation you can run, edit or step through, plus plain-English explanations of why it behaves that way and what breaks it.</p>
         <form class="hero-search" action="search.html" method="get">
           <span class="hs-icon">⌕</span>
           <input type="search" name="q" placeholder="Search all notes &amp; code: keys, Provider, setState, overflow…" aria-label="Search notes and code">
@@ -732,7 +742,7 @@ def write_hub(books, blocks):
       </div>
     </div>
     <div class="hero-stats">
-      <div><strong>8</strong><span>books, fully online</span></div>
+      <div><strong>{n_books}</strong><span>books, fully online</span></div>
       <div><strong>{total_blocks}</strong><span>code examples catalogued</span></div>
       <div><strong>{len(DEMOS)}</strong><span>guided simulations</span></div>
       <div><strong>{len(COURSE_LABS)}</strong><span>class labs, interactive</span></div>
@@ -745,8 +755,8 @@ def write_hub(books, blocks):
     <div class="section-head">
       <div>
         <div class="eyebrow">The full library</div>
-        <h2>Eight books, one place</h2>
-        <p>Read each book online exactly as it appears in the PDF — with every code block turned into a live example. The original PDFs stay one click away.</p>
+        <h2>{n_books_cap} books, one place</h2>
+        <p>Read each book online exactly as it appears in the PDF — with every code block turned into a live example. The PDFs stay one click away.</p>
       </div>
       <a class="btn" href="library.html">Browse all {total_blocks} code examples →</a>
     </div>
@@ -781,14 +791,16 @@ def write_hub(books, blocks):
     <div class="exam-band">
       <div class="eb-copy">
         <div class="eyebrow light">Exam mode</div>
-        <h2>Sit a full mock, then mark it yourself</h2>
-        <p>Three complete 100-mark, 90-minute papers in the real Parts A–E format, each with a detailed answer key and marking scheme. Every code answer links straight to the matching simulation.</p>
+        <h2>Sit a full mock or the real past paper, then mark it yourself</h2>
+        <p>Three complete 100-mark, 90-minute papers in the real Parts A–E format, plus the transcribed past-year test (20 MCQs, 4 output questions, 1 program) — each with a detailed answer key, worked solutions and marking scheme. Every code answer links straight to the matching simulation.</p>
         <div class="eb-actions">
           <a class="btn btn-light" href="books/07.html#paper-1-foundations-paper-chapters-14">Mock Exams online</a>
+          <a class="btn btn-ghost-light" href="books/08.html#part-i-multiple-choice-questions">Past-year test online</a>
           <a class="btn btn-ghost-light" href="../output/07_Mock_Exams.pdf" target="_blank" rel="noopener">Print PDF (43 pages)</a>
         </div>
       </div>
       <div class="eb-papers">
+        <a href="books/08.html"><span>Past-Year</span>Actual exam paper <em>20 MCQs · output · program</em></a>
         <a href="books/07.html#paper-1-foundations-paper-chapters-14"><span>Paper 1</span>Foundations <em>Chapters 1–4</em></a>
         <a href="books/07.html#paper-2-sample-simulation-all-sample-exam-topics"><span>Paper 2</span>Sample Simulation <em>all sample-exam topics</em></a>
         <a href="books/07.html#paper-3-integration-challenge-all-topics-harder"><span>Paper 3</span>Integration Challenge <em>harder, mixed</em></a>
@@ -801,8 +813,8 @@ def write_hub(books, blocks):
     <div class="section-head">
       <div>
         <div class="eyebrow">Print versions</div>
-        <h2>The original PDFs</h2>
-        <p>Every PDF remains in <code>study-notes/output/</code> and opens in a new tab. The HTML books are generated from the same source files, so they stay in sync.</p>
+        <h2>The PDF library — all {n_books_word} books</h2>
+        <p>Every PDF stays in <code>study-notes/output/</code> and opens in a new tab. The HTML books are generated from the same source files, so they stay in sync.</p>
       </div>
     </div>
     <div class="pdf-grid">{pdf_rows}</div>
@@ -958,7 +970,7 @@ def write_search_page(books):
       <input type="search" id="searchInput" name="q" placeholder="Try: “mounted”, “ValueKey”, “RenderFlex overflowed”, “watch vs read”…" autocomplete="off" aria-label="Search query">
       <button class="btn btn-light" type="submit">Search</button>
     </form>
-    <p class="search-hint">Searches all eight books, every code example, and simulation descriptions. Use <kbd>/</kbd> to focus the box.</p>
+    <p class="search-hint">Searches all {count_word(len(BOOKS))} books, every code example, and simulation descriptions. Use <kbd>/</kbd> to focus the box.</p>
   </header>
   <section class="search-body">
     <button class="filters-toggle search-filters-toggle" id="searchFilterToggle" type="button" aria-expanded="false" aria-controls="searchFilters" hidden><span class="ft-ico" aria-hidden="true">⚙</span><span class="ft-label">Filter results</span><span class="ft-current" id="searchFilterCurrent"></span><span class="ft-arrow" aria-hidden="true">▾</span></button>
@@ -1242,6 +1254,86 @@ COURSE_LABS = [
 ]
 
 
+def _lc_rich(text):
+    """Escape plain text while supporting `inline code` and **bold**."""
+    s = html.escape(text, quote=False)
+    s = re.sub(r"`([^`]+)`", lambda m: f"<code>{m.group(1)}</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    return s
+
+
+def _lab_concepts_html(lab, guide):
+    """Render the collapsible beginner concept guide for one lab."""
+    lid = lab["id"]
+    lessons = guide["lessons"]
+    glossary = guide["glossary"]
+    quiz = guide["quiz"]
+    flow = "".join(f"<li>{_lc_rich(step)}</li>" for step in guide["flow"])
+
+    lesson_html = []
+    for i, ls in enumerate(lessons, 1):
+        points = ""
+        if ls.get("points"):
+            points = '<ul class="lc-points">' + "".join(
+                f"<li>{_lc_rich(p)}</li>" for p in ls["points"]
+            ) + "</ul>"
+        lesson_html.append(f'''
+    <details class="lc-lesson" id="lab-{lid}-concept-{ls['id']}">
+      <summary>
+        <span class="lc-num" aria-hidden="true">{i}</span>
+        <span class="lc-title">{_lc_rich(ls['title'])}</span>
+        <span class="lc-chev" aria-hidden="true">▸</span>
+      </summary>
+      <div class="lc-lesson-body">
+        <p class="lc-what">{_lc_rich(ls['what'])}</p>
+        <div class="lc-inlab"><span class="lc-tag">In this lab</span> {_lc_rich(ls['inlab'])}</div>{('\n        ' + points) if points else ''}
+        <div class="lc-example">
+          <div class="lc-example-head"><span>Example</span><button class="lc-copy" type="button" data-lc-copy>Copy code</button></div>
+          <pre class="lc-code"><code>{hl_dart(ls['example'])}</code></pre>
+          <p class="lc-see"><b>What happens:</b> {_lc_rich(ls['see'])}</p>
+        </div>
+        <div class="lc-tip"><b>Remember:</b> {_lc_rich(ls['tip'])}</div>
+      </div>
+    </details>''')
+
+    gloss_html = "".join(
+        f"<div><dt>{_lc_rich(term)}</dt><dd>{_lc_rich(desc)}</dd></div>"
+        for term, desc in glossary
+    )
+    quiz_html = "".join(
+        f'''<details class="lc-q"><summary><span class="lc-qn">Q{i}.</span> {_lc_rich(q)}</summary><div class="lc-a">{_lc_rich(a)}</div></details>'''
+        for i, (q, a) in enumerate(quiz, 1)
+    )
+    return f'''
+  <details class="lab-concepts" id="lab-{lid}-concepts">
+    <summary class="lc-summary">
+      <span class="lc-arrow" aria-hidden="true">▸</span>
+      <span class="lc-sum-title">📘 Concepts in this lab — beginner guide</span>
+      <span class="lc-count">{len(lessons)} lessons · {len(glossary)} terms · {len(quiz)} self-check questions</span>
+    </summary>
+    <div class="lc-body">
+      <div class="lc-intro">
+        <p class="lc-lead">{_lc_rich(guide['intro'])}</p>
+        <div class="lc-flow-wrap">
+          <h4>How the code fits together</h4>
+          <ol class="lc-flow">{flow}</ol>
+        </div>
+      </div>
+      <div class="lc-controls">
+        <span class="lc-controls-lbl">Lessons — tap a title to open one</span>
+        <button class="btn btn-sm" type="button" data-lc-expand aria-expanded="false">Expand all lessons</button>
+      </div>
+      <div class="lc-lessons">{''.join(lesson_html)}
+      </div>
+      <h3 class="lc-h">Mini glossary</h3>
+      <dl class="lc-glossary">{gloss_html}</dl>
+      <h3 class="lc-h">Check yourself</h3>
+      <p class="lc-hint">Try to answer before opening each question. Tap a question to reveal the answer.</p>
+      <div class="lc-quiz">{quiz_html}</div>
+    </div>
+  </details>'''
+
+
 def _lab_card(lab):
     base = SIM / "labs-source" / lab.get("src", lab["id"])
     file_tabs = []
@@ -1275,6 +1367,14 @@ def _lab_card(lab):
     tags_html = "".join(f"<span>{html.escape(t)}</span>" for t in lab["tags"])
     group_label = GROUP_LABEL.get(lab["group"], lab["group"])
     accent = lab.get("accent", "#2f6db3")
+    concepts = LAB_CONCEPTS.get(lab["id"])
+    concepts_html = _lab_concepts_html(lab, concepts) if concepts else ""
+    concepts_btn = (
+        f'<button class="btn btn-sm btn-concepts" type="button" data-open-concepts '
+        f'aria-label="Open beginner concepts guide for this lab">📘 Concepts '
+        f'<span class="lc-btn-count">({len(concepts["lessons"])})</span></button>'
+        if concepts else ""
+    )
     return f'''
 <article class="lab-card" id="lab-{lab['id']}" data-lab="{lab['id']}" data-group="{lab['group']}" style="--accent:{accent}">
   <header class="lab-head">
@@ -1287,6 +1387,7 @@ def _lab_card(lab):
     </div>
     <div class="lab-head-actions">
       <a class="btn btn-primary btn-sm" href="labs-downloads/{lab['zip']}" download>⬇ Download project .zip</a>
+      {concepts_btn}
       <a class="btn btn-sm" href="#lab-{lab['id']}-source" data-open-source>View source ↓</a>
     </div>
   </header>
@@ -1300,7 +1401,7 @@ def _lab_card(lab):
       <div class="lab-try"><h3>Try it</h3><ul>{try_html}</ul></div>
       <div class="lab-notes">{notes_html}</div>
     </div>
-  </div>
+  </div>{concepts_html}
   <details class="lab-source" id="lab-{lab['id']}-source">
     <summary><span class="src-arrow">▸</span> Source code — {len(lab['files'])} file{'s' if len(lab['files']) != 1 else ''} <span class="src-hint">same files as the downloaded project</span></summary>
     <div class="lab-files">
@@ -1326,7 +1427,7 @@ def write_labs_page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course Labs — Class Projects, Interactive · FlutterStudy</title>
-<meta name="description" content="The Mobile Application Development class projects — common widgets, forms, gestures, navigation, the coffee app and practice — as interactive browser simulations with source code and runnable zips.">
+<meta name="description" content="The Mobile Application Development class projects — common widgets, forms, gestures, navigation, the coffee app and practice — as interactive browser simulations with source code, runnable zips and beginner concept guides.">
 {favicon_tags("assets/")}
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -1337,7 +1438,7 @@ def write_labs_page():
   <header class="page-hero">
     <div class="eyebrow light">Course labs · class projects</div>
     <h1>{len(COURSE_LABS)} class projects, running right here</h1>
-    <p>Every project the class built — common widgets, forms, gestures, navigation, the coffee app and the practice snippet — as an interactive simulation you can tap, type in and break, with the original Dart source and a clean runnable <code>.zip</code>.</p>
+    <p>Every project the class built — common widgets, forms, gestures, navigation, the coffee app and the practice snippet — as an interactive simulation you can tap, type in and break, with the original Dart source, a clean runnable <code>.zip</code>, and a beginner <strong>Concepts in this lab</strong> guide explaining every widget, keyword and API the code touches.</p>
     <div class="page-hero-actions">
       <a class="btn btn-light" href="demos.html">Guided simulations →</a>
       <a class="btn btn-ghost-light" href="library.html">Code library</a>
@@ -1354,14 +1455,15 @@ def write_labs_page():
     <div class="section-head">
       <div>
         <div class="eyebrow">How these work</div>
-        <h2>Real class projects, re-built for the browser</h2>
-        <p>These labs are not compiled Flutter web builds. Each phone preview is a small JavaScript re-implementation of the project's widgets and state, written to behave like the Dart source so you can poke at it without installing Flutter.</p>
+        <h2>Real class projects, re-built for the browser — with beginner concept guides</h2>
+        <p>These labs are not compiled Flutter web builds. Each phone preview is a small JavaScript re-implementation of the project's widgets and state, written to behave like the Dart source so you can poke at it without installing Flutter. Below each preview you will also find a collapsible <strong>Concepts in this lab</strong> guide written for beginners.</p>
       </div>
     </div>
     <div class="labs-about-grid">
       <div class="lab-callout"><b>1 · The source is the real thing.</b> Every lab card includes the original files from <code>SemI2026/</code>, <code>resource/</code>, <code>coffee/</code> and <code>test/practice</code> — open <em>View source</em> to read them, and the downloaded <code>.zip</code> contains the same files plus a <code>pubspec.yaml</code> so it runs locally.</div>
       <div class="lab-callout good"><b>2 · The preview is a faithful simulation.</b> Layout, text and the interactions the source implements are reproduced (menus, validation, tabs, drawers, gestures, counters). Bugs in the starter projects are kept and labelled so you can see what goes wrong and what the completed version fixes.</div>
       <div class="lab-callout violet"><b>3 · Run a project locally.</b> Unzip it, run <code>flutter create .</code> once inside the folder to add the platform folders, then <code>flutter pub get</code> and <code>flutter run</code>. The two resource zips originally shipped only <code>lib/</code>; a starter <code>pubspec.yaml</code> and README were added for you.</div>
+      <div class="lab-callout warn"><b>4 · New: learn every concept in the lab.</b> Press <em>📘 Concepts</em> on any lab (or open <em>Concepts in this lab</em> under its preview) for plain-language lessons, highlighted Dart examples with expected results, a mini glossary and self-check questions. Start with <em>How the code fits together</em>, then open lessons one at a time and keep the phone preview beside you. Deep links: <code>labs.html#lab-&lt;id&gt;-concepts</code> or <code>labs.html#lab-&lt;id&gt;-concept-&lt;lesson&gt;</code>.</div>
     </div>
   </section>
 </main>
