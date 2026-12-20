@@ -555,7 +555,7 @@
         const oldScroll = oldBody ? oldBody.scrollTop : 0;
         const oldLists = [...preview.querySelectorAll('.wm-listview')].map(el => el.scrollTop);
         if (r.ok && /phone-frame/.test(r.html || '')) preview.innerHTML = r.html;
-        else preview.innerHTML = phone(`<div class="pf-body">${(r.html) || '<div class="wm-placeholder"><div class="ph-tag">Preview failed</div></div>'}</div>`);
+        else preview.innerHTML = phone(`<div class="pf-body pf-safe-top-pad">${(r.html) || '<div class="wm-placeholder"><div class="ph-tag">Preview failed</div></div>'}</div>`);
         const newBody = preview.querySelector('.pf-body');
         if (newBody && oldScroll) newBody.scrollTop = oldScroll;
         [...preview.querySelectorAll('.wm-listview')].forEach((el, i) => { if (oldLists[i]) el.scrollTop = oldLists[i]; });

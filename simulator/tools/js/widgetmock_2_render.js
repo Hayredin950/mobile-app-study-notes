@@ -131,10 +131,11 @@
       v = n.home != null ? n.home : (p[0] != null ? p[0] : (n.child != null ? n.child : null));
     }
     const rootIsScaffold = v && (v.__w === 'Scaffold' || (Array.isArray(v) && v.some(x => x && x.__w === 'Scaffold')));
+    const rootIsAppBar = v && v.__w === 'AppBar';
     if (rootIsScaffold) inner = this.renderNode(v);
     else {
       const bg = '#f4f7fb';
-      inner = `<div class="pf-body wm-root" style="background:${bg}">${appTitle ? `<div class="wm-apptitle">${esc(this.toText(appTitle))}</div>` : ''}${this.renderNode(v)}</div>`;
+      inner = `<div class="pf-body wm-root${rootIsAppBar ? '' : ' pf-safe-top-pad'}" style="background:${bg}">${appTitle ? `<div class="wm-apptitle">${esc(this.toText(appTitle))}</div>` : ''}${this.renderNode(v)}</div>`;
     }
     if (this.opts && this.opts.phone === false) return inner;
     return `<div class="phone-frame small"><div class="pf-notch"></div><div class="pf-status"><span>9:41</span><span>▮▮▮ 100%</span></div><div class="pf-screen">${inner}</div></div>`;
@@ -187,7 +188,7 @@
           : (n.bottomSheet != null ? this.renderNode(n.bottomSheet) : '');
         const bg = colorCss(n.backgroundColor);
         const drawer = n.drawer != null ? `<div class="wm-drawer-hint">☰ drawer available</div>` : '';
-        return `<div class="wm-scaffold" style="display:flex;flex-direction:column;min-height:100%;height:100%;${bg ? `background:${bg};` : ''}">${appbar}<div class="pf-body wm-root">${drawer}${body}</div>${fab}${bottom}</div>`;
+        return `<div class="wm-scaffold" style="display:flex;flex-direction:column;min-height:100%;height:100%;${bg ? `background:${bg};` : ''}">${appbar}<div class="pf-body wm-root${n.appBar != null ? '' : ' pf-safe-top-pad'}">${drawer}${body}</div>${fab}${bottom}</div>`;
       }
 
       case 'AppBar': {

@@ -567,6 +567,7 @@ pre.code.lang-diagram, pre.code.lang-text { white-space: pre; font-size: 12.8px;
 .pf-appbar .pf-action { margin-left: auto; font-size: 18px; }
 .pf-body { flex: 1; overflow: auto; padding: 12px; position: relative; }
 .pf-body.no-pad { padding: 0; }
+.pf-body.pf-safe-top-pad { padding-top: 46px; }
 .pf-fab { position: absolute; right: 14px; bottom: 20px; width: 52px; height: 52px; border-radius: 16px; background: #2f6db3; color: #fff; display: grid; place-items: center; font-size: 26px; box-shadow: 0 8px 18px rgba(47, 109, 179, .45); z-index: 4; border: none; cursor: pointer; }
 .pf-bottom { background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 7px 0 10px; font-size: 11px; color: #6b7a8c; flex-shrink: 0; }
 .pf-bottom span { display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 600; }

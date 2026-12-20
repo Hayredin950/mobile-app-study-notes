@@ -71,7 +71,7 @@
     }
     function inPhone(html) {
       if (/phone-frame/.test(html)) return html;
-      return S.phone(`<div class="pf-body">${html}</div>`);
+      return S.phone(`<div class="pf-body pf-safe-top-pad">${html}</div>`);
     }
     function logLine(text) {
       const div = document.createElement('div');
